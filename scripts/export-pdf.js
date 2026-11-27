@@ -32,6 +32,15 @@ const { optimizePdf } = require("./optimize-pdf");
   const page = await browser.newPage();
   await page.setViewport({ width: contentViewportWidth, height: 900, deviceScaleFactor: 2 });
 
+  // Render with motion reduced: the deck's marquee then renders its track
+  // without the animation class, and framer-motion resolves to the final
+  // state instead of animating. A PDF cannot animate anyway.
+  if (typeof page.emulateMediaFeatures === "function") {
+    await page.emulateMediaFeatures([
+      { name: "prefers-reduced-motion", value: "reduce" },
+    ]);
+  }
+
   await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
 
   // Pin <main> to a fixed layout width for the rest of this script. Without
@@ -93,6 +102,143 @@ const { optimizePdf } = require("./optimize-pdf");
 
   await page.evaluate(() => document.fonts.ready);
   await new Promise((r) => setTimeout(r, 500));
+
+  // ---------------------------------------------------------------------
+  // Force every image to load before capture.
+  //
+  // WHY
+  // ---
+  // Some sections (e.g. "Section 09 - Building the E-POD") render their
+  // photos inside a horizontally scrolling marquee: the track is a
+  // `w-max` flex row holding the photo list twice, so it is many times
+  // wider than the viewport. The photos are `loading="lazy"`, and
+  // Chrome's lazy heuristic only fetches images it considers near the
+  // viewport - which, for a track that extends thousands of pixels
+  // sideways, is just the first couple of photos. The remaining photos
+  // are never requested, so the section captures as an empty page with
+  // only its eyebrow text.
+  //
+  // The fix is exporter-side on purpose: this is a static-document
+  // problem, not a website bug, and the site must behave exactly as it
+  // does for real visitors.
+  //
+  // A PDF cannot animate, so a marquee strip is the wrong output anyway.
+  // We rewrite the marquee DOM for capture: lay the photos out as a
+  // static, fully visible grid with no animation and no mask/clipping,
+  // then wait for every image to decode. The result is a grid of build
+  // photos on the page instead of a blank one.
+  // ---------------------------------------------------------------------
+  const imageStats = await page.evaluate(async () => {
+    const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+    const withTimeout = (p, ms) =>
+      Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+
+    // 1. Find marquee-like tracks: the innermost element that directly
+    //    holds the duplicated photo list. Matching on the images rather
+    //    than on a CSS class means this keeps working whether or not the
+    //    animation class is applied (e.g. under prefers-reduced-motion).
+    const tracks = [];
+    document.querySelectorAll("div").forEach((el) => {
+      const kids = Array.from(el.children);
+      const imgs = kids.filter((c) => c.tagName === "IMG");
+      // A marquee track is a row whose children are (mostly) images.
+      if (imgs.length >= 4 && imgs.length / kids.length >= 0.8) {
+        tracks.push(el);
+      }
+    });
+    // Keep only the innermost such tracks (drop ones nested in another).
+    const marqueeTracks = tracks.filter(
+      (t) => !tracks.some((o) => o !== t && t.contains(o))
+    );
+
+    // 2. Rewrite each track as a static, visible grid.
+    marqueeTracks.forEach((track) => {
+      const wrap = track.parentElement;
+      if (wrap) {
+        // Remove the edge fade mask and any overflow clipping so nothing
+        // hides the photos.
+        wrap.style.overflow = "visible";
+        wrap.style.webkitMaskImage = "none";
+        wrap.style.maskImage = "none";
+        wrap.style.height = "auto";
+      }
+      track.style.animation = "none";
+      track.style.transform = "none";
+      track.style.width = "100%";
+      track.style.maxWidth = "100%";
+      track.style.display = "grid";
+      track.style.gridTemplateColumns = "repeat(4, minmax(0, 1fr))";
+      track.style.gap = "8px";
+      track.style.flexWrap = "nowrap";
+
+      // 3. Drop the duplicated half of the photo list (the marquee renders
+      //    the photos twice so it can loop seamlessly).
+      const seen = new Set();
+      Array.from(track.querySelectorAll("img")).forEach((img) => {
+        const src = img.getAttribute("src");
+        if (seen.has(src)) {
+          img.remove();
+          return;
+        }
+        seen.add(src);
+        // Fill the grid cell.
+        img.style.width = "100%";
+        img.style.height = "200px";
+        img.style.objectFit = "cover";
+        img.removeAttribute("loading");
+      });
+    });
+
+    // 4. Force every remaining image on the page to load eagerly and wait
+    //    for it (with a timeout so the export can never deadlock).
+    const imgs = Array.from(document.images);
+    imgs.forEach((img) => {
+      img.loading = "eager";
+      if (!img.getAttribute("src") && !img.getAttribute("srcset")) {
+        return;
+      }
+    });
+    await withTimeout(
+      Promise.all(
+        imgs.map((img) =>
+          img.complete && img.naturalWidth > 0
+            ? Promise.resolve()
+            : new Promise((res) => {
+                img.addEventListener("load", res, { once: true });
+                img.addEventListener("error", res, { once: true });
+              })
+        )
+      ),
+      10000
+    );
+
+    // 5. Give the browser a moment to decode the freshly loaded images.
+    await withTimeout(
+      Promise.all(
+        imgs
+          .filter((img) => img.decode)
+          .map((img) =>
+            img.decode().catch(() => undefined)
+          )
+      ),
+      10000
+    );
+    if (document.fonts && document.fonts.ready) {
+      await withTimeout(document.fonts.ready, 10000);
+    }
+    await delay(300);
+
+    const loaded = imgs.filter((i) => i.complete && i.naturalWidth > 0).length;
+    return {
+      marqueeTracks: marqueeTracks.length,
+      images: imgs.length,
+      loaded,
+    };
+  });
+  console.log(
+    `[export-pdf] images: ${imageStats.loaded}/${imageStats.images} loaded ` +
+      `(${imageStats.marqueeTracks} marquee track(s) rewritten as static grids)`
+  );
 
   // Build the page groups: each top-level block starts a new page unless it
   // has no eyebrow label of its own (e.g. the E-POD reveal stage that
