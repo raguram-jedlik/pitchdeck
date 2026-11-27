@@ -5,10 +5,14 @@ const useCore = process.env.PUPPETEER_CORE === "1";
 const puppeteer = useCore ? require("puppeteer-core") : require("puppeteer");
 const path = require("path");
 const { PDFDocument } = require("pdf-lib");
+const { optimizePdf } = require("./optimize-pdf");
 
 (async () => {
   const url = process.env.EXPORT_URL || "http://localhost:3000";
-  const outPath = path.resolve(__dirname, "..", "Jedlik-Pitch-Deck.pdf");
+  // Output name is overridable so the brief deck and the detailed deck can
+  // be exported by different scripts without editing this file.
+  const outName = process.env.EXPORT_OUT || "Jedlik-Pitch-Deck-Brief.pdf";
+  const outPath = path.resolve(__dirname, "..", outName);
   const contentViewportWidth = 1440;
   // Standard 16:9 widescreen slide size, matching a presentation deck.
   const PAGE_W = 1920;
@@ -200,6 +204,15 @@ const { PDFDocument } = require("pdf-lib");
 
   await browser.close();
   console.log(`Saved ${groupCount} pages to`, outPath);
+
+  // Post-step: shrink the file. Chromium embeds a separate font subset per
+  // page, which bloats these decks; a Ghostscript rewrite de-duplicates
+  // them. Guarded so a failed rewrite can never replace a good export.
+  const opt = await optimizePdf(outPath);
+  console.log(
+    `[optimize-pdf] ${outName}: ${opt.before} -> ${opt.after} bytes ` +
+      `(${opt.pageCount} pages, gs pages ${opt.gsPages}) — ${opt.reason}`
+  );
 })().catch((err) => {
   console.error(err);
   process.exit(1);
