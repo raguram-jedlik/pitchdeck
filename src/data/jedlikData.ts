@@ -67,7 +67,7 @@ export const quadrantPoints: QuadrantPoint[] = [
   { name: "Sina Version-E",   comfort: 58, maneuverability: 44, image: "/assets/rival-sina-version-e.webp",  color: "#60A5FA" },
   { name: "T-Shell Bad Boy",  comfort: 52, maneuverability: 14, image: "/assets/rival-tshell-badboy.webp",   color: "#7F1D1D", labelSide: "right" },
   { name: "Lit Motors C-1",   comfort: 80, maneuverability: 42, image: "/assets/rival-lit-motors-c1.webp",   color: "#1E3A8A" },
-  { name: "Jedlik",           comfort: 88, maneuverability: 88, isJedlik: true,                              color: "#059669" },
+  { name: "Jedlik",           comfort: 88, maneuverability: 88, isJedlik: true, image: "/assets/epod-reveal.jpg",                              color: "#059669" },
 ];
 
 // ---------- Section 4: Team & Advisors ----------
@@ -127,7 +127,7 @@ export const roadmap: Milestone[] = [
     points: [
       "Investment Ask: ₹7 Cr",
       "Valuation: ₹75 Cr",
-      "Goals: MVP Completion, Testing & ARAI Approval",
+      "Goals: MVP Testing & Initial ARAI Approval",
     ],
     isNow: true,
   },
@@ -156,7 +156,7 @@ export const roadmap: Milestone[] = [
     year: "FY2030",
     label: "Series-B",
     points: [
-      "Goals: 16 City Hub, Long Range Variant, Road-Legal Homologation",
+      "Goals: 16 City Hub, Long Range Variant, Global / High-Speed Road-Legal Homologation",
     ],
   },
 ];
@@ -295,7 +295,7 @@ export const b2bSpecs: B2BSpec[] = [
 ];
 
 export const b2bFleet = {
-  eyebrow: "Section 07 — B2B Fleet Solutions",
+  eyebrow: "Section 06 — B2B Fleet Solutions",
   heading: "Fleet-grade last-mile delivery.",
   sub: "Built for India's fleet operators.",
   lede:
@@ -388,7 +388,7 @@ export const marketMetrics: MarketMetric[] = [
     numericValue: 70,
     prefix: "$",
     suffix: "M ARR",
-    description: "Target by 2030 (0.8M units across 15 countries)",
+    description: "Target by 2030 (17.5K units across 15 countries)",
   },
 ];
 
@@ -401,7 +401,7 @@ export const indiaStats: IndiaStat[] = [
   { value: "230M", label: "2-wheelers on Indian roads" },
   { value: "18M", label: "New 2-wheelers sold annually (SIAM 2024)" },
   { value: "1.08M", label: "Electric 2-wheelers sold in 2024 (6% share)" },
-  { value: "$517M", label: "India's enclosed e-2W opportunity by 2030 (17.8K units)" },
+  { value: "$517M", label: "India's enclosed e-2W opportunity by 2030 (129K units)" },
 ];
 
 export interface GeoExpansion {
@@ -552,6 +552,8 @@ export interface MediaCoverageItem {
   image?: string
   fit?: "cover" | "contain"
   kind: "article" | "podcast" | "social"
+  /** Tamil-script headlines need Noto Sans Tamil in the fallback stack. */
+  script?: "tamil"
 }
 
 // Carried over from the jedlik-tron-drive website's Media Coverage page.
@@ -605,6 +607,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
     image: "/assets/media/startup-news-tamil.jpg",
     fit: "contain",
     kind: "article",
+    script: "tamil",
   },
   {
     outlet: "EV Update",
@@ -642,7 +645,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
 
 // ---------- Section 13: Feedback ----------
 export const feedbackCopy = {
-  eyebrow: "Section 13 — Your Verdict",
+  eyebrow: "Section 09 — Your Verdict · continued",
   heading: "Did this land for you?",
   sub: "One click. We read every response.",
   voteUp: "Yes, I'm interested",
@@ -678,3 +681,70 @@ export const investCopy = {
   close: "Close",
 };
 
+
+// ---------- Section headlines: the 01-09 scroll story ----------
+// One source of truth for every eyebrow, headline and 1-line bridge.
+// Section components render these and hold no headlines of their own.
+export const sectionCopy = {
+  hero: {
+    eyebrow: "Section 01 — The Unveil",
+    headline: "MEET THE E-POD.",
+    sub: "Car-grade comfort. Two-wheeler agility. Built for how cities actually move.",
+  },
+  map: {
+    eyebrow: "Section 02 — The Map",
+    headline: "SEVEN TRIED. NONE LANDED TOP-RIGHT.",
+    sub: "Every enclosed commuter forced a compromise\u2014either cramped like a toy or too wide for city traffic. The e-POD sits alone.",
+  },
+  trick: {
+    eyebrow: "Section 03 — The Trick",
+    headline: "HOW TWO WHEELS MOVE LIKE NOTHING ELSE.",
+    sub: "Zero steering column. Dual-wheel steer-by-wire lets the e-POD glide sideways into spaces a scooter can't touch.",
+  },
+  features: {
+    eyebrow: "Section 04 — What the E-POD Comes With",
+    headline: "EVERYTHING A CAR GIVES YOU. NONE OF THE TRAFFIC.",
+    sub: "Fully enclosed, air-conditioned, airbag-protected, and autonomous-ready\u2014at 120 km/hr and 200 km per charge.",
+  },
+  build: {
+    eyebrow: "Section 05 — Building the E-POD",
+    headline: "NOT A RENDER. ALREADY IN STEEL.",
+    sub: "From 3D-printed scale models to a welded tubular chassis and body shell\u2014built in our Chennai workshop.",
+  },
+  fleet: {
+    eyebrow: "Section 06 — B2B Fleet Solutions",
+    headline: "ONE 800 MM PLATFORM. TWO REVENUE ENGINES.",
+    sub: "Swap the rear cabin for a 600 L climate-controlled cargo bay, and the same crab-walking chassis unlocks India's last-mile fleet market.",
+  },
+  market: {
+    eyebrow: "Section 07 — The Market",
+    headline: "230 MILLION RIDERS READY TO UPGRADE.",
+    sub: "Starting with India's monsoon-exposed commuters and scaling across Southeast Asia's two-wheeler megacities.",
+  },
+  customers: {
+    eyebrow: "Section 07 — The Customers \u00b7 continued",
+    headline: "Target customers.",
+  },
+  press: {
+    eyebrow: "Section 08 — In The News",
+    headline: "THE PRESS NOTICED. THE BUILDERS DELIVER.",
+    sub: "10 national and regional features before launch\u2014backed by 15+ years of automotive engineering across TVS, Daimler, Samsung, IIT-M, and Royal Enfield.",
+  },
+  team: {
+    eyebrow: "Section 08 — The Forces \u00b7 continued",
+    headline: "THE TEAM BRINGING THE E-POD ALIVE.",
+  },
+  fuel: {
+    eyebrow: "Section 09 — The Fuel",
+    headline: "BACK THE NEW CLASS.",
+    sub: "Raising \u20b97 Cr Pre-Seed at \u20b975 Cr valuation to take our prototype through testing and approval\u2014and bring the e-POD to the road.",
+  },
+} as const;
+
+// ---------- Section 05: prototype traction strip ----------
+// Validated engineering and commercial proof, shown directly under the
+// fabrication carousel.
+export const buildTraction: { tag: string; title: string }[] = [
+  { tag: "Engineering", title: "3D Shell FEA-validated chassis" },
+  { tag: "Commercial", title: "Signed campus pilot LOI" },
+];

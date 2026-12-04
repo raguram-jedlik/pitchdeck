@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, animate } from "framer-motion";
-import { personas } from "@/data/jedlikData";
+import { personas, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Inline TAM donut for a persona. SVG-only, no chart library.
@@ -93,9 +93,9 @@ export default function Personas() {
   return (
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">Section 11 — The Customers</p>
+        <p className="eyebrow">{sectionCopy.customers.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[16ch] text-ink">
-          Target customers.
+          {sectionCopy.customers.headline}
         </h2>
 
         <div className="mt-4 grid grid-cols-1 gap-px bg-rule sm:grid-cols-3">

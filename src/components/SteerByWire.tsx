@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { steerByWire, crabWalk, type CrabMode } from "@/data/jedlikData";
+import { steerByWire, crabWalk, sectionCopy, type CrabMode } from "@/data/jedlikData";
 
 /**
  * Crab-walk SVG diagram with mode-correct wheel animation.
@@ -82,10 +82,13 @@ export default function SteerByWire() {
   return (
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">Section 08 — The Trick</p>
-        <h2 className="display-lg mt-3 max-w-[16ch] text-ink">
-          The trick with two wheels.
+        <p className="eyebrow">{sectionCopy.trick.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
+          {sectionCopy.trick.headline}
         </h2>
+        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+          {sectionCopy.trick.sub}
+        </p>
 
         <div className="mt-6 grid grid-cols-1 gap-6 border-t border-rule pt-6 md:grid-cols-2 md:gap-8">
           <motion.div

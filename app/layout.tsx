@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Antonio, Roboto_Mono } from "next/font/google";
+import {
+  Space_Grotesk,
+  Inter,
+  Antonio,
+  Roboto_Mono,
+  Noto_Sans_Tamil,
+} from "next/font/google";
 import { brand } from "@/data/jedlikData";
 import "./globals.css";
 
@@ -31,6 +37,14 @@ const labelFont = Roboto_Mono({
   subsets: ["latin"],
   weight: ["500"],
   variable: "--font-label",
+  display: "swap",
+});
+
+// Tamil-script headlines (the Startup News Tamil card). Without this face
+// the Tamil glyphs fall back to missing-glyph boxes.
+const tamilFont = Noto_Sans_Tamil({
+  subsets: ["tamil", "latin"],
+  variable: "--font-tamil",
   display: "swap",
 });
 
@@ -67,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${headlineFont.variable} ${labelFont.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${headlineFont.variable} ${labelFont.variable} ${tamilFont.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
         {children}

@@ -6,6 +6,7 @@ import {
   b2bFleet,
   b2bFeatures,
   b2bSpecs,
+  sectionCopy,
 } from "@/data/jedlikData";
 
 /**
@@ -46,12 +47,12 @@ export default function B2BFleet() {
     <>
       {/* ---------------- Block A — the picture + its features ---------------- */}
       <Block>
-        <p className="eyebrow">{b2bFleet.eyebrow}</p>
-        <h2 className="display-lg mt-3 max-w-[16ch] text-ink">
-          {b2bFleet.heading}
+        <p className="eyebrow">{sectionCopy.fleet.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
+          {sectionCopy.fleet.headline}
         </h2>
         <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
-          {b2bFleet.sub}
+          {sectionCopy.fleet.sub}
         </p>
 
         {/* The uploaded picture, with the features it carries */}

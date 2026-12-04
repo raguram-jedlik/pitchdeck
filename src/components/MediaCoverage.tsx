@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { mediaCoverage, type MediaCoverageItem } from "@/data/jedlikData";
+import { mediaCoverage, sectionCopy, type MediaCoverageItem } from "@/data/jedlikData";
 
 /**
  * Section 12 — the press wall: every article, podcast and community feature
@@ -50,7 +50,18 @@ function Tile({
       <p className="mt-2 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-red">
         {item.outlet}
       </p>
-      <p className="mt-1 line-clamp-3 text-xs leading-snug text-ink">
+      <p
+        className="mt-1 line-clamp-3 text-xs leading-snug text-ink"
+        lang={item.script === "tamil" ? "ta" : undefined}
+        style={
+          item.script === "tamil"
+            ? {
+                fontFamily:
+                  "var(--font-tamil), var(--font-body), system-ui, sans-serif",
+              }
+            : undefined
+        }
+      >
         {item.title}
       </p>
 
@@ -68,13 +79,12 @@ export default function MediaCoverage() {
   return (
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">Section 12 — In The News</p>
-        <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
-          The press noticed.
+        <p className="eyebrow">{sectionCopy.press.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
+          {sectionCopy.press.headline}
         </h2>
         <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
-          Ten features, interviews and podcasts on the e-POD — from national EV
-          press to Tamil startup media.
+          {sectionCopy.press.sub}
         </p>
 
         <div className="mt-4 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-5">

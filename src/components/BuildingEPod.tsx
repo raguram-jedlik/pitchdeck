@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { buildPhotos } from "@/data/jedlikData";
+import { buildPhotos, buildTraction, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Target scroll speed for the marquee, in pixels per second.
@@ -87,7 +87,13 @@ export default function BuildingEPod() {
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <p className="eyebrow text-ink/60">Section 09 — Building the E-POD</p>
+          <p className="eyebrow text-ink/60">{sectionCopy.build.eyebrow}</p>
+          <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
+            {sectionCopy.build.headline}
+          </h2>
+          <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+            {sectionCopy.build.sub}
+          </p>
           <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <div
               ref={trackRef}
@@ -115,6 +121,18 @@ export default function BuildingEPod() {
               ))}
             </div>
           </div>
+
+          {/* Milestone / traction strip — validated engineering + commercial proof */}
+          <ul className="mt-5 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2">
+            {buildTraction.map((t) => (
+              <li key={t.title} className="bg-paper-2 px-4 py-3">
+                <p className="eyebrow">{t.tag}</p>
+                <p className="mt-1 font-display text-sm font-semibold text-ink md:text-base">
+                  {t.title}
+                </p>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>

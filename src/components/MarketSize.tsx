@@ -6,6 +6,7 @@ import {
   marketMetrics,
   indiaStats,
   geoExpansion,
+  sectionCopy,
 } from "@/data/jedlikData";
 
 function CountUpNumber({
@@ -178,12 +179,12 @@ export default function MarketSize() {
   return (
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">Section 10 — The Market</p>
+        <p className="eyebrow">{sectionCopy.market.eyebrow}</p>
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">
-          Market potential.
+          {sectionCopy.market.headline}
         </h2>
-        <p className="mt-3 max-w-xl text-sm text-muted md:text-base">
-          India: $517M SAM · World: $1.6B SAM · 2030 forecast.
+        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+          {sectionCopy.market.sub}
         </p>
 
         {/* Funnel — icon + count + description, aligned like the India stats below.

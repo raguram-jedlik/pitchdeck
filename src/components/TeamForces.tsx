@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { founders, mentors, teamHighlight } from "@/data/jedlikData";
+import { founders, mentors, teamHighlight, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Founders + mentors.
@@ -33,15 +33,9 @@ export default function TeamForces() {
   return (
     <section className="relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck overflow-hidden">
-        <p className="eyebrow">Section 03 — The Forces</p>
-        <h2 className="display-lg mt-3 max-w-[16ch] text-ink">
-          The team that will bring{" "}
-          <img
-            src="/images/question-mark-epod.png"
-            alt="Jedlik"
-            className="relative top-[0.12em] inline-block h-[0.7em] w-auto align-middle"
-          />{" "}
-          alive.
+        <p className="eyebrow">{sectionCopy.team.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
+          {sectionCopy.team.headline}
         </h2>
 
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { roadmap } from "@/data/jedlikData";
+import { roadmap, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Funding roadmap. Mobile: horizontal snap-scroll row. Desktop: vertical
@@ -25,16 +25,13 @@ export default function RoadmapScrolly() {
       className="relative px-6 py-5 md:px-10 md:py-7"
     >
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">Section 04 — The Fuel</p>
+        <p className="eyebrow">{sectionCopy.fuel.eyebrow}</p>
         <h2 className="display-lg mt-4 max-w-[18ch] text-ink">
-          The fuel needed to bring{" "}
-          <img
-            src="/images/question-mark-epod.png"
-            alt="Jedlik"
-            className="relative top-[0.15em] inline-block h-[1em] w-auto align-baseline"
-          />{" "}
-          alive.
+          {sectionCopy.fuel.headline}
         </h2>
+        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+          {sectionCopy.fuel.sub}
+        </p>
 
         {/* Mobile: horizontal snap-scroll row.
             pt-4 reserves room for the "Now" badge — overflow-x-auto forces

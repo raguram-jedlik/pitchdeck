@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { quadrantPoints, brand } from "@/data/jedlikData";
+import { quadrantPoints, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Positioning map — true 4-quadrant scatter graph with vehicle images for
- * rivals and a question-mark silhouette for Jedlik. Optimised for mobile:
- * the chart scales down cleanly and Jedlik's silhouette is positioned in
+ * rivals and the actual e-POD render for Jedlik. Optimised for mobile:
+ * the chart scales down cleanly and the e-POD render is positioned in
  * the only empty quadrant (top-right, the highest comfort / highest
  * maneuverability quadrant).
  *
@@ -28,10 +28,13 @@ export default function QuadrantChart() {
   return (
     <section className="relative px-2 py-4 sm:px-4 md:px-10 md:py-6">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow px-2 sm:px-0">Section 02 — The Map</p>
-        <h2 className="display-lg mt-3 max-w-[18ch] px-2 text-ink sm:px-0">
-          What&apos;s on the road today?
+        <p className="eyebrow px-2 sm:px-0">{sectionCopy.map.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[20ch] px-2 text-ink sm:px-0">
+          {sectionCopy.map.headline}
         </h2>
+        <p className="mt-3 max-w-[52ch] px-2 text-base text-muted sm:px-0 md:text-lg">
+          {sectionCopy.map.sub}
+        </p>
 
         {/* Chart container — square aspect keeps the scatter readable on mobile.
             Percent-based left/top on plotted points below are relative to
@@ -133,7 +136,7 @@ export default function QuadrantChart() {
             );
           })}
 
-          {/* Jedlik — silhouette + question mark, lands last in the empty quadrant */}
+          {/* Jedlik — the actual e-POD render, lands last in the empty quadrant */}
           <motion.div
             initial={{ opacity: 0, scale: 0.6 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -156,18 +159,10 @@ export default function QuadrantChart() {
             <div className="absolute bottom-full left-1/2 mb-1 h-14 w-20 -translate-x-1/2 md:h-20 md:w-28">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={brand.silhouette}
-                alt="E-POD silhouette"
-                className="h-full w-full object-contain"
+                src={jedlik.image}
+                alt="The Jedlik e-POD"
+                className="h-full w-full object-cover"
               />
-              {/* The question mark rides above the silhouette rather than
-               * sitting on the bodywork. Centred over the dark shape it
-               * was unreadable — the white glyph and the black body
-               * fought each other and the mark looked like a smudge on
-               * the vehicle instead of a question about it. */}
-              <span className="absolute -top-1 left-1/2 -translate-x-1/2 font-display text-3xl font-extrabold leading-none text-paper drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] md:text-5xl">
-                ?
-              </span>
             </div>
             <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 hidden whitespace-nowrap text-center font-display text-[0.75rem] font-bold uppercase text-red sm:block md:text-sm">
               {jedlik.name}
