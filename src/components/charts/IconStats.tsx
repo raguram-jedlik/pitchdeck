@@ -276,7 +276,7 @@ export function ValuePropStrip({ items }: { items: string[] }) {
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
-    <div ref={ref} className="grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+    <div ref={ref} className="grid items-start gap-px border border-rule bg-paper-2 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => {
         const Icon = generalIcons[item] ?? ComfortIcon;
         return (

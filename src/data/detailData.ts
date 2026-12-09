@@ -356,23 +356,23 @@ export const goToMarket = [
   {
     stage: "Pilot",
     scale: "1,000 units / year",
-    detail: "3-month free beta trial on early vehicles.",
+    detail: "3-month free beta trial · first vehicles in market",
   },
   {
     stage: "Scaling up",
     scale: "10,000 units / year",
-    detail: "More free-trial units in market.",
+    detail: "Free-trial units in market · Year 5: 25,000 units, 3 cities",
   },
   {
     stage: "Partnership",
     scale: "Delivery-service partnerships",
-    detail: "Fleet and delivery channel opens up alongside direct sales.",
+    detail: "Fleet channel · direct sales · 25,000 units by Year 5",
   },
   {
     stage: "Break-even",
     scale: "120,000–180,000 units / year",
     detail:
-      "Affordable version at ₹2.5 to 3.5 lakh. EBITDA break-even lands in the 120,000–180,000 unit band. Ultraviolette has put EBITDA break-even at 120,000 units, River targets 180,000–240,000 and full operational break-even at 300,000, and Ather first turned EBITDA-positive at a 373,000-unit run-rate. Our band sits below all three because our ₹2.5–3.5 lakh price earns more gross profit per unit than River's ₹1.5 lakh Indie. This is above our Year-5 target of 25,000 units and is reached in Year 8–10, after this round and the Series B it unlocks.",
+      "₹2.5–3.5 lakh price · Year 8–10 · Ultraviolette 120,000 · River 180,000–240,000 (300,000 full) · Ather 373,000 units/yr",
   },
 ];
 
@@ -430,19 +430,19 @@ export const capTable: Holder[] = [
 export const operations = [
   {
     title: "Regulatory pathway",
-    body: "CMVR homologation testing runs through GARC, with ARAI engaged as the vehicle manufacturer for formal consultation. Status: not yet certified — no ARAI or ICAT approval and no IP rating to date.",
+    body: "GARC testing · ARAI as vehicle manufacturer · Status: not certified — no ARAI or ICAT approval, no IP rating",
   },
   {
     title: "Tyres — BKT",
-    body: "Tyre supply is through BKT, which now manufactures tyres itself rather than reselling them, giving direct control over quality, specification and supply continuity for a high-wear consumable.",
+    body: "BKT manufactures in-house · Direct control of quality, specification and supply · High-wear consumable",
   },
   {
     title: "Service and charging",
-    body: "Service centres and charging infrastructure are delivered through third-party partners rather than built in-house. The company does not carry a service network on its own balance sheet.",
+    body: "Third-party partners · No owned service network on the balance sheet",
   },
   {
     title: "Redundancy prevention",
-    body: "An additional motor is fitted in the steering system, so a single motor failure does not lose steering control.",
+    body: "Steering-system second motor · Single motor failure does not lose steering control",
   },
 ];
 

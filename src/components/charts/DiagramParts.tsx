@@ -291,7 +291,7 @@ export function CanvasBlockGrid({
 
   return (
     <div
-      className={`grid gap-px border border-rule bg-rule ${
+      className={`grid items-start gap-px border border-rule bg-paper-2 ${
         columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
       }`}
     >
@@ -345,7 +345,15 @@ export function StageTimeline({
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <div ref={ref} className="grid gap-px border border-rule bg-rule md:grid-cols-2 lg:grid-cols-4">
+    // `items-start` stops the short stage cards from stretching to the
+    // height of the tallest sibling, which left a blank panel beside the
+    // break-even card. The container keeps `bg-paper-2` rather than
+    // `bg-rule` so the area below the shorter cards reads as paper, not as
+    // a grey stripe; the `gap-px` hairlines still separate the cards.
+    <div
+      ref={ref}
+      className="grid items-start gap-px border border-rule bg-paper-2 md:grid-cols-2 lg:grid-cols-4"
+    >
       {stages.map((s, i) => (
         <motion.div
           key={s.stage}

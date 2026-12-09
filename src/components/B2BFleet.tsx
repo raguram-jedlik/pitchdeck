@@ -182,7 +182,7 @@ export default function B2BFleet() {
             </h3>
             {/* Two columns even on a phone: the cards are short, and a
                 single column would stretch the slide to six stacked rows. */}
-            <div className="mt-2 grid grid-cols-2 gap-px border border-rule bg-rule">
+            <div className="mt-2 grid items-start grid-cols-2 gap-px border border-rule bg-paper-2">
               {b2bSpecs.map((s, i) => (
                 <motion.div
                   key={s.spec}
