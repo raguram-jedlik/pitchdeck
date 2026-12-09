@@ -200,7 +200,7 @@ export const productSpecs = {
     },
     {
       label: "Airbags",
-      note: "Automotive-grade safety restraint built into the cabin.",
+      note: "A safety restraint built into the cabin.",
     },
     {
       label: "Air Conditioning",
@@ -368,27 +368,30 @@ export interface MarketMetric {
 export const marketMetrics: MarketMetric[] = [
   {
     label: "TAM",
-    value: "$7.0B/yr",
-    numericValue: 7.0,
+    value: "$5.2B/yr",
+    numericValue: 5.2,
     prefix: "$",
     suffix: "B/yr",
-    description: "Every 2-wheeler sold worldwide per year (60M units)",
+    description:
+      "India's annual new two-wheeler market — 21.7M units a year, valued at the e-POD's ₹2 L price point (SIAM, FY2025-26)",
   },
   {
     label: "SAM",
-    value: "$1.6B/yr",
-    numericValue: 1.6,
+    value: "$355M/yr",
+    numericValue: 355,
     prefix: "$",
-    suffix: "B/yr",
-    description: "Enclosed, weatherproof segment (3.5M units globally)",
+    suffix: "M/yr",
+    description:
+      "The electric two-wheeler segment in India — 1.47M units a year at 6.6% of sales, valued at ₹2 L (Vahan, FY2025-26)",
   },
   {
     label: "SOM",
-    value: "$70M ARR",
+    value: "$70M/yr",
     numericValue: 70,
     prefix: "$",
-    suffix: "M ARR",
-    description: "Target by 2030 (17.5K units across 15 countries)",
+    suffix: "M/yr",
+    description:
+      "10,000–50,000 units a year by Year 5 across three cities — 0.7% to 3.4% of the electric two-wheeler segment",
   },
 ];
 
@@ -398,29 +401,70 @@ export interface IndiaStat {
 }
 
 export const indiaStats: IndiaStat[] = [
-  { value: "230M", label: "2-wheelers on Indian roads" },
-  { value: "18M", label: "New 2-wheelers sold annually (SIAM 2024)" },
-  { value: "1.08M", label: "Electric 2-wheelers sold in 2024 (6% share)" },
-  { value: "$517M", label: "India's enclosed e-2W opportunity by 2030 (129K units)" },
+  { value: "21.7M", label: "New two-wheelers sold in India (SIAM, FY2025-26)" },
+  { value: "1.47M", label: "Electric two-wheelers sold in India — 6.6% of the segment (Vahan, FY2025-26)" },
+  { value: "230–250M", label: "Two-wheelers on Indian roads (estimate)" },
+  { value: "₹2,944 Cr", label: "India's electric two-wheeler segment at the e-POD's ₹2 L price point" },
 ];
 
 export interface GeoExpansion {
   region: string;
-  value: number; // for bar width scaling in $M
+  /** Annual electric two- and three-wheeler sales in the region (units). */
+  value: number;
+  /** Display string for the market size. */
   display: string;
-  /** Position on the world map (percentage of 950x620 viewBox). */
-  mapX: number;
-  mapY: number;
+  /** Short note on what this region means for us. */
+  note: string;
 }
 
 export const geoExpansion: GeoExpansion[] = [
-  { region: "India",            value: 517, display: "$517M",  mapX: 68.5,  mapY: 43.0 },
-  { region: "Vietnam + Thailand", value: 86,  display: "$86M",   mapX: 78.02, mapY: 46.71 },
-  { region: "Indonesia",        value: 63,  display: "$63M",   mapX: 79.91, mapY: 55.82 },
-  { region: "EU-5",             value: 40,  display: "$40M+",  mapX: 49.5,  mapY: 30.5 },
-  { region: "USA",              value: 20,  display: "$20M",   mapX: 21.71, mapY: 33.57 },
-  { region: "Brazil",           value: 8,   display: "$8M",    mapX: 33.0,  mapY: 64.0 },
+  {
+    region: "India",
+    value: 2100000,
+    display: "2.1M e-2W/3W a year",
+    note: "Home market. 1.47M electric two-wheelers in FY2025-26 — our beachhead.",
+  },
+  {
+    region: "Vietnam",
+    value: 740000,
+    display: "740K e-2W/3W a year",
+    note: "Largest e-2W market outside China and India; 23% electric share.",
+  },
+  {
+    region: "Indonesia",
+    value: 87000,
+    display: "87K e-2W/3W a year",
+    note: "Archipelago delivery market; among the world's top 10 e-2W markets.",
+  },
+  {
+    region: "EU-5",
+    value: 65300,
+    display: "65K e-2W/3W a year",
+    note: "France, Germany, Italy, Spain, Netherlands combined.",
+  },
+  {
+    region: "Thailand",
+    value: 24000,
+    display: "24K e-2W/3W a year",
+    note: "Regional hub for the Southeast Asia build-out.",
+  },
+  {
+    region: "USA",
+    value: 8300,
+    display: "8.3K e-2W/3W a year",
+    note: "Small today — a premium niche market, not a volume play.",
+  },
+  {
+    region: "Brazil",
+    value: 8900,
+    display: "8.9K e-2W/3W a year",
+    note: "0.7% electric penetration — early, but unproven for us.",
+  },
 ];
+
+/** Source note for the geo expansion block — rendered under the list. */
+export const geoExpansionSource =
+  "Electric two- and three-wheeler sales, 2025 — IEA Global EV Data Explorer (Global EV Outlook 2026).";
 
 // ---------- Section 9: Personas ----------
 export interface Persona {
@@ -694,7 +738,7 @@ export const sectionCopy = {
   map: {
     eyebrow: "Section 02 — The Map",
     headline: "SEVEN TRIED. NONE LANDED TOP-RIGHT.",
-    sub: "Every enclosed commuter forced a compromise\u2014either cramped like a toy or too wide for city traffic. The e-POD sits alone.",
+    sub: "Every enclosed commuter forced a compromise—either cramped like a toy or too wide for city traffic. The e-POD sits alone.",
   },
   trick: {
     eyebrow: "Section 03 — The Trick",
@@ -704,12 +748,12 @@ export const sectionCopy = {
   features: {
     eyebrow: "Section 04 — What the E-POD Comes With",
     headline: "EVERYTHING A CAR GIVES YOU. NONE OF THE TRAFFIC.",
-    sub: "Fully enclosed, air-conditioned, airbag-protected, and autonomous-ready\u2014at 120 km/hr and 200 km per charge.",
+    sub: "Fully enclosed, air-conditioned, airbag-protected, and autonomous-ready—at 120 km/hr and 200 km per charge.",
   },
   build: {
     eyebrow: "Section 05 — Building the E-POD",
     headline: "NOT A RENDER. ALREADY IN STEEL.",
-    sub: "From 3D-printed scale models to a welded tubular chassis and body shell\u2014built in our Chennai workshop.",
+    sub: "From 3D-printed scale models to a welded tubular chassis and body shell—built in our Chennai workshop.",
   },
   fleet: {
     eyebrow: "Section 06 — B2B Fleet Solutions",
@@ -718,26 +762,26 @@ export const sectionCopy = {
   },
   market: {
     eyebrow: "Section 07 — The Market",
-    headline: "230 MILLION RIDERS READY TO UPGRADE.",
-    sub: "Starting with India's monsoon-exposed commuters and scaling across Southeast Asia's two-wheeler megacities.",
+    headline: "230–250 MILLION RIDERS READY TO UPGRADE.",
+    sub: "India: 21.7M two-wheelers a year · 1.47M of them electric · our Year-5 target: 10,000–50,000 units, with break-even for the business further out at 100,000–150,000 units a year.",
   },
   customers: {
-    eyebrow: "Section 07 — The Customers \u00b7 continued",
+    eyebrow: "Section 07 — The Customers · continued",
     headline: "Target customers.",
   },
   press: {
     eyebrow: "Section 08 — In The News",
     headline: "THE PRESS NOTICED. THE BUILDERS DELIVER.",
-    sub: "10 national and regional features before launch\u2014backed by 15+ years of automotive engineering across TVS, Daimler, Samsung, IIT-M, and Royal Enfield.",
+    sub: "10 national and regional features before launch—backed by 15+ years of automotive engineering across TVS, Daimler, Samsung, IIT-M, and Royal Enfield.",
   },
   team: {
-    eyebrow: "Section 08 — The Forces \u00b7 continued",
+    eyebrow: "Section 08 — The Forces · continued",
     headline: "THE TEAM BRINGING THE E-POD ALIVE.",
   },
   fuel: {
     eyebrow: "Section 09 — The Fuel",
     headline: "BACK THE NEW CLASS.",
-    sub: "Raising \u20b97 Cr Pre-Seed at \u20b975 Cr valuation to take our prototype through testing and approval\u2014and bring the e-POD to the road.",
+    sub: "Raising ₹7 Cr Pre-Seed at ₹75 Cr valuation to take our prototype through testing and approval—and bring the e-POD to the road.",
   },
 } as const;
 

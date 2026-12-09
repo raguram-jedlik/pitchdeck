@@ -9,19 +9,15 @@ import {
   validationTiles,
   canvasBlocks,
   revenueStreams,
-  bomRows,
   unitEconomics,
   productionPlan,
   darkFactory,
-  equipmentAllocation,
   goToMarket,
   fundUse,
-  burn,
   capTable,
   operations,
   patents,
   milestones,
-  projectionHeadline,
 } from "@/data/detailData";
 import DetailNav from "@/components/DetailNav";
 import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
@@ -36,7 +32,6 @@ import { SpecTile } from "@/components/charts/SpecVisuals";
 import {
   CanvasWheel,
   CanvasBlockGrid,
-  CompareBars,
   StageTimeline,
 } from "@/components/charts/DiagramParts";
 import ValidationCollage from "@/components/charts/ValidationCollage";
@@ -328,7 +323,7 @@ export default function DetailPage() {
         index="04"
         eyebrow="Product"
         title="What the e-POD is"
-        lede="A fully enclosed two-wheeled electric vehicle. Car-grade safety and weather protection at two-wheeler scale."
+        lede="A fully enclosed two-wheeled electric vehicle. Weather protection at two-wheeler scale."
       >
         <div>
           <p className="eyebrow">What it promises</p>
@@ -433,124 +428,25 @@ export default function DetailPage() {
         index="08"
         eyebrow="Unit economics"
         title="What one vehicle costs, and what it earns"
-        lede="The full material bill of materials, and where cost lands as volume scales."
+        lede="Three numbers per vehicle: what it costs to build, the margin it carries, and what the customer finally pays."
         blocks={[
-          {
-            key: "cost-split",
-            label: "Where the cost sits, and the cost curve",
-            node: (
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-                <div className="min-w-0">
-                  <p className="eyebrow">Where the cost sits</p>
-                  <div className="mt-5">
-                    <DonutChart
-                      slices={bomRows.map((r, i) => ({
-                        label: r.element,
-                        value: r.percent,
-                        color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
-                      }))}
-                      size={200}
-                      thickness={30}
-                      centreLabel="Total BOM"
-                      centreValue={unitEconomics.bomTotal}
-                    />
-                  </div>
-                </div>
-
-                <div className="min-w-0">
-                  <p className="eyebrow">The cost curve as volume scales</p>
-                  <div className="mt-5">
-                    <LineChart
-                      labels={["Prototype", "100K units", "Sell price"]}
-                      series={[
-                        {
-                          name: "Cost per vehicle",
-                          color: "ink",
-                          points: [
-                            { y: Number(unitEconomics.prototypeValue) },
-                            { y: Number(unitEconomics.volumeValue) },
-                            { y: Number(unitEconomics.sellPriceValue) },
-                          ],
-                        },
-                      ]}
-                      logScale={false}
-                      format="rupeesK"
-                      height={230}
-                    />
-                  </div>
-                  <Note>
-                    Cost falls as volume rises; the sell price holds. The gap between them
-                    is the gross profit on every vehicle.
-                  </Note>
-                </div>
-              </div>
-            ),
-          },
           {
             key: "economics-headline",
             label: "The headline numbers",
             node: (
               <>
-                <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-4">
-                  <Stat label="Total BOM" value={unitEconomics.bomTotal} accent />
-                  <Stat label="Prototype cost" value={unitEconomics.prototype} />
-                  <Stat label="Volume cost (100K)" value={unitEconomics.volume} />
-                  <Stat label="Sell price" value={unitEconomics.sellPrice} />
-                  <Stat
-                    label="Gross profit per vehicle"
-                    value={unitEconomics.grossProfit}
-                    span={2}
-                  />
-                  <Stat
-                    label="Gross margin"
-                    value={unitEconomics.grossMargin}
-                    accent
-                    span={2}
-                  />
+                <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-3">
+                  <Stat label="BOM cost" value={unitEconomics.bomTotal} accent />
+                  <Stat label="Gross margin" value={unitEconomics.grossMargin} accent />
+                  <Stat label="Final cost" value={unitEconomics.sellPrice} />
                 </div>
 
                 <p className="mt-6 bg-paper-2 px-4 py-3 font-display text-base font-semibold leading-relaxed tracking-tight text-ink md:text-lg">
                   {unitEconomics.headline}
                 </p>
+
+                <Note>{unitEconomics.note}</Note>
               </>
-            ),
-          },
-          {
-            key: "full-bom",
-            label: "Full bill of materials",
-            node: (
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-                <div className="min-w-0">
-                  <p className="eyebrow">Full bill of materials</p>
-                  <div className="mt-5">
-                    <DataTable
-                      head={["Cost element", "Share", "Per vehicle", "Contents"]}
-                      rows={bomRows.map((r) => [
-                        r.element,
-                        `${r.percent}%`,
-                        r.rupees,
-                        r.contents,
-                      ])}
-                    />
-                  </div>
-                </div>
-                <div className="min-w-0">
-                  <p className="eyebrow">Where the cost sits</p>
-                  <div className="mt-5">
-                    <DonutChart
-                      slices={bomRows.map((r, i) => ({
-                        label: r.element,
-                        value: r.percent,
-                        color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
-                      }))}
-                      size={200}
-                      thickness={30}
-                      centreLabel="Total BOM"
-                      centreValue={unitEconomics.bomTotal}
-                    />
-                  </div>
-                </div>
-              </div>
             ),
           },
           {
@@ -592,94 +488,23 @@ export default function DetailPage() {
                   {darkFactory.headline}
                 </p>
 
-                <div className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-4">
-                  <Stat label="Equipment CapEx" value={darkFactory.capex} accent />
-                  <Stat label="Staff" value={darkFactory.staff} />
-                  <Stat label="Takt" value={darkFactory.takt} />
-                  <Stat label="Payback" value={darkFactory.payback} />
+                <div className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-3">
+                  <Stat label="Staff" value={darkFactory.staff} accent />
+                  <Stat label="CapEx (whole factory)" value={darkFactory.capex} accent />
+                  <Stat label="Output" value={darkFactory.output} />
                 </div>
+
+                <p className="mt-6 text-sm leading-relaxed text-muted">{darkFactory.roi}</p>
               </>
-            ),
-          },
-          {
-            key: "compare",
-            label: "Dark factory against manual CKD",
-            node: (
-              <div className="mt-8">
-                <p className="eyebrow">Dark factory against manual CKD</p>
-                <div className="mt-5">
-                  <CompareBars
-                    rows={[
-                      {
-                        label: "Equipment CapEx",
-                        ours: darkFactory.capex,
-                        theirs: darkFactory.capexManual,
-                        effect: "~60% lower upfront",
-                        oursValue: 7,
-                        theirsValue: 20,
-                      },
-                      {
-                        label: "Staff",
-                        ours: `${darkFactory.staff} staff`,
-                        theirs: `${darkFactory.staffManual} staff`,
-                        effect: "~90% headcount reduction",
-                        oursValue: 7,
-                        theirsValue: 72,
-                      },
-                    ]}
-                  />
-                </div>
-              </div>
-            ),
-          },
-          {
-            key: "output",
-            label: "Output and savings",
-            node: (
-              <div className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-4">
-                <Stat label="Output" value={darkFactory.output} />
-                <Stat label="Operating days" value={darkFactory.days} />
-                <Stat label="Efficiency" value={darkFactory.oee} />
-                <Stat
-                  label="Annual labour saving"
-                  value={darkFactory.labourSaving}
-                  accent
-                />
-              </div>
             ),
           },
         ]}
       />
 
-      {/* ---------- 10 Equipment allocation ---------- */}
-      <Section
-        id="equipment"
-        index="10"
-        eyebrow="Manufacturing"
-        title="Equipment allocation"
-        lede="What the equipment budget buys, item by item."
-      >
-          <div className="mt-5 space-y-3">
-            {equipmentAllocation.map((e) => (
-              <div key={e.item} className="bg-paper-2 px-4 py-3">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm font-medium text-ink">{e.item}</span>
-                  <span className="font-display text-sm font-bold text-ink">{e.share}%</span>
-                </div>
-                <div className="mt-2 h-2 w-full bg-rule">
-                  <div className="h-2 bg-red" style={{ width: `${e.share}%` }} />
-                </div>
-              </div>
-            ))}
-          </div>
-
-        <p className="mt-6 text-sm leading-relaxed text-muted">{darkFactory.roi}</p>
-      </Section>
-
       {/* ---------- 10 Go to market ---------- */}
       <Section
         id="gtm"
-        index="11"
+        index="10"
         eyebrow="Go to market"
         title="The path from pilot to break-even"
         lede="Four stages, each with a different scale and a different commercial model."
@@ -690,10 +515,10 @@ export default function DetailPage() {
       {/* ---------- 11 The round ---------- */}
       <SectionPages
         id="round"
-        index="12"
+        index="11"
         eyebrow="The round"
         title="₹7 crore, and exactly what it buys"
-        lede="Every rupee is assigned to a named milestone. This is the plan, not the intention."
+        lede="Every rupee is assigned to a named use. This is the plan, not the intention."
         blocks={[
           {
             key: "allocation",
@@ -708,11 +533,18 @@ export default function DetailPage() {
                       value: f.percent,
                       color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
                     }))}
-                    centreLabel="Total round"
+                    centreLabel="Headcount only"
                     centreValue="₹7 Cr"
                     showLegend={false}
                     bare
                   />
+                  <p className="mt-5 text-xs leading-relaxed text-muted">
+                    <span className="font-display font-bold uppercase tracking-[0.16em] text-ink">
+                      Headcount and salaries only.
+                    </span>{" "}
+                    This split covers people — engineering, product, sales and operations.
+                    The rest of the round goes to the factory, tooling and working capital.
+                  </p>
                 </div>
 
                 <div className="space-y-5">
@@ -742,28 +574,13 @@ export default function DetailPage() {
               </div>
             ),
           },
-          {
-            key: "burn",
-            label: "Burn and runway",
-            node: (
-              <div>
-                <p className="eyebrow">Burn and runway</p>
-                <div className="mt-5 grid gap-px border border-rule bg-rule md:grid-cols-3">
-                  <Stat label="Monthly burn" value={burn.monthly} accent />
-                  <Stat label="Runway" value={burn.runway} />
-                  <Stat label="Capital at current burn" value={burn.implied} />
-                </div>
-                <Note>{burn.note}</Note>
-              </div>
-            ),
-          },
         ]}
       />
 
       {/* ---------- 12 Cap table ---------- */}
       <Section
         id="captable"
-        index="13"
+        index="12"
         eyebrow="Cap table"
         title="Who owns the company"
         lede="Founders hold 87%. The incubator and the three angels hold the balance."
@@ -813,7 +630,7 @@ export default function DetailPage() {
       {/* ---------- 13 Operations ---------- */}
       <Section
         id="operations"
-        index="14"
+        index="13"
         eyebrow="Operations and supply chain"
         title="How the company operates"
         lede="Deliberately asset-light where it does not need to be, and rigorous where safety demands it."
@@ -833,7 +650,7 @@ export default function DetailPage() {
       {/* ---------- 14 IP ---------- */}
       <Section
         id="ip"
-        index="15"
+        index="14"
         eyebrow="Intellectual property"
         title="Two patents"
         lede="One granted, one published and under examination. International filings are funded by this round."
@@ -862,22 +679,11 @@ export default function DetailPage() {
       {/* ---------- 15 Projection ---------- */}
       <SectionPages
         id="projection"
-        index="16"
+        index="15"
         eyebrow="Financial projection"
-        title="Fourteen years, five milestones"
-        lede="Figures in USD at ₹83 to the dollar. This is the forecast that sits behind the round."
+        title="The projection"
+        lede="Revenue and valuation against years counted from Year 1, the start of the plan. Figures in USD at ₹83 to the dollar."
         blocks={[
-          {
-            key: "headline",
-            label: "The projection at a glance",
-            node: (
-              <div className="grid gap-px border border-rule bg-rule md:grid-cols-3 lg:grid-cols-6">
-                {projectionHeadline.map((p) => (
-                  <Stat key={p.label} label={p.label} value={p.value} />
-                ))}
-              </div>
-            ),
-          },
           {
             key: "chart",
             label: "Revenue and valuation, on a log scale",
@@ -886,7 +692,7 @@ export default function DetailPage() {
                 <p className="eyebrow">Revenue and valuation, on a log scale</p>
                 <div className="mt-5">
                   <LineChart
-                    labels={milestones.map((m) => m.year)}
+                    labels={milestones.map((_, i) => `Year ${i + 1}`)}
                     series={[
                       {
                         name: "Revenue",
@@ -907,32 +713,14 @@ export default function DetailPage() {
             ),
           },
           {
-            key: "table",
-            label: "The milestones behind the forecast",
-            node: (
-              <div className="mt-10">
-                <DataTable
-                  head={["Year", "Milestone", "Units", "Revenue", "Valuation"]}
-                  rows={milestones.map((m) => [
-                    m.year,
-                    m.label,
-                    m.units,
-                    m.revenue,
-                    m.valuation,
-                  ])}
-                />
-              </div>
-            ),
-          },
-          {
             key: "note",
             label: "What the forecast depends on",
             node: (
               <Note>
-                Breakeven lands in FY2035, Year 8. Gross margin opens at 10% and widens to
-                30% as volume scales. Across the same period, capital raised grows
-                steadily while valuation compounds far faster — that multiple expansion is
-                what the plan depends on.
+                Breakeven lands in Year 8. Gross margin starts at 15% and widens
+                toward 25% as volume scales. Across the same period, capital raised
+                grows steadily while valuation compounds far faster — that multiple
+                expansion is what the plan depends on.
               </Note>
             ),
           },

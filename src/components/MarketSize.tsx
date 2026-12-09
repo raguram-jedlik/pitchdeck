@@ -6,6 +6,7 @@ import {
   marketMetrics,
   indiaStats,
   geoExpansion,
+  geoExpansionSource,
   sectionCopy,
 } from "@/data/jedlikData";
 
@@ -45,9 +46,9 @@ function CountUpNumber({
 
 /**
  * Market icon — a small inline SVG that represents the funnel stage.
- * TAM = world globe (every 2-wheeler sold), SAM = a 2-wheeler silhouette
- * inside a target ring (the enclosed slice), SOM = a flag on a rising
- * bar (the capturable target).
+ * TAM = a globe (the whole two-wheeler market), SAM = a 2-wheeler
+ * silhouette inside a target ring (the electric slice), SOM = a flag on a
+ * rising bar (the capturable target).
  */
 function MarketIcon({ kind }: { kind: string }) {
   if (kind === "TAM") {
@@ -96,7 +97,7 @@ function MarketIcon({ kind }: { kind: string }) {
  */
 function IndiaStatIcon({ label }: { label: string }) {
   const common = { viewBox: "0 0 64 64", className: "h-8 w-8 md:h-9 md:w-9", "aria-hidden": true } as const;
-  if (/2-wheelers on/i.test(label)) {
+  if (/on Indian roads/i.test(label)) {
     // Fleet — a scooter side-profile, unambiguous "two-wheeler" read
     return (
       <svg {...common}>
@@ -113,7 +114,7 @@ function IndiaStatIcon({ label }: { label: string }) {
       </svg>
     );
   }
-  if (/sold annually/i.test(label)) {
+  if (/New two-wheelers sold/i.test(label)) {
     // Sales — upward bar trend
     return (
       <svg {...common}>
@@ -123,7 +124,7 @@ function IndiaStatIcon({ label }: { label: string }) {
       </svg>
     );
   }
-  if (/electric 2-wheelers/i.test(label)) {
+  if (/Electric two-wheelers/i.test(label)) {
     // EV share — bolt
     return (
       <svg {...common}>
@@ -174,8 +175,6 @@ function MetricCard({
 }
 
 export default function MarketSize() {
-  const maxGeo = Math.max(...geoExpansion.map((g) => g.value));
-
   return (
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
@@ -192,7 +191,7 @@ export default function MarketSize() {
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
           <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-            Global
+            India, sized at the e-POD's price point
           </h3>
 
           {/* Mobile layout */}
@@ -249,19 +248,26 @@ export default function MarketSize() {
             Where we go next
           </h3>
 
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-5">
+          <ul className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {geoExpansion.map((g) => (
               <li
                 key={g.region}
-                className="flex items-baseline justify-between border-b border-rule py-1.5"
+                className="bg-paper-2 p-3 md:p-4"
               >
-                <span className="font-display text-xs font-semibold text-ink">
-                  {g.region}
-                </span>
-                <span className="font-display text-xs text-red">{g.display}</span>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display text-xs font-semibold text-ink">
+                    {g.region}
+                  </span>
+                  <span className="font-display text-xs text-red">{g.display}</span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted">{g.note}</p>
               </li>
             ))}
           </ul>
+
+          <p className="mt-2 max-w-[62ch] text-[11px] leading-relaxed text-muted">
+            {geoExpansionSource}
+          </p>
         </div>
       </div>
     </section>

@@ -20,8 +20,6 @@ export const snapshot = [
   { label: "Stage", value: "TRL 5 — prototype stage, field-trialed" },
   { label: "Prototypes built", value: "Two — Alpha and Beta" },
   { label: "Granted IP", value: "1 patent granted, 1 published" },
-  { label: "Burn", value: "₹13 L / month" },
-  { label: "Runway", value: "1.5 years" },
 ];
 
 // ---------- Section 02 — The team ----------
@@ -48,7 +46,6 @@ export const vehicleSpecs = [
   { spec: "Range", value: "200 km" },
   { spec: "Battery", value: "8.5 kWh" },
   { spec: "Pod weight", value: "200 kg" },
-  { spec: "Vehicle category", value: "M category or L2+ Amendment category" },
   { spec: "Charging time", value: "15 mins (0%–100% in 1.5 hrs)" },
   { spec: "Steer-by-wire", value: "Yes — granted patent" },
   { spec: "Autonomous vehicle", value: "Yes — drives itself, no rider required" },
@@ -64,7 +61,6 @@ export const valueProposition = [
   "Zero-straight ergonomics",
   "All-weather comfort and UV shielding",
   "Helmet-free commuting",
-  "Automotive-grade safety",
 ];
 
 // ---------- Topic validation — unsolicited inbound proof ----------
@@ -322,53 +318,13 @@ export const revenueStreams: RevenueStream[] = [
 
 // ---------- Section 07 — Unit economics ----------
 
-export interface BomRow {
-  element: string;
-  percent: number;
-  rupees: string;
-  contents: string;
-}
-
-export const bomRows: BomRow[] = [
-  {
-    element: "Mechanical components",
-    percent: 36,
-    rupees: "₹2.09 L",
-    contents: "Tyres, rims, suspension, steering, seats, brakes, HVAC, glass",
-  },
-  {
-    element: "Outsourced fabrication",
-    percent: 26,
-    rupees: "₹1.50 L",
-    contents: "Chassis frame, body panels and enclosure — Chennai fabricator",
-  },
-  {
-    element: "Electrical components",
-    percent: 33,
-    rupees: "₹1.93 L",
-    contents: "Battery ₹63K, hub motors ₹22K, controller ₹16K, BMS, harness",
-  },
-  {
-    element: "Freight and logistics",
-    percent: 5,
-    rupees: "₹0.28 L",
-    contents: "Vendor-to-factory transport on the Chennai–Itsoor corridor",
-  },
-];
-
 export const unitEconomics = {
   bomTotal: "₹5.79 L",
-  prototype: "₹6.41 L",
-  volume: "₹2.54 L",
   sellPrice: "₹3.00 L",
-  grossProfit: "₹46 K",
   grossMargin: "15.3%",
-  /* Numeric forms for the cost-curve chart (rupees). */
-  prototypeValue: 641000,
-  volumeValue: 254000,
-  sellPriceValue: 300000,
   headline:
-    "Cost drops 60% at scale: ₹6.41 L prototype → ₹2.54 L volume. Gross margin 15.3% at a ₹3 L sell price.",
+    "BOM ₹5.79 L, gross margin 15.3%, final cost ₹3.00 L per vehicle.",
+  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens as tooling and sub-assembly costs come down. Today's 15.3% sits inside the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs, and the mature target of 20–25% matches Ather's FY26 adjusted gross margin of 24% and the roughly 30–33% derived margins of scaled Hero MotoCorp and Bajaj Auto.",
 };
 
 export const productionPlan = [
@@ -384,33 +340,23 @@ export const productionPlan = [
 export const darkFactory = {
   headline: "Dark factory — 1,000 units a year",
   sub: "Right-sized cobot automation, a 202-minute takt and CKD assembly.",
-  capex: "₹5–9 Cr",
-  capexManual: "₹15–25 Cr",
+  capex: "₹25 Cr",
   staff: "7",
-  staffManual: "65–80",
   labourSaving: "₹6–9 Cr/yr",
   payback: "4–6 years",
   takt: "202 min",
   output: "3.3 vehicles/day",
   days: "300 days/year",
   oee: "70% OEE",
-  roi: "22 systems including 6 cobots replace 65–80 workers. Dark-factory CapEx is ₹10–16 Cr less than a manual CKD line.",
+  roi: "22 systems including 6 cobots run the line with 7 people on the floor.",
 };
-
-export const equipmentAllocation = [
-  { item: "AMRs and conveyor", share: 21 },
-  { item: "Cobot cells", share: 27 },
-  { item: "Machine vision", share: 13 },
-  { item: "End-of-line testing", share: 27 },
-  { item: "MES and SCADA", share: 12 },
-];
 
 // ---------- Section 09 — Go to market ----------
 
 export const goToMarket = [
   {
     stage: "Pilot",
-    scale: "200 units / year",
+    scale: "1,000 units / year",
     detail: "3-month free beta trial on early vehicles.",
   },
   {
@@ -425,8 +371,9 @@ export const goToMarket = [
   },
   {
     stage: "Break-even",
-    scale: "500,000 units / year",
-    detail: "Affordable version at ₹2.5 to 3.5 lakh.",
+    scale: "100,000–150,000 units / year",
+    detail:
+      "Affordable version at ₹2.5 to 3.5 lakh. EBITDA break-even lands in the 100,000–150,000 unit band. River targets 180,000–240,000 units a year for the same milestone, and Ultraviolette has put EBITDA break-even at 120,000. Ather first turned EBITDA-positive at a 373,000-unit run-rate. That sits above our Year-5 target of 10,000–50,000 units — the gap is what this round is meant to close.",
   },
 ];
 
@@ -460,13 +407,6 @@ export const fundUse: FundUse[] = [
     percent: 15,
   },
 ];
-
-export const burn = {
-  monthly: "₹13 L",
-  runway: "1.5 years",
-  implied: "₹2.34 Cr",
-  note: "The round funds roughly 54 months of gross burn. The 1.5-year runway is the company's current position from existing capital, not a claim that the round equals 1.5 years of runway — read it together with the allocation above.",
-};
 
 // ---------- Section 11 — Cap table ----------
 
@@ -543,15 +483,6 @@ export const milestones: Milestone[] = [
   { year: "FY2032", label: "10K Milestone", units: "10K units", revenue: "$30M", valuation: "$350M", revenueValue: 30, valuationValue: 350 },
   { year: "FY2035", label: "First Profit", units: "65K units", revenue: "$176M", valuation: "$3B", revenueValue: 176, valuationValue: 3000 },
   { year: "FY2041", label: "1M Units", units: "1M units", revenue: "$3B", valuation: "$30B", revenueValue: 3000, valuationValue: 30000 },
-];
-
-export const projectionHeadline = [
-  { label: "ASP", value: "$3.0K (₹2.5 L)" },
-  { label: "Gross margin", value: "10% → 30%" },
-  { label: "Breakeven", value: "FY2035 (Year 8)" },
-  { label: "Total funding", value: "$720M" },
-  { label: "Peak revenue", value: "$3.0B (FY2041)" },
-  { label: "Peak valuation", value: "$30B" },
 ];
 
 // ---------- Section 15 removed (Notes on the numbers) ----------

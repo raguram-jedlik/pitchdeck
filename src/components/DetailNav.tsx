@@ -24,7 +24,6 @@ const SECTIONS = [
   { id: "revenue", label: "Revenue mix" },
   { id: "economics", label: "Unit economics" },
   { id: "manufacturing", label: "Dark factory" },
-  { id: "equipment", label: "Equipment allocation" },
   { id: "gtm", label: "Go to market" },
   { id: "round", label: "The round" },
   { id: "captable", label: "Cap table" },
