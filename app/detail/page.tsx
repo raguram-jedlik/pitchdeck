@@ -184,8 +184,17 @@ function Stat({
 }
 
 function Note({ children }: { children: React.ReactNode }) {
+  // An empty note still paints a red-bordered panel — a visible empty box.
+  // Skip it when there is nothing to say.
+  const hasContent =
+    children !== null &&
+    children !== undefined &&
+    children !== false &&
+    !(typeof children === "string" && children.trim() === "");
+  if (!hasContent) return null;
+
   return (
-    <p className="mt-6 border-l-2 border-red bg-red-soft/40 px-4 py-3 text-xs leading-relaxed text-ink md:text-sm">
+    <p className="mt-6 border-l-2 border-red bg-red-soft/40 px-4 py-3 text-[13px] leading-relaxed text-ink md:text-[15px]">
       {children}
     </p>
   );
@@ -219,7 +228,7 @@ function DataTable({
               {r.map((c, j) => (
                 <td
                   key={j}
-                  className={`py-3.5 pr-6 text-sm leading-relaxed ${
+                  className={`py-3.5 pr-6 text-[15px] leading-relaxed ${
                     j === 0 ? "font-display font-semibold text-ink" : "text-muted"
                   }`}
                 >
@@ -302,7 +311,7 @@ export default function DetailPage() {
         index="02"
         eyebrow="Prototypes"
         title="Two vehicles have been built"
-        lede="Alpha and Beta. Beta drove under its own power on public roads."
+        lede="Alpha and Beta. Two vehicles, built and tested."
       >
         <div className="grid gap-6 md:grid-cols-2">
           {prototypeBuilds.map((b, i) => (
@@ -407,8 +416,8 @@ export default function DetailPage() {
             {revenueStreams.map((r, i) => (
               <div key={r.label} className="bg-paper-2 px-4 py-3">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-sm font-medium text-ink">{r.label}</span>
-                  <span className="font-display text-sm font-bold text-ink">{r.share}%</span>
+                  <span className="text-[15px] font-medium text-ink">{r.label}</span>
+                  <span className="font-display text-[15px] font-bold text-ink">{r.share}%</span>
                 </div>
                 <AnimatedBar
                   percent={r.share}
@@ -461,7 +470,7 @@ export default function DetailPage() {
                       <p className="font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-red">
                         {p.label}
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink">{p.value}</p>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{p.value}</p>
                     </div>
                   ))}
                 </div>
@@ -494,7 +503,7 @@ export default function DetailPage() {
                   <Stat label="Output" value={darkFactory.output} />
                 </div>
 
-                <p className="mt-6 text-sm leading-relaxed text-muted">{darkFactory.roi}</p>
+                <p className="mt-6 text-[15px] leading-relaxed text-muted">{darkFactory.roi}</p>
               </>
             ),
           },
@@ -538,7 +547,7 @@ export default function DetailPage() {
                     showLegend={false}
                     bare
                   />
-                  <p className="mt-5 text-xs leading-relaxed text-muted">
+                  <p className="mt-5 text-[13px] leading-relaxed text-muted">
                     <span className="font-display font-bold uppercase tracking-[0.16em] text-ink">
                       Headcount and salaries only.
                     </span>{" "}
@@ -717,7 +726,7 @@ export default function DetailPage() {
             label: "What the forecast depends on",
             node: (
               <Note>
-                Breakeven lands in Year 8. Gross margin starts at 15% and widens
+                Breakeven lands in Year 8–10. Gross margin starts at 15% and widens
                 toward 25% as volume scales. Across the same period, capital raised
                 grows steadily while valuation compounds far faster — that multiple
                 expansion is what the plan depends on.

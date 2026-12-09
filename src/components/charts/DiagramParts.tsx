@@ -295,7 +295,14 @@ export function CanvasBlockGrid({
         columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
       }`}
     >
-      {blocks.map((b) => (
+      {blocks.map((b) => {
+        const hasTitle = Boolean(b.title && b.title.trim());
+        const hasItems = Boolean(b.items && b.items.length > 0);
+        // A cell with neither a title nor any items has nothing to show.
+        // Rendering it would leave an empty bordered box in the grid.
+        if (!hasTitle && !hasItems) return null;
+
+        return (
         <div
           key={b.title}
           onMouseEnter={() => setActive(b.title)}
@@ -304,18 +311,23 @@ export function CanvasBlockGrid({
             active === b.title ? "outline outline-1 outline-red" : ""
           }`}
         >
-          <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-red">
-            {b.title}
-          </p>
-          <ul className="mt-3 space-y-1.5">
-            {b.items.map((it) => (
-              <li key={it} className="text-[0.9375rem] leading-relaxed text-muted">
-                {it}
-              </li>
-            ))}
-          </ul>
+          {hasTitle ? (
+            <p className="font-display text-[15px] font-bold uppercase tracking-[0.16em] text-red">
+              {b.title}
+            </p>
+          ) : null}
+          {hasItems ? (
+            <ul className="mt-3 space-y-1.5">
+              {b.items.map((it) => (
+                <li key={it} className="text-[0.9375rem] leading-relaxed text-muted">
+                  {it}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -342,12 +354,12 @@ export function StageTimeline({
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
         >
-          <p className="font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-red">
+          <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-red">
             Stage {i + 1}
           </p>
           <p className="mt-2 font-display text-lg font-bold tracking-tight text-ink">{s.stage}</p>
-          <p className="mt-3 font-display text-sm font-semibold text-ink">{s.scale}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{s.detail}</p>
+          <p className="mt-3 font-display text-[15px] font-semibold text-ink">{s.scale}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.detail}</p>
         </motion.div>
       ))}
     </div>
@@ -373,12 +385,12 @@ export function CompareBars({
         return (
           <div key={r.label}>
             <div className="flex items-baseline justify-between gap-4">
-              <span className="font-display text-sm font-semibold text-ink">{r.label}</span>
-              <span className="text-sm text-muted">{r.effect}</span>
+              <span className="font-display text-[15px] font-semibold text-ink">{r.label}</span>
+              <span className="text-[15px] text-muted">{r.effect}</span>
             </div>
             <div className="mt-3 space-y-2">
               <div className="flex items-center gap-3">
-                <span className="w-24 shrink-0 font-display text-[0.75rem] font-bold uppercase tracking-[0.14em] text-muted">
+                <span className="w-24 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                   Dark factory
                 </span>
                 <div className="h-6 flex-1 bg-rule">
@@ -392,12 +404,12 @@ export function CompareBars({
                     transition={{ duration: 0.9, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
-                <span className="w-28 shrink-0 text-right font-display text-xs font-bold text-ink">
+                <span className="w-32 shrink-0 text-right font-display text-[13px] font-bold text-ink">
                   {r.ours}
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="w-24 shrink-0 font-display text-[0.75rem] font-bold uppercase tracking-[0.14em] text-muted">
+                <span className="w-24 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                   Manual CKD
                 </span>
                 <div className="h-6 flex-1 bg-rule">
@@ -410,7 +422,7 @@ export function CompareBars({
                     transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
-                <span className="w-28 shrink-0 text-right font-display text-xs font-bold text-muted">
+                <span className="w-32 shrink-0 text-right font-display text-[13px] font-bold text-muted">
                   {r.theirs}
                 </span>
               </div>

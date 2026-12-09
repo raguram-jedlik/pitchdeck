@@ -34,8 +34,7 @@ export const prototypeBuilds = [
   },
   {
     name: "Beta",
-    detail:
-      "The full working prototype. It drove under its own power on public roads.",
+    detail: "The full working prototype, built and tested on the road.",
   },
 ];
 
@@ -371,9 +370,9 @@ export const goToMarket = [
   },
   {
     stage: "Break-even",
-    scale: "100,000–150,000 units / year",
+    scale: "120,000–180,000 units / year",
     detail:
-      "Affordable version at ₹2.5 to 3.5 lakh. EBITDA break-even lands in the 100,000–150,000 unit band. River targets 180,000–240,000 units a year for the same milestone, and Ultraviolette has put EBITDA break-even at 120,000. Ather first turned EBITDA-positive at a 373,000-unit run-rate. That sits above our Year-5 target of 10,000–50,000 units — the gap is what this round is meant to close.",
+      "Affordable version at ₹2.5 to 3.5 lakh. EBITDA break-even lands in the 120,000–180,000 unit band. Ultraviolette has put EBITDA break-even at 120,000 units, River targets 180,000–240,000 and full operational break-even at 300,000, and Ather first turned EBITDA-positive at a 373,000-unit run-rate. Our band sits below all three because our ₹2.5–3.5 lakh price earns more gross profit per unit than River's ₹1.5 lakh Indie. This is above our Year-5 target of 25,000 units and is reached in Year 8–10, after this round and the Series B it unlocks.",
   },
 ];
 
@@ -480,8 +479,8 @@ export interface Milestone {
 export const milestones: Milestone[] = [
   { year: "FY2028", label: "Seed Launch", units: "900 units", revenue: "$2.7M", valuation: "$12M", revenueValue: 2.7, valuationValue: 12 },
   { year: "FY2029", label: "Series A", units: "1K units", revenue: "$3M", valuation: "$30M", revenueValue: 3, valuationValue: 30 },
-  { year: "FY2032", label: "10K Milestone", units: "10K units", revenue: "$30M", valuation: "$350M", revenueValue: 30, valuationValue: 350 },
-  { year: "FY2035", label: "First Profit", units: "65K units", revenue: "$176M", valuation: "$3B", revenueValue: 176, valuationValue: 3000 },
+  { year: "FY2032", label: "25K Milestone", units: "25K units", revenue: "$75M", valuation: "$350M", revenueValue: 75, valuationValue: 350 },
+  { year: "FY2037", label: "First Profit", units: "180K units", revenue: "$542M", valuation: "$3B", revenueValue: 542, valuationValue: 3000 },
   { year: "FY2041", label: "1M Units", units: "1M units", revenue: "$3B", valuation: "$30B", revenueValue: 3000, valuationValue: 30000 },
 ];
 

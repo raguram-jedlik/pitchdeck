@@ -62,7 +62,7 @@ export default function Footer() {
           className="mt-12 grid grid-cols-1 gap-3 border-t border-paper/15 pt-6 text-sm md:text-base"
         >
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-24 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
               Web
             </span>
             <a
@@ -75,7 +75,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-24 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
               Email
             </span>
             <a
@@ -86,7 +86,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-24 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
               Phone
             </span>
             <a
@@ -97,7 +97,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-24 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
               Instagram
             </span>
             <a
@@ -110,7 +110,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-24 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
               LinkedIn
             </span>
             <a

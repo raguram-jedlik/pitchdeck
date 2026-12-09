@@ -191,7 +191,7 @@ export default function MarketSize() {
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
           <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-            India, sized at the e-POD's price point
+            India, sized at the market's own prices
           </h3>
 
           {/* Mobile layout */}

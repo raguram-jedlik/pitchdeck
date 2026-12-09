@@ -368,30 +368,30 @@ export interface MarketMetric {
 export const marketMetrics: MarketMetric[] = [
   {
     label: "TAM",
-    value: "$5.2B/yr",
-    numericValue: 5.2,
+    value: "$21B/yr",
+    numericValue: 21,
     prefix: "$",
     suffix: "B/yr",
     description:
-      "India's annual new two-wheeler market — 21.7M units a year, valued at the e-POD's ₹2 L price point (SIAM, FY2025-26)",
+      "India's annual new two-wheeler market — 21.7M units a year, valued at the market's own ~$965 average selling price (Kearney, FY2025)",
   },
   {
     label: "SAM",
-    value: "$355M/yr",
-    numericValue: 355,
+    value: "$1.8B/yr",
+    numericValue: 1.8,
     prefix: "$",
-    suffix: "M/yr",
+    suffix: "B/yr",
     description:
-      "The electric two-wheeler segment in India — 1.47M units a year at 6.6% of sales, valued at ₹2 L (Vahan, FY2025-26)",
+      "The electric two-wheeler segment in India — 1.47M units a year at 6.6% of sales, valued at a blended ₹1.0–1.2 lakh per unit (Vahan, FY2025-26)",
   },
   {
     label: "SOM",
-    value: "$70M/yr",
-    numericValue: 70,
+    value: "$75M/yr",
+    numericValue: 75,
     prefix: "$",
     suffix: "M/yr",
     description:
-      "10,000–50,000 units a year by Year 5 across three cities — 0.7% to 3.4% of the electric two-wheeler segment",
+      "25,000 units a year by Year 5 across three cities — 1.7% of the electric two-wheeler segment, the same order as River reached in its third year of selling",
   },
 ];
 
@@ -404,7 +404,7 @@ export const indiaStats: IndiaStat[] = [
   { value: "21.7M", label: "New two-wheelers sold in India (SIAM, FY2025-26)" },
   { value: "1.47M", label: "Electric two-wheelers sold in India — 6.6% of the segment (Vahan, FY2025-26)" },
   { value: "230–250M", label: "Two-wheelers on Indian roads (estimate)" },
-  { value: "₹2,944 Cr", label: "India's electric two-wheeler segment at the e-POD's ₹2 L price point" },
+  { value: "₹14,700 Cr", label: "India's electric two-wheeler segment at a blended ₹1.0–1.2 lakh per unit" },
 ];
 
 export interface GeoExpansion {
@@ -763,7 +763,7 @@ export const sectionCopy = {
   market: {
     eyebrow: "Section 07 — The Market",
     headline: "230–250 MILLION RIDERS READY TO UPGRADE.",
-    sub: "India: 21.7M two-wheelers a year · 1.47M of them electric · our Year-5 target: 10,000–50,000 units, with break-even for the business further out at 100,000–150,000 units a year.",
+    sub: "India: 21.7M two-wheelers a year · 1.47M of them electric · our Year-5 target: 25,000 units, with EBITDA break-even further out at 120,000–180,000 units a year in Year 8–10, after this round and the Series B it unlocks.",
   },
   customers: {
     eyebrow: "Section 07 — The Customers · continued",
@@ -784,11 +784,3 @@ export const sectionCopy = {
     sub: "Raising ₹7 Cr Pre-Seed at ₹75 Cr valuation to take our prototype through testing and approval—and bring the e-POD to the road.",
   },
 } as const;
-
-// ---------- Section 05: prototype traction strip ----------
-// Validated engineering and commercial proof, shown directly under the
-// fabrication carousel.
-export const buildTraction: { tag: string; title: string }[] = [
-  { tag: "Engineering", title: "3D Shell FEA-validated chassis" },
-  { tag: "Commercial", title: "Signed campus pilot LOI" },
-];

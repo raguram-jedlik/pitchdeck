@@ -206,6 +206,10 @@ export function IconStat({
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const Icon = generalIcons[label] ?? StageIcon;
 
+  // No value means nothing to state — rendering the cell would leave an
+  // empty bordered box in the stat grid.
+  if (!value || !value.trim()) return null;
+
   return (
     <motion.div
       ref={ref}
@@ -218,7 +222,7 @@ export function IconStat({
         <Icon className="h-[1.15rem] w-[1.15rem]" />
       </div>
       <p className="eyebrow mt-3.5">{label}</p>
-      <p className="mt-1.5 font-display text-sm font-bold leading-snug tracking-tight text-ink">
+      <p className="mt-1.5 font-display text-[15px] font-bold leading-snug tracking-tight text-ink">
         {value}
       </p>
     </motion.div>
@@ -240,6 +244,8 @@ export function PrototypeCard({
   detail: string;
   index?: number;
 }) {
+  const hasDetail = Boolean(detail && detail.trim());
+
   return (
     <motion.div
       className="group relative overflow-hidden border border-rule bg-paper-2 p-6 transition-colors hover:border-ink"
@@ -254,7 +260,9 @@ export function PrototypeCard({
       <span className="relative font-display text-2xl font-bold tracking-tight text-ink">
         {name}
       </span>
-      <p className="relative mt-4 text-sm leading-relaxed text-muted">{detail}</p>
+      {hasDetail ? (
+        <p className="relative mt-4 text-[15px] leading-relaxed text-muted">{detail}</p>
+      ) : null}
     </motion.div>
   );
 }
@@ -282,7 +290,9 @@ export function ValuePropStrip({ items }: { items: string[] }) {
             <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-rule text-ink transition-colors group-hover:border-red group-hover:text-red">
               <Icon className="h-4 w-4" />
             </div>
-            <p className="text-sm font-medium leading-snug text-ink">{item}</p>
+            {item && item.trim() ? (
+              <p className="text-[15px] font-medium leading-snug text-ink">{item}</p>
+            ) : null}
           </motion.div>
         );
       })}

@@ -18,6 +18,12 @@ function Tile({
   item: MediaCoverageItem;
   index: number;
 }) {
+  // A tile with neither an image nor an outlet name has nothing to show.
+  // Rendering it would leave an empty bordered box on the press wall.
+  const hasImage = Boolean(item.image);
+  const hasOutlet = Boolean(item.outlet && item.outlet.trim());
+  if (!hasImage && !hasOutlet) return null;
+
   return (
     <motion.a
       href={item.url}
@@ -47,11 +53,11 @@ function Tile({
         )}
       </div>
 
-      <p className="mt-2 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-red">
+      <p className="mt-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-red">
         {item.outlet}
       </p>
       <p
-        className="mt-1 line-clamp-3 text-xs leading-snug text-ink"
+        className="mt-1 line-clamp-3 text-[13px] leading-snug text-ink"
         lang={item.script === "tamil" ? "ta" : undefined}
         style={
           item.script === "tamil"
@@ -66,7 +72,7 @@ function Tile({
       </p>
 
       <div className="mt-auto flex items-center justify-between pt-2">
-        <span className="font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+        <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
           {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
         </span>
         <ExternalLink className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-red" />

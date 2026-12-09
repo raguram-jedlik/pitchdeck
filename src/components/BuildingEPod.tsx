@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { buildPhotos, buildTraction, sectionCopy } from "@/data/jedlikData";
+import { buildPhotos, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Target scroll speed for the marquee, in pixels per second.
@@ -121,18 +121,6 @@ export default function BuildingEPod() {
               ))}
             </div>
           </div>
-
-          {/* Milestone / traction strip — validated engineering + commercial proof */}
-          <ul className="mt-5 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2">
-            {buildTraction.map((t) => (
-              <li key={t.title} className="bg-paper-2 px-4 py-3">
-                <p className="eyebrow">{t.tag}</p>
-                <p className="mt-1 font-display text-sm font-semibold text-ink md:text-base">
-                  {t.title}
-                </p>
-              </li>
-            ))}
-          </ul>
         </motion.div>
       </div>
     </section>
