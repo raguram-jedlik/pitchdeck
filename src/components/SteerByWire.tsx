@@ -71,7 +71,7 @@ function CrabModeBlock({ mode }: { mode: CrabMode }) {
   return (
     <div className="flex flex-col items-center">
       <CrabDiagram mode={mode} />
-      <span className="mt-2 text-center font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[15px]">
+      <span className="mt-2 text-center font-display text-sm font-semibold uppercase tracking-tight text-ink md:text-base">
         {mode.name}
       </span>
     </div>
@@ -98,7 +98,7 @@ export default function SteerByWire() {
             transition={{ duration: 0.5 }}
             className="flex flex-col"
           >
-            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red">
               {steerByWire.heading}
             </span>
             <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">
@@ -130,7 +130,7 @@ export default function SteerByWire() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col"
           >
-            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red">
               {crabWalk.heading}
             </span>
             <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">

@@ -61,10 +61,10 @@ export default function RoadmapScrolly() {
                 >
                   {m.year}
                 </span>
-                <span className="mt-1 block font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <span className="mt-1 block font-display text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   {m.label}
                 </span>
-                <ul className="mt-3 space-y-1 text-[13px] leading-relaxed text-ink">
+                <ul className="mt-3 space-y-1 text-sm leading-relaxed text-ink">
                   {m.points.map((p) => (
                     <li key={p}>— {p}</li>
                   ))}
@@ -112,14 +112,14 @@ export default function RoadmapScrolly() {
                     {m.year}
                   </span>
                   <span
-                    className={`font-display text-[13px] font-semibold uppercase tracking-[0.16em] ${
+                    className={`font-display text-sm font-semibold uppercase tracking-[0.16em] ${
                       m.isNow ? "text-red" : "text-muted"
                     }`}
                   >
                     {m.label}
                   </span>
                   {m.isNow && (
-                    <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-paper">
+                    <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-xs font-bold uppercase tracking-[0.18em] text-paper">
                       Now
                     </span>
                   )}

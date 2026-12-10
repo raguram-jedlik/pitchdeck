@@ -289,7 +289,7 @@ hr.rule {
   font-family: var(--font-body), system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: #6b6b6b;
 }

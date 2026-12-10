@@ -31,7 +31,7 @@ export default function KnowMoreCta() {
       >
         <Link
           href="/detail"
-          className="group inline-flex items-center gap-3 bg-red px-6 py-3.5 font-display text-[13px] font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep"
+          className="group inline-flex items-center gap-3 bg-red px-6 py-3.5 font-display text-sm font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep"
         >
           Know more
           <span
@@ -41,7 +41,7 @@ export default function KnowMoreCta() {
             &rarr;
           </span>
         </Link>
-        <p className="mt-3 text-[13px] text-muted">
+        <p className="mt-3 text-sm text-muted">
           The full picture — model, economics, factory, round, projection.
         </p>
       </motion.div>

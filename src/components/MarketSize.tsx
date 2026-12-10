@@ -166,7 +166,7 @@ function MetricCard({
           decimals={m.numericValue % 1 !== 0 ? 1 : 0}
         />
       </p>
-      <p className="mt-1.5 max-w-[28ch] text-[13px] leading-relaxed text-muted md:text-[15px]">
+      <p className="mt-1.5 max-w-[28ch] text-sm leading-relaxed text-muted md:text-base">
         {m.description}
       </p>
     </motion.div>
@@ -190,7 +190,7 @@ export default function MarketSize() {
             Mobile: 2 cards in a row, the 3rd centered below at the same
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
-          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
             India, sized at the market's own prices
           </h3>
 
@@ -226,7 +226,7 @@ export default function MarketSize() {
 
         {/* India stats — iconified per stat */}
         <div className="mt-5">
-          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
             India
           </h3>
           <div className="mt-3 grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
@@ -243,7 +243,7 @@ export default function MarketSize() {
                 <p className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">
                   {s.value}
                 </p>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted md:text-[15px]">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-base">
                   {s.label}
                 </p>
               </motion.div>
@@ -252,7 +252,7 @@ export default function MarketSize() {
         </div>
 
         <div className="mt-5">
-          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
             Where we go next
           </h3>
 

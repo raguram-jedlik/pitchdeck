@@ -41,7 +41,7 @@ export default function TeamForces() {
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">
           {/* Founders — scroll container isolated from vertical page scroll */}
           <div>
-            <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
               Founders
             </h3>
             <div className="mt-1 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]">
@@ -70,7 +70,7 @@ export default function TeamForces() {
                     <span className="font-display text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                       {f.name}
                     </span>
-                    <span className="mt-1 text-[13px] text-muted md:text-[15px]">{f.role}</span>
+                    <span className="mt-1 text-sm text-muted md:text-base">{f.role}</span>
                   </figcaption>
                 </motion.figure>
               ))}
@@ -81,7 +81,7 @@ export default function TeamForces() {
           {/* Mentors */}
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
                 Mentors &amp; Advisors
               </h3>
               <div className="flex gap-1 md:hidden">
@@ -132,9 +132,9 @@ export default function TeamForces() {
                       <span className="font-display text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                         {m.name}
                       </span>
-                      <span className="mt-1 text-[13px] text-ink md:text-[15px]">{m.role}</span>
+                      <span className="mt-1 text-sm text-ink md:text-base">{m.role}</span>
                       {m.detail && (
-                        <span className="mt-1 text-[13px] leading-relaxed text-muted">
+                        <span className="mt-1 text-sm leading-relaxed text-muted">
                           {m.detail}
                         </span>
                       )}
@@ -152,7 +152,7 @@ export default function TeamForces() {
 
         {/* Traction — signed LOI and live discussions, shown as data */}
         <div className="mt-4">
-          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
             Traction
           </h3>
           <ul className="mt-1.5 grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
@@ -166,7 +166,7 @@ export default function TeamForces() {
                     {t.status}
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted md:text-[15px]">
+                <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
                   {t.unlocks}
                 </p>
               </li>

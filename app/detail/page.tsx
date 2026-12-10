@@ -194,7 +194,7 @@ function Note({ children }: { children: React.ReactNode }) {
   if (!hasContent) return null;
 
   return (
-    <p className="mt-6 border-l-2 border-red bg-red-soft/40 px-4 py-3 text-[13px] leading-relaxed text-ink md:text-[15px]">
+    <p className="mt-6 border-l-2 border-red bg-red-soft/40 px-4 py-3 text-sm leading-relaxed text-ink md:text-base">
       {children}
     </p>
   );
@@ -271,13 +271,13 @@ export default function DetailPage() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-[44px] items-center border border-rule px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink"
+              className="inline-flex min-h-[44px] items-center border border-rule px-5 py-2.5 font-display text-sm font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink"
             >
               &larr; Back to the deck
             </Link>
             <a
               href="#snapshot"
-              className="inline-flex min-h-[44px] items-center bg-red px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep"
+              className="inline-flex min-h-[44px] items-center bg-red px-5 py-2.5 font-display text-sm font-bold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep"
             >
               Start with the snapshot
             </a>
@@ -298,7 +298,7 @@ export default function DetailPage() {
         title="Where the company stands today"
         lede="Two physical prototypes built and driven. A granted patent, a second filing published, and a funded plan to take both to a finished vehicle."
       >
-        <div className="grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-px border border-rule bg-rule md:grid-cols-3">
           {snapshot.map((s, i) => (
             <IconStat key={s.label} label={s.label} value={s.value} index={i} />
           ))}
@@ -467,7 +467,7 @@ export default function DetailPage() {
                 <div className="mt-5 grid gap-px border border-rule bg-rule md:grid-cols-2">
                   {productionPlan.map((p) => (
                     <div key={p.label} className="bg-paper-2 px-5 py-4">
-                      <p className="font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-red">
+                      <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-red">
                         {p.label}
                       </p>
                       <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{p.value}</p>
@@ -547,7 +547,7 @@ export default function DetailPage() {
                     showLegend={false}
                     bare
                   />
-                  <p className="mt-5 text-[13px] leading-relaxed text-muted">
+                  <p className="mt-5 text-sm leading-relaxed text-muted">
                     <span className="font-display font-bold uppercase tracking-[0.16em] text-ink">
                       Headcount and salaries only.
                     </span>{" "}
@@ -754,9 +754,9 @@ export default function DetailPage() {
           <div className="mt-10">
             <InvestButton
               label="Invest in Us"
-              className="!m-0 !border-red !bg-red !px-6 !py-3.5 !text-xs hover:!border-paper hover:!bg-paper hover:!text-ink"
+              className="!m-0 !border-red !bg-red !px-6 !py-3.5 !text-sm hover:!border-paper hover:!bg-paper hover:!text-ink"
             />
-            <p className="mt-4 text-xs leading-relaxed text-paper/50">
+            <p className="mt-4 text-sm leading-relaxed text-paper/50">
               Data room, financial model, and a time to talk.
             </p>
           </div>
@@ -764,17 +764,17 @@ export default function DetailPage() {
           <div className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-paper/15 pt-8">
             <a
               href="#snapshot"
-              className="-mx-1 inline-flex min-h-[44px] items-center px-1 py-2 font-display text-xs font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
+              className="-mx-1 inline-flex min-h-[44px] items-center px-1 py-2 font-display text-sm font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
             >
               Top of this page
             </a>
             <Link
               href="/"
-              className="-mx-1 inline-flex min-h-[44px] items-center px-1 py-2 font-display text-xs font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
+              className="-mx-1 inline-flex min-h-[44px] items-center px-1 py-2 font-display text-sm font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
             >
               Back to the short deck
             </Link>
-            <p className="w-full text-xs text-paper/40 md:w-auto md:ml-auto">
+            <p className="w-full text-sm text-paper/40 md:w-auto md:ml-auto">
               Raguram S K · Muthuram · Nishanthraj — Jedlik Motors
             </p>
           </div>

@@ -53,11 +53,11 @@ function Tile({
         )}
       </div>
 
-      <p className="mt-2 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-red">
+      <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.16em] text-red">
         {item.outlet}
       </p>
       <p
-        className="mt-1 line-clamp-3 text-[13px] leading-snug text-ink"
+        className="mt-1 line-clamp-3 text-sm leading-snug text-ink"
         lang={item.script === "tamil" ? "ta" : undefined}
         style={
           item.script === "tamil"
@@ -72,7 +72,7 @@ function Tile({
       </p>
 
       <div className="mt-auto flex items-center justify-between pt-2">
-        <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
+        <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
           {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
         </span>
         <ExternalLink className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-red" />

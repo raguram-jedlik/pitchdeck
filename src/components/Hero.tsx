@@ -90,7 +90,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-4 max-w-2xl text-[13px] leading-relaxed text-muted md:text-[15px]"
+          className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base"
         >
           {brand.note}
         </motion.p>

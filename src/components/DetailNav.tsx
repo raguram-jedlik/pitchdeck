@@ -87,7 +87,7 @@ export default function DetailNav() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            className="hidden border border-rule px-4 py-2.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink md:inline-block md:text-[0.75rem]"
+            className="hidden border border-rule px-4 py-2.5 font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink md:inline-block md:text-[0.75rem]"
           >
             &larr; Deck
           </Link>

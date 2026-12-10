@@ -169,14 +169,14 @@ export default function InvestButton({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
+                        className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
                       >
                         {investCopy.submit}
                       </button>
                       <button
                         type="button"
                         onClick={() => setStep("closed")}
-                        className="border border-rule px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
+                        className="border border-rule px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
                       >
                         {investCopy.cancel}
                       </button>
@@ -194,7 +194,7 @@ export default function InvestButton({
                   <button
                     type="button"
                     onClick={() => setStep("closed")}
-                    className="mt-6 border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red"
+                    className="mt-6 border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red"
                   >
                     {investCopy.close}
                   </button>

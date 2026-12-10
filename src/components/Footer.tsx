@@ -62,7 +62,7 @@ export default function Footer() {
           className="mt-8 grid grid-cols-1 gap-3 border-t border-paper/15 pt-6 text-[15px] md:text-[17px]"
         >
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
               Web
             </span>
             <a
@@ -75,7 +75,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
               Email
             </span>
             <a
@@ -86,7 +86,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
               Phone
             </span>
             <a
@@ -97,7 +97,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
               Instagram
             </span>
             <a
@@ -110,7 +110,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
               LinkedIn
             </span>
             <a
@@ -158,7 +158,7 @@ export default function Footer() {
         </motion.div>
 
         {/* Colophon */}
-        <p className="mt-8 border-t border-paper/15 pt-5 text-[13px] text-paper/50 md:text-[15px]">
+        <p className="mt-8 border-t border-paper/15 pt-5 text-sm text-paper/50 md:text-base">
           {brand.name} Private Limited · {brand.year} · Figures are
           forward-looking projections, not commitments.
         </p>

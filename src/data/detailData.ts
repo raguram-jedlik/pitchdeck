@@ -372,7 +372,7 @@ export const goToMarket = [
     stage: "Break-even",
     scale: "120,000–180,000 units / year",
     detail:
-      "₹2.5–3.5 lakh price · Year 8–10 · Ultraviolette 120,000 · Top-tier Indian programmes 180,000–240,000 (300,000 full) · 373,000 units/yr",
+      "₹2.5–3.5 lakh price · Year 8–10 · 120,000 units/yr at break-even · 180,000–240,000 units/yr at full scale (300,000 full)",
   },
 ];
 

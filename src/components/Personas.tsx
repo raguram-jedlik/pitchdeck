@@ -112,7 +112,7 @@ export default function Personas() {
                 <span className="font-display text-[15px] font-bold text-red">
                   {p.number}
                 </span>
-                <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
                   {p.tam}
                 </span>
               </div>
@@ -124,7 +124,7 @@ export default function Personas() {
                   <h3 className="font-display text-[17px] font-semibold uppercase leading-tight tracking-tight text-ink md:text-[19px]">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-[13px] text-muted">{p.profile}</p>
+                  <p className="mt-1 text-sm text-muted">{p.profile}</p>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ export default function Personas() {
                   ["Trigger", p.trigger],
                 ].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                    <dt className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
+                    <dt className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
                       {k}
                     </dt>
                     <dd className="text-ink">{v}</dd>
@@ -146,7 +146,7 @@ export default function Personas() {
 
               <div className="mt-2.5 border-t border-rule pt-2.5 md:mt-3 md:pt-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
+                  <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
                     LTV
                   </span>
                   <span className="font-display text-[15px] font-bold text-ink md:text-[17px]">
@@ -158,10 +158,10 @@ export default function Personas() {
 
               {/* The problem this persona lives with, and why the e-POD answers it. */}
               <div className="mt-3 border-t border-rule pt-3 md:mt-4 md:pt-4">
-                <p className="text-[13px] leading-relaxed text-muted md:text-[15px]">
+                <p className="text-sm leading-relaxed text-muted md:text-base">
                   {p.pain}
                 </p>
-                <p className="mt-2.5 border-l-2 border-red pl-3 text-[13px] font-medium leading-relaxed text-ink md:text-[15px]">
+                <p className="mt-2.5 border-l-2 border-red pl-3 text-sm font-medium leading-relaxed text-ink md:text-base">
                   {p.fit}
                 </p>
               </div>

@@ -17,7 +17,7 @@ const INK = "#000000";
  * bottom of the block.
  */
 const BLOCK_R = 38;
-const LABEL_FONT_SIZE = 10;
+const LABEL_FONT_SIZE = 12;
 const LABEL_LINE_HEIGHT = 11;
 const MAX_LINES = 3;
 
@@ -362,7 +362,7 @@ export function StageTimeline({
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.5, delay: i * 0.1 }}
         >
-          <p className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-red">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-red">
             Stage {i + 1}
           </p>
           <p className="mt-2 font-display text-lg font-bold tracking-tight text-ink">{s.stage}</p>
@@ -398,7 +398,7 @@ export function CompareBars({
             </div>
             <div className="mt-3 space-y-2">
               <div className="flex items-center gap-3">
-                <span className="w-24 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                <span className="w-24 shrink-0 font-display text-xs font-bold uppercase tracking-[0.14em] text-muted">
                   Dark factory
                 </span>
                 <div className="h-6 flex-1 bg-rule">
@@ -412,12 +412,12 @@ export function CompareBars({
                     transition={{ duration: 0.9, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
-                <span className="w-32 shrink-0 text-right font-display text-[13px] font-bold text-ink">
+                <span className="w-32 shrink-0 text-right font-display text-sm font-bold text-ink">
                   {r.ours}
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="w-24 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                <span className="w-24 shrink-0 font-display text-xs font-bold uppercase tracking-[0.14em] text-muted">
                   Manual CKD
                 </span>
                 <div className="h-6 flex-1 bg-rule">
@@ -430,7 +430,7 @@ export function CompareBars({
                     transition={{ duration: 0.9, delay: 0.1 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
-                <span className="w-32 shrink-0 text-right font-display text-[13px] font-bold text-muted">
+                <span className="w-32 shrink-0 text-right font-display text-sm font-bold text-muted">
                   {r.theirs}
                 </span>
               </div>

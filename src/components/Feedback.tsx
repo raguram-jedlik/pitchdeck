@@ -122,14 +122,14 @@ export default function Feedback() {
                   <button
                     type="button"
                     onClick={() => handleVote("up")}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red hover:border-red"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red hover:border-red"
                   >
                     {feedbackCopy.voteUp}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleVote("down")}
-                    className="border border-rule px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
+                    className="border border-rule px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
                   >
                     {feedbackCopy.voteDown}
                   </button>
@@ -184,7 +184,7 @@ export default function Feedback() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
                   >
                     {feedbackCopy.emailSubmit}
                   </button>
