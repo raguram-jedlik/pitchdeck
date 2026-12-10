@@ -323,7 +323,7 @@ export const unitEconomics = {
   grossMargin: "15.3%",
   headline:
     "BOM ₹5.79 L, gross margin 15.3%, final cost ₹3.00 L per vehicle.",
-  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens as tooling and sub-assembly costs come down. Today's 15.3% sits inside the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs, and the mature target of 20–25% matches Ather's FY26 adjusted gross margin of 24% and the roughly 30–33% derived margins of scaled Hero MotoCorp and Bajaj Auto.",
+  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens as tooling and sub-assembly costs come down. Today's 15.3% sits inside the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs, and the mature target of 20–25% matches the gross margins of scaled Indian electric-two-wheeler manufacturers.",
 };
 
 export const productionPlan = [
@@ -372,7 +372,7 @@ export const goToMarket = [
     stage: "Break-even",
     scale: "120,000–180,000 units / year",
     detail:
-      "₹2.5–3.5 lakh price · Year 8–10 · Ultraviolette 120,000 · River 180,000–240,000 (300,000 full) · Ather 373,000 units/yr",
+      "₹2.5–3.5 lakh price · Year 8–10 · Ultraviolette 120,000 · Top-tier Indian programmes 180,000–240,000 (300,000 full) · 373,000 units/yr",
   },
 ];
 

@@ -26,7 +26,7 @@ function CrabDiagram({ mode }: { mode: CrabMode }) {
   const rearAnim = `crab-rear-${mode.name.replace(/\s+/g, "")} 3.4s ease-in-out infinite`;
 
   return (
-    <svg viewBox="0 0 90 150" className="h-32 w-auto md:h-40" aria-hidden="true">
+    <svg viewBox="0 0 90 150" className="h-24 w-auto md:h-28" aria-hidden="true">
       <rect x="24" y="18" width="42" height="114" rx="10" fill="#F4F4F4" />
 
       {/* front wheel — pivot from contact patch at the bottom */}
@@ -71,7 +71,7 @@ function CrabModeBlock({ mode }: { mode: CrabMode }) {
   return (
     <div className="flex flex-col items-center">
       <CrabDiagram mode={mode} />
-      <span className="mt-3 text-center font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[15px]">
+      <span className="mt-2 text-center font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[15px]">
         {mode.name}
       </span>
     </div>
@@ -80,7 +80,7 @@ function CrabModeBlock({ mode }: { mode: CrabMode }) {
 
 export default function SteerByWire() {
   return (
-    <section className="relative px-6 py-6 md:px-10 md:py-8">
+    <section className="relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.trick.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
@@ -90,7 +90,7 @@ export default function SteerByWire() {
           {sectionCopy.trick.sub}
         </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 border-t border-rule pt-4 md:grid-cols-2 md:gap-6">
+        <div className="mt-3 grid grid-cols-1 gap-4 border-t border-rule pt-3 md:grid-cols-2 md:gap-5">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -105,17 +105,18 @@ export default function SteerByWire() {
               {steerByWire.description}
             </p>
 
-            <div className="mt-4 overflow-hidden border border-rule">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="mt-3 overflow-hidden border border-rule">
+              {/* eslint-disable-next-line @next/next-img-element */}
               <img
                 src={steerByWire.image}
                 alt="Mechanical steering column compared with steer-by-wire"
                 loading="lazy"
-                className="w-full"
+                /* Capped so the taller column can never exceed the page budget. */
+                className="max-h-[260px] w-full object-contain"
               />
             </div>
 
-            <ul className="mt-4 space-y-2 text-[15px] text-ink md:text-[17px]">
+            <ul className="mt-3 space-y-1.5 text-[15px] text-ink md:text-[17px]">
               {steerByWire.benefits.map((b) => (
                 <li key={b}>— {b}</li>
               ))}
@@ -136,13 +137,13 @@ export default function SteerByWire() {
               {crabWalk.description}
             </p>
 
-            <div className="mt-4 grid grid-cols-3 gap-4 border border-rule p-4 md:p-6">
+            <div className="mt-3 grid grid-cols-3 gap-3 border border-rule p-3 md:p-4">
               {crabWalk.modes.map((mode) => (
                 <CrabModeBlock key={mode.name} mode={mode} />
               ))}
             </div>
 
-            <ul className="mt-4 space-y-2 text-[15px] text-ink md:text-[17px]">
+            <ul className="mt-3 space-y-1.5 text-[15px] text-ink md:text-[17px]">
               {crabWalk.benefits.map((b) => (
                 <li key={b}>— {b}</li>
               ))}

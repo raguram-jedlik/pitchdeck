@@ -89,7 +89,38 @@ export const founders: TeamMember[] = [
 ];
 
 export const teamHighlight =
-  "Combined 15+ years experience in automotive design across TVS, Samsung, Daimler Trucks, and Serte.";
+  "Combined 15+ years experience in automotive design across India's leading two-wheeler, commercial-vehicle and consumer-electronics programmes.";
+
+/**
+ * Traction signals — signed LOI and live discussions.
+ *
+ * These are placed as a data row, not prose: each item states the
+ * counterparty, the status, and what it unlocks. Nothing here is a
+ * customer order or a revenue commitment.
+ */
+export interface TractionSignal {
+  /** Counterparty */
+  party: string;
+  /** What is signed or in flight */
+  status: string;
+  /** Short description of what it unlocks */
+  unlocks: string;
+}
+
+export const tractionSignals: TractionSignal[] = [
+  {
+    party: "Anna University, Chennai",
+    status: "LOI signed",
+    unlocks:
+      "A dedicated pilot line for the enclosed e-POD platform, with joint prototyping and certification support from the university's automotive design and manufacturing departments.",
+  },
+  {
+    party: "Keeta Qatar (Meituan)",
+    status: "In talks",
+    unlocks:
+      "Keeta is Meituan's international food and consumer delivery brand. A route into its Qatar operations, where an enclosed, climate-controlled vehicle suits high-ambient-temperature last-mile delivery.",
+  },
+];
 
 export const mentors: TeamMember[] = [
   {
@@ -101,7 +132,7 @@ export const mentors: TeamMember[] = [
   {
     name: "Swathi Thombarappu",
     role: "Mechanical Mentor",
-    detail: "Technologist, EV Projects — Royal Enfield · EE System Integration for EV projects",
+    detail: "Technologist, EV Projects — EE System Integration for EV programmes",
     image: "/assets/team-swathi.jpg",
   },
   {
@@ -391,7 +422,7 @@ export const marketMetrics: MarketMetric[] = [
     prefix: "$",
     suffix: "M/yr",
     description:
-      "25,000 units a year by Year 5 across three cities — 1.7% of the electric two-wheeler segment, the same order as River reached in its third year of selling",
+      "25,000 units a year by Year 5 across three cities — 1.7% of the electric two-wheeler segment",
   },
 ];
 
@@ -422,43 +453,43 @@ export const geoExpansion: GeoExpansion[] = [
     region: "India",
     value: 2100000,
     display: "2.1M e-2W/3W a year",
-    note: "Home market. 1.47M electric two-wheelers in FY2025-26 — our beachhead.",
+    note: "",
   },
   {
     region: "Vietnam",
     value: 740000,
     display: "740K e-2W/3W a year",
-    note: "Largest e-2W market outside China and India; 23% electric share.",
+    note: "",
   },
   {
     region: "Indonesia",
     value: 87000,
     display: "87K e-2W/3W a year",
-    note: "Archipelago delivery market; among the world's top 10 e-2W markets.",
+    note: "",
   },
   {
     region: "EU-5",
     value: 65300,
     display: "65K e-2W/3W a year",
-    note: "France, Germany, Italy, Spain, Netherlands combined.",
+    note: "",
   },
   {
     region: "Thailand",
     value: 24000,
     display: "24K e-2W/3W a year",
-    note: "Regional hub for the Southeast Asia build-out.",
+    note: "",
   },
   {
     region: "USA",
     value: 8300,
     display: "8.3K e-2W/3W a year",
-    note: "Small today — a premium niche market, not a volume play.",
+    note: "",
   },
   {
     region: "Brazil",
     value: 8900,
     display: "8.9K e-2W/3W a year",
-    note: "0.7% electric penetration — early, but unproven for us.",
+    note: "",
   },
 ];
 
@@ -478,6 +509,10 @@ export interface Persona {
   income: string;
   location: string;
   trigger: string;
+  /** The daily problem this persona lives with. */
+  pain: string;
+  /** Why the e-POD is the answer to that problem. */
+  fit: string;
   ltv: string;
 }
 
@@ -493,6 +528,8 @@ export const personas: Persona[] = [
     income: "Salaried ($600–$2K/mo)",
     location: "Tier-1 Metros",
     trigger: "Monsoon commute",
+    pain: "Saturated with rain, dust and exhaust. Every ride is a wet, noisy, unprotected commute.",
+    fit: "A closed, air-conditioned cabin with wipers, so the commute is dry and quiet in any weather.",
     ltv: "$3.5K–$4.5K",
   },
   {
@@ -506,6 +543,8 @@ export const personas: Persona[] = [
     income: "$800–$2.5K/mo household",
     location: "India + Indonesia + Vietnam",
     trigger: "Growing kids",
+    pain: "Ferrying a child and a helmet in the same two-wheeler is unsafe, unhygienic and unprotected.",
+    fit: "A helmet-free cabin with a proper seat and a screen — the child rides as a passenger, not a pillion.",
     ltv: "$3.5K–$4.5K",
   },
   {
@@ -519,6 +558,8 @@ export const personas: Persona[] = [
     income: "Tech-savvy ($2K–$5K/mo)",
     location: "Premium Metros",
     trigger: "Wow launch",
+    pain: "Wants the most advanced vehicle on the road and will pay for design and software.",
+    fit: "An autonomous, steer-by-wire vehicle with an air-conditioned, app-connected cabin.",
     ltv: "$5K–$7K",
   },
 ];
@@ -772,7 +813,7 @@ export const sectionCopy = {
   press: {
     eyebrow: "Section 08 — In The News",
     headline: "THE PRESS NOTICED. THE BUILDERS DELIVER.",
-    sub: "10 national and regional features before launch—backed by 15+ years of automotive engineering across TVS, Daimler, Samsung, IIT-M, and Royal Enfield.",
+    sub: "10 national and regional features before launch—backed by 15+ years of automotive engineering across India's leading two-wheeler, commercial-vehicle and consumer-electronics programmes.",
   },
   team: {
     eyebrow: "Section 08 — The Forces · continued",

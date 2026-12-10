@@ -6,7 +6,6 @@ import {
   marketMetrics,
   indiaStats,
   geoExpansion,
-  geoExpansionSource,
   sectionCopy,
 } from "@/data/jedlikData";
 
@@ -257,26 +256,25 @@ export default function MarketSize() {
             Where we go next
           </h3>
 
-          <ul className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {geoExpansion.map((g) => (
+          <ul className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
+            {geoExpansion.map((g, i) => (
               <li
                 key={g.region}
-                className="bg-paper-2 p-3 md:p-4"
+                /* 7 markets in a 3-column grid: the last one spans the
+                   full row so the grid closes with no empty cell. */
+                className={`bg-paper-2 p-4 md:p-5 ${
+                  i === geoExpansion.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""
+                }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-[13px] font-semibold text-ink">
+                <div className="flex flex-col gap-1">
+                  <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
                     {g.region}
                   </span>
-                  <span className="font-display text-[13px] text-red">{g.display}</span>
+                  <span className="font-display text-[15px] text-red md:text-[17px]">{g.display}</span>
                 </div>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{g.note}</p>
               </li>
             ))}
           </ul>
-
-          <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-muted">
-            {geoExpansionSource}
-          </p>
         </div>
       </div>
     </section>

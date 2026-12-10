@@ -30,9 +30,9 @@ export default function ProductReveal() {
             {copy.sub}
           </p>
 
-          <ul className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2 md:mt-8">
+          <ul className="mt-6 grid gap-px bg-rule sm:grid-cols-2 md:mt-8">
             {productSpecs.features.map((f) => (
-              <li key={f.label} className="flex gap-3">
+              <li key={f.label} className="flex gap-3 bg-paper-2 p-4 md:p-5">
                 <span className="dot mt-2 shrink-0" aria-hidden="true" />
                 <span>
                   <span className="block text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { founders, mentors, teamHighlight, sectionCopy } from "@/data/jedlikData";
+import { founders, mentors, teamHighlight, tractionSignals, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Founders + mentors.
@@ -149,6 +149,30 @@ export default function TeamForces() {
         <p className="mt-3 max-w-3xl border-l-2 border-red pl-5 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
           {teamHighlight}
         </p>
+
+        {/* Traction — signed LOI and live discussions, shown as data */}
+        <div className="mt-4">
+          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
+            Traction
+          </h3>
+          <ul className="mt-1.5 grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
+            {tractionSignals.map((t) => (
+              <li key={t.party} className="bg-paper-2 p-3.5 md:p-4">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
+                    {t.party}
+                  </span>
+                  <span className="font-display text-[13px] font-semibold uppercase tracking-[0.14em] text-red md:text-[15px]">
+                    {t.status}
+                  </span>
+                </div>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted md:text-[15px]">
+                  {t.unlocks}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

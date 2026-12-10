@@ -43,9 +43,55 @@ export default function B2BFleet() {
   const cabin = b2bFeatures.filter((f) => f.group === "Cabin");
   const cargo = b2bFeatures.filter((f) => f.group === "Cargo");
 
+  /** One band of features — Cabin on page 1, Cargo on page 2. */
+  const FeatureBand = ({
+    title,
+    items,
+  }: {
+    title: string;
+    items: typeof b2bFeatures;
+  }) => (
+    <div>
+      {/* Group label sits on a full-bleed rail so the two
+          groups read as distinct bands, not a running list. */}
+      <h3 className="flex items-center gap-2.5 border-y border-rule py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
+        <span className="dot shrink-0" aria-hidden="true" />
+        {title}
+        <span className="ml-auto text-[11px] font-medium tracking-[0.12em] text-muted">
+          {String(items.length).padStart(2, "0")}
+        </span>
+      </h3>
+      <ul className="mt-1.5 space-y-0.5">
+        {items.map((f, i) => (
+          <motion.li
+            key={f.label}
+            initial={{ opacity: 0, x: 12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.4, delay: i * 0.05 }}
+            className="flex gap-2.5 rounded-sm px-1.5 py-1 transition-colors hover:bg-paper-2"
+          >
+            <span
+              aria-hidden="true"
+              className="mt-[0.3rem] h-1 w-1 shrink-0 rounded-full bg-rule"
+            />
+            <span className="min-w-0">
+              <span className="font-display text-[13px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
+                {f.label}
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-relaxed text-muted md:text-[13px]">
+                {f.detail}
+              </span>
+            </span>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
+  );
+
   return (
     <>
-      {/* ---------------- Block A — the picture + its features ---------------- */}
+      {/* ---------------- Block A — the picture + the cabin features ---------------- */}
       <Block>
         <p className="eyebrow">{sectionCopy.fleet.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
@@ -55,7 +101,7 @@ export default function B2BFleet() {
           {sectionCopy.fleet.sub}
         </p>
 
-        {/* The uploaded picture, with the features it carries */}
+        {/* The uploaded picture, with the cabin features it carries */}
         <div className="mt-5 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.32fr_1fr] lg:gap-8">
           <motion.figure
             initial={{ opacity: 0, y: 16 }}
@@ -90,49 +136,9 @@ export default function B2BFleet() {
             </figcaption>
           </motion.figure>
 
-          {/* The features, split into cabin and cargo */}
+          {/* The cabin features */}
           <div className="space-y-4">
-            {[
-              { title: "Cabin", items: cabin },
-              { title: "Cargo", items: cargo },
-            ].map((group, gi) => (
-              <div key={group.title}>
-                {/* Group label sits on a full-bleed rail so the two
-                    groups read as distinct bands, not a running list. */}
-                <h3 className="flex items-center gap-2.5 border-y border-rule py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
-                  <span className="dot shrink-0" aria-hidden="true" />
-                  {group.title}
-                  <span className="ml-auto text-[11px] font-medium tracking-[0.12em] text-muted">
-                    {String(group.items.length).padStart(2, "0")}
-                  </span>
-                </h3>
-                <ul className="mt-1.5 space-y-0.5">
-                  {group.items.map((f, i) => (
-                    <motion.li
-                      key={f.label}
-                      initial={{ opacity: 0, x: 12 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.4, delay: gi * 0.08 + i * 0.05 }}
-                      className="flex gap-2.5 rounded-sm px-1.5 py-1 transition-colors hover:bg-paper-2"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-[0.3rem] h-1 w-1 shrink-0 rounded-full bg-rule"
-                      />
-                      <span className="min-w-0">
-                        <span className="font-display text-[13px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
-                          {f.label}
-                        </span>
-                        <span className="mt-0.5 block text-[13px] leading-relaxed text-muted md:text-[13px]">
-                          {f.detail}
-                        </span>
-                      </span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <FeatureBand title="Cabin" items={cabin} />
           </div>
         </div>
       </Block>
@@ -172,6 +178,11 @@ export default function B2BFleet() {
                   </p>
                 </motion.div>
               ))}
+            </div>
+
+            {/* The cargo features continue the band from page 1. */}
+            <div className="mt-5">
+              <FeatureBand title="Cargo" items={cargo} />
             </div>
           </div>
 

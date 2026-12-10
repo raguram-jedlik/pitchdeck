@@ -155,6 +155,16 @@ export default function Personas() {
                 </div>
                 <LtvBar ltv={p.ltv} />
               </div>
+
+              {/* The problem this persona lives with, and why the e-POD answers it. */}
+              <div className="mt-3 border-t border-rule pt-3 md:mt-4 md:pt-4">
+                <p className="text-[13px] leading-relaxed text-muted md:text-[15px]">
+                  {p.pain}
+                </p>
+                <p className="mt-2.5 border-l-2 border-red pl-3 text-[13px] font-medium leading-relaxed text-ink md:text-[15px]">
+                  {p.fit}
+                </p>
+              </div>
             </motion.article>
           ))}
         </div>
