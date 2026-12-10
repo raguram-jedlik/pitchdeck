@@ -11,6 +11,7 @@ import MarketSize from "@/components/MarketSize";
 import Personas from "@/components/Personas";
 import MediaCoverage from "@/components/MediaCoverage";
 import TeamForces from "@/components/TeamForces";
+import Traction from "@/components/Traction";
 import RoadmapScrolly from "@/components/RoadmapScrolly";
 import Feedback from "@/components/Feedback";
 import Footer from "@/components/Footer";
@@ -33,6 +34,7 @@ export default function Home() {
             06 B2B Fleet Solutions        B2BFleet
             07 Market + Target Customers  MarketSize, Personas
             08 In The News + The Forces   MediaCoverage, TeamForces
+            08 The Forces - Traction      Traction
             09 The Fuel + Your Verdict    RoadmapScrolly, Feedback */}
       <DeckShell
         title="Jedlik Motors — Brief"
@@ -50,6 +52,7 @@ export default function Home() {
         <Personas />
         <MediaCoverage />
         <TeamForces />
+        <Traction />
         <RoadmapScrolly />
         <Feedback />
       </DeckShell>

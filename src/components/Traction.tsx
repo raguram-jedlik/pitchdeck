@@ -1,0 +1,57 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { tractionSignals, sectionCopy } from "@/data/jedlikData";
+
+/**
+ * Section 08 — Traction, as its own section.
+ *
+ * Traction used to sit at the bottom of the team section, which buried it:
+ * the anchor deal (a signed LOI with Anna University) is one of the
+ * strongest proof points in the deck and it was reading as a footnote under
+ * the portraits. It now gets its own screen, placed right after the team so
+ * the narrative runs people -> proof -> market.
+ *
+ * Each item states the counterparty, the status and what it unlocks. Nothing
+ * here is a customer order or a revenue commitment.
+ */
+export default function Traction() {
+  return (
+    <section className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
+      <div className="mx-auto max-w-deck">
+        <p className="eyebrow">{sectionCopy.traction.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
+          {sectionCopy.traction.headline}
+        </h2>
+        <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
+          {sectionCopy.traction.sub}
+        </p>
+
+        <ul className="mt-5 grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
+          {tractionSignals.map((t, i) => (
+            <motion.li
+              key={t.party}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="bg-paper-2 p-4 md:p-5"
+            >
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
+                  {t.party}
+                </span>
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-red md:text-base">
+                  {t.status}
+                </span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
+                {t.unlocks}
+              </p>
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

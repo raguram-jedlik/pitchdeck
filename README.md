@@ -94,8 +94,11 @@ public/assets/          e-POD renders and video, build photos, team portraits,
                         rivals, supporters, needs icons, press media,
                         validation screenshots, the IP patent PDF
 scripts/
-  export-pdf.js         headless Chrome -> Jedlik-Pitch-Deck.pdf
+  export-pdf.js         headless Chrome -> Jedlik-Pitch-Deck-Brief.pdf
+  export-detail-pdf.js  headless Chrome -> Jedlik-Pitch-Deck-Detailed.pdf
   shot.js               headless Chrome -> per-section screenshots
+  shot-section.js       headless Chrome -> one section, plus its font sizes
+  shot-traction.js      headless Chrome -> the traction section, plus its items
 ```
 
 ## Motion
@@ -125,9 +128,13 @@ our problem, never something an investor sees on screen.
 ## Scripts
 
 ```bash
-# regenerate the PDF (1920x1080 slides -> Jedlik-Pitch-Deck.pdf)
+# regenerate the brief deck PDF (1920x1080 slides -> Jedlik-Pitch-Deck-Brief.pdf)
 PUPPETEER_CORE=1 CHROME_PATH=/path/to/chrome EXPORT_URL=http://localhost:3000 \
   node scripts/export-pdf.js
+
+# regenerate the detailed deck PDF (-> Jedlik-Pitch-Deck-Detailed.pdf)
+PUPPETEER_CORE=1 CHROME_PATH=/path/to/chrome EXPORT_URL=http://localhost:3000/detail \
+  node scripts/export-detail-pdf.js
 
 # screenshot the deck, one PNG per section, into .shots/
 CHROME_PATH=/path/to/chrome node scripts/shot.js http://localhost:3000 mylabel

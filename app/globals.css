@@ -1050,6 +1050,26 @@ html:has(.deck-shell):has(.deck-detail) .deck-snap-target {
 }
 
 /*
+ * A section whose content is much shorter than the screen sits at the
+ * top of its frame with a band of empty space underneath, because the
+ * fit only ever scales content DOWN and never up.
+ *
+ * The traction section is the one case where that reads as a mistake:
+ * two short cards under a headline, with half the screen empty below
+ * them. Centring the frame's content vertically fixes it without
+ * touching the fit machinery — the content keeps its natural height
+ * (so it is not scaled down) and is simply placed in the middle of
+ * the space it has.
+ *
+ * Scoped to `.snap-fit-center` so no other section's alignment moves.
+ */
+.snap-fit-section.snap-fit-center > .snap-fit-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/*
  * Interactive controls must stay at least 44x44px ON SCREEN.
  *
  * The fit-to-viewport scale shrinks the whole section, so a control

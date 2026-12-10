@@ -4,7 +4,7 @@ export const brand = {
   year: "2026",
   note: "Jedlik is named after Ányos Jedlik, who built the world's first electric motor in 1828. We are continuing that legacy on Indian roads.",
   sectionTitle:
-    "Institutional shuttle services, redefined — we are changing the way the world commutes in cities.",
+    "We are redefining the way the world commutes in cities.",
   logo: "/assets/logo-uploaded.png",
   silhouette: "/assets/epod-silhouette.png",
 };
@@ -111,9 +111,9 @@ export interface TractionSignal {
 export const tractionSignals: TractionSignal[] = [
   {
     party: "Anna University, Chennai",
-    status: "LOI to be signed",
+    status: "LOI signed",
     unlocks:
-      "A dedicated pilot line for the enclosed e-POD platform, with joint prototyping and certification support from the university's automotive design and manufacturing departments — to be agreed on signature.",
+      "A dedicated pilot line for the enclosed e-POD platform, with joint prototyping and certification support from the university's automotive design and manufacturing departments.",
   },
   {
     party: "Keeta Qatar (Meituan)",
@@ -819,6 +819,11 @@ export const sectionCopy = {
   team: {
     eyebrow: "Section 08 — The Forces · continued",
     headline: "THE TEAM BRINGING THE E-POD ALIVE.",
+  },
+  traction: {
+    eyebrow: "Section 08 — The Forces · continued",
+    headline: "SIGNED. AND IN THE ROOM.",
+    sub: "One anchor agreement signed, one live discussion running. Both point at the same thing: institutions want an enclosed, climate-controlled commuter they can put on the road today.",
   },
   fuel: {
     eyebrow: "Section 09 — The Fuel",
