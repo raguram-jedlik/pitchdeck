@@ -68,7 +68,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="relative mx-auto mt-4 w-full max-w-[720px] md:mt-4"
+          className="relative mt-4 w-full md:mt-4"
         >
           <div className="relative overflow-hidden bg-paper-3">
             <video

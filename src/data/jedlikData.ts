@@ -111,9 +111,9 @@ export interface TractionSignal {
 export const tractionSignals: TractionSignal[] = [
   {
     party: "Anna University, Chennai",
-    status: "LOI signed",
+    status: "LoI to be signed",
     unlocks:
-      "A dedicated pilot line for the enclosed e-POD platform, with joint prototyping and certification support from the university's automotive design and manufacturing departments.",
+      "A dedicated pilot line for the enclosed e-POD platform, with joint prototyping and certification support from the university's automotive design and manufacturing departments. For shuttle services.",
   },
   {
     party: "Keeta Qatar (Meituan)",

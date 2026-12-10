@@ -257,7 +257,7 @@ export default function DetailPage() {
       <section className="px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36">
         <div className="mx-auto max-w-deck">
           <p className="eyebrow">Detailed information — e-POD</p>
-          <h1 className="display-xl mt-4 text-ink">
+          <h1 className="display-lg mt-4 text-ink">
             The full
             <br />
             picture

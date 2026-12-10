@@ -268,21 +268,43 @@ export function PrototypeCard({
 }
 
 /**
- * ValuePropRow — the six product promises as a horizontal icon strip
- * with a red connector line, rather than a plain bulleted list.
+ * ValuePropStrip — the product promises as an icon strip rather than a
+ * plain bulleted list.
+ *
+ * The grid is 2 columns on small screens and 3 from `lg` up. When the
+ * item count leaves a hole in the final row, the last item spans the
+ * remaining columns so no empty bordered cell is rendered.
  */
 export function ValuePropStrip({ items }: { items: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
+  const last = items.length - 1;
+
+  // Columns left over in the final row, per breakpoint.
+  const lgRemainder = items.length % 3;
+  const smRemainder = items.length % 2;
+
   return (
     <div ref={ref} className="grid items-start gap-px border border-rule bg-paper-2 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => {
         const Icon = generalIcons[item] ?? ComfortIcon;
+        // Only the final item can complete a short last row.
+        const isLast = i === last;
+        // Literal class names so Tailwind's scanner picks them up.
+        const lgSpanClass =
+          isLast && lgRemainder === 1
+            ? "lg:col-span-3"
+            : isLast && lgRemainder === 2
+              ? "lg:col-span-2"
+              : "";
+        const smSpanClass =
+          isLast && smRemainder === 1 ? "sm:col-span-2" : "";
+        const spanClass = `${smSpanClass} ${lgSpanClass}`.trim();
         return (
           <motion.div
             key={item}
-            className="group flex items-start gap-4 bg-paper-2 p-5"
+            className={`group flex items-start gap-4 bg-paper-2 p-5 ${spanClass}`.trim()}
             initial={{ opacity: 0, x: -12 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
             transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
