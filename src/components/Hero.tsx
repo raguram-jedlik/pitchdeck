@@ -19,7 +19,7 @@ export default function Hero() {
   return (
     <section
       id="title"
-      className="relative flex w-full flex-col overflow-hidden px-6 pb-8 pt-20 md:px-10 md:pb-12 md:pt-24"
+      className="relative flex w-full flex-col overflow-hidden px-6 pb-8 pt-14 md:px-10 md:pb-10 md:pt-16"
     >
       <div className="relative mx-auto flex w-full max-w-deck flex-1 flex-col">
         {/* Big company name — the wordmark */}
@@ -32,7 +32,7 @@ export default function Hero() {
           {brand.name}
         </motion.h1>
 
-        <div className="mt-6 md:mt-8">
+        <div className="mt-4 md:mt-5">
           <p className="eyebrow">{copy.eyebrow}</p>
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
@@ -47,7 +47,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted md:text-lg"
+            className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:text-[19px]"
           >
             {copy.sub}
           </motion.p>
@@ -58,7 +58,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="relative mx-auto mt-6 w-full max-w-[900px] md:mt-8"
+          className="relative mx-auto mt-4 w-full max-w-[720px] md:mt-4"
         >
           <div className="relative overflow-hidden bg-paper-3">
             <video
@@ -80,7 +80,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-4 max-w-2xl text-xs leading-relaxed text-muted md:text-sm"
+          className="mt-4 max-w-2xl text-[13px] leading-relaxed text-muted md:text-[15px]"
         >
           {brand.note}
         </motion.p>

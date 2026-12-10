@@ -15,7 +15,7 @@ import {
  */
 export default function Footer() {
   return (
-    <footer id="site-footer" className="relative bg-ink px-6 py-16 text-paper md:px-10 md:py-24">
+    <footer id="site-footer" className="relative bg-ink px-6 py-12 text-paper md:px-10 md:py-16">
       <div className="mx-auto max-w-deck">
         {/* Jedlik logo */}
         <motion.div
@@ -59,10 +59,10 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-12 grid grid-cols-1 gap-3 border-t border-paper/15 pt-6 text-sm md:text-base"
+          className="mt-8 grid grid-cols-1 gap-3 border-t border-paper/15 pt-6 text-[15px] md:text-[17px]"
         >
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
               Web
             </span>
             <a
@@ -75,7 +75,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
               Email
             </span>
             <a
@@ -86,7 +86,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
               Phone
             </span>
             <a
@@ -97,7 +97,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
               Instagram
             </span>
             <a
@@ -110,7 +110,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-32 shrink-0 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper/60">
               LinkedIn
             </span>
             <a
@@ -130,35 +130,35 @@ export default function Footer() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12"
+          className="mt-8"
         >
           <p className="eyebrow text-paper/60">Supported by</p>
-          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm text-paper/80 md:text-base">
+          <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-paper/80 md:text-[17px]">
             {supporters.map((s) => (
               <li
                 key={s.name}
-                className="font-display text-xs font-semibold uppercase tracking-[0.16em]"
+                className="font-display text-[13px] font-semibold uppercase tracking-[0.16em]"
               >
                 {s.name}
               </li>
             ))}
           </ul>
           {/* The white strip — composed of the uploaded Anna Incubator + 4 SVG logos */}
-          <div className="mt-6 flex flex-nowrap items-center justify-between gap-x-3 bg-paper px-3 py-4 sm:gap-x-6 sm:px-6 md:justify-center md:gap-x-10">
+          <div className="mt-4 flex flex-nowrap items-center justify-between gap-x-3 bg-paper px-3 py-3 sm:gap-x-6 sm:px-6 md:justify-center md:gap-x-10">
             {supporters.map((s) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={s.name}
                 src={s.src}
                 alt={s.alt}
-                className="h-6 w-auto min-w-0 flex-1 object-contain sm:h-9 sm:flex-none md:h-11"
+                className="h-6 w-auto min-w-0 flex-1 object-contain sm:h-8 sm:flex-none md:h-10"
               />
             ))}
           </div>
         </motion.div>
 
         {/* Colophon */}
-        <p className="mt-12 border-t border-paper/15 pt-5 text-xs text-paper/50 md:text-sm">
+        <p className="mt-8 border-t border-paper/15 pt-5 text-[13px] text-paper/50 md:text-[15px]">
           {brand.name} Private Limited · {brand.year} · Figures are
           forward-looking projections, not commitments.
         </p>

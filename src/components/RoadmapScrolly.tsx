@@ -29,7 +29,7 @@ export default function RoadmapScrolly() {
         <h2 className="display-lg mt-4 max-w-[18ch] text-ink">
           {sectionCopy.fuel.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
           {sectionCopy.fuel.sub}
         </p>
 
@@ -55,16 +55,16 @@ export default function RoadmapScrolly() {
                   </span>
                 )}
                 <span
-                  className={`font-display text-xl font-bold tracking-tight ${
+                  className={`font-display text-[22px] font-bold tracking-tight ${
                     m.isNow ? "text-red" : "text-ink"
                   }`}
                 >
                   {m.year}
                 </span>
-                <span className="mt-1 block font-display text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                <span className="mt-1 block font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                   {m.label}
                 </span>
-                <ul className="mt-3 space-y-1 text-xs leading-relaxed text-ink">
+                <ul className="mt-3 space-y-1 text-[13px] leading-relaxed text-ink">
                   {m.points.map((p) => (
                     <li key={p}>— {p}</li>
                   ))}
@@ -105,26 +105,26 @@ export default function RoadmapScrolly() {
 
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
                   <span
-                    className={`font-display text-2xl font-bold tracking-tight md:text-3xl ${
+                    className={`font-display text-[26px] font-bold tracking-tight md:text-[30px] ${
                       m.isNow ? "text-red" : "text-ink"
                     }`}
                   >
                     {m.year}
                   </span>
                   <span
-                    className={`font-display text-xs font-semibold uppercase tracking-[0.16em] ${
+                    className={`font-display text-[13px] font-semibold uppercase tracking-[0.16em] ${
                       m.isNow ? "text-red" : "text-muted"
                     }`}
                   >
                     {m.label}
                   </span>
                   {m.isNow && (
-                    <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-[0.75rem] font-bold uppercase tracking-[0.18em] text-paper">
+                    <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-paper">
                       Now
                     </span>
                   )}
                 </div>
-                <ul className="mt-2 space-y-1 text-sm leading-relaxed text-ink md:text-base">
+                <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-ink md:text-[17px]">
                   {m.points.map((p) => (
                     <li key={p}>— {p}</li>
                   ))}

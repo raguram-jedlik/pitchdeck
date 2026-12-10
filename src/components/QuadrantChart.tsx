@@ -32,7 +32,7 @@ export default function QuadrantChart() {
         <h2 className="display-lg mt-3 max-w-[20ch] px-2 text-ink sm:px-0">
           {sectionCopy.map.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] px-2 text-base text-muted sm:px-0 md:text-lg">
+        <p className="mt-3 max-w-[52ch] px-2 text-[17px] text-muted sm:px-0 md:text-[19px]">
           {sectionCopy.map.sub}
         </p>
 
@@ -45,7 +45,7 @@ export default function QuadrantChart() {
             run off past the left/right arrow tips, and the maneuverability
             labels sit above the top tip / below the bottom tip. The square
             is inset by the px-* padding so the labels have room to sit in. */}
-        <div className="relative mx-auto mt-6 mb-6 w-full max-w-[560px] px-7 py-7 sm:mt-8 sm:mb-8 sm:px-9 sm:py-8">
+        <div className="relative mx-auto mt-3 mb-3 w-full max-w-[480px] px-5 py-5 sm:mt-4 sm:mb-4 sm:px-7 sm:py-6">
           <div className="relative aspect-square w-full">
             {/* axes — double-headed arrows, black */}
           <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2">
@@ -267,7 +267,7 @@ export default function QuadrantChart() {
           ))}
         </ul>
 
-        <p className="mx-auto mt-5 max-w-xl px-2 text-center text-sm text-muted sm:px-0 md:text-base">
+        <p className="mx-auto mt-3 max-w-xl px-2 text-center text-[15px] text-muted sm:px-0 md:text-[17px]">
           Seven serious attempts at an enclosed commuter. None of them sit in the
           top-right quadrant — the only one with both high comfort and high
           maneuverability, where Jedlik lives.

@@ -114,7 +114,7 @@ export default function Feedback() {
                 <h2 className="display-lg max-w-[16ch] text-ink">
                   {feedbackCopy.heading}
                 </h2>
-                <p className="mt-4 max-w-xl text-base text-muted md:text-lg">
+                <p className="mt-4 max-w-xl text-[17px] text-muted md:text-[19px]">
                   {feedbackCopy.sub}
                 </p>
 
@@ -122,14 +122,14 @@ export default function Feedback() {
                   <button
                     type="button"
                     onClick={() => handleVote("up")}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red hover:border-red"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red hover:border-red"
                   >
                     {feedbackCopy.voteUp}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleVote("down")}
-                    className="border border-rule px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
+                    className="border border-rule px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
                   >
                     {feedbackCopy.voteDown}
                   </button>
@@ -146,7 +146,7 @@ export default function Feedback() {
                 <h2 className="display-lg max-w-[16ch] text-ink">
                   {feedbackCopy.emailPrompt}
                 </h2>
-                <p className="mt-4 max-w-xl text-base text-muted md:text-lg">
+                <p className="mt-4 max-w-xl text-[17px] text-muted md:text-[19px]">
                   {feedbackCopy.emailSub}
                 </p>
 
@@ -179,12 +179,12 @@ export default function Feedback() {
                     placeholder={feedbackCopy.emailPlaceholder}
                     aria-invalid={error ? "true" : undefined}
                     aria-describedby={error ? "feedback-email-error" : undefined}
-                    className="flex-1 border border-rule bg-paper px-4 py-4 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
+                    className="flex-1 border border-rule bg-paper px-4 py-4 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
                   >
                     {feedbackCopy.emailSubmit}
                   </button>
@@ -194,7 +194,7 @@ export default function Feedback() {
                   <p
                     id="feedback-email-error"
                     role="alert"
-                    className="mt-3 text-sm text-red"
+                    className="mt-3 text-[15px] text-red"
                   >
                     {error}
                   </p>
@@ -203,12 +203,12 @@ export default function Feedback() {
                 <button
                   type="button"
                   onClick={() => setStep("done")}
-                  className="mt-4 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
+                  className="mt-4 text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline"
                 >
                   {feedbackCopy.emailSkip}
                 </button>
 
-                <p className="mt-6 max-w-xl text-xs text-muted/70">
+                <p className="mt-6 max-w-xl text-[13px] text-muted/70">
                   {feedbackCopy.privacy}
                 </p>
               </motion.div>
@@ -225,7 +225,7 @@ export default function Feedback() {
                 </h2>
                 {/* The dot reads as a bullet for the line beside it, so it
                     sits inline with the copy rather than alone on a row. */}
-                <p className="mt-5 flex max-w-xl items-start gap-3 text-base text-muted md:text-lg">
+                <p className="mt-5 flex max-w-xl items-start gap-3 text-[17px] text-muted md:text-[19px]">
                   <span className="dot mt-2 shrink-0" aria-hidden="true" />
                   <span>{feedbackCopy.doneSub}</span>
                 </p>

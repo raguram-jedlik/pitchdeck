@@ -71,7 +71,7 @@ function CrabModeBlock({ mode }: { mode: CrabMode }) {
   return (
     <div className="flex flex-col items-center">
       <CrabDiagram mode={mode} />
-      <span className="mt-3 text-center font-display text-xs font-semibold uppercase tracking-tight text-ink md:text-sm">
+      <span className="mt-3 text-center font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[15px]">
         {mode.name}
       </span>
     </div>
@@ -80,17 +80,17 @@ function CrabModeBlock({ mode }: { mode: CrabMode }) {
 
 export default function SteerByWire() {
   return (
-    <section className="relative px-6 py-8 md:px-10 md:py-12">
+    <section className="relative px-6 py-6 md:px-10 md:py-8">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.trick.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
           {sectionCopy.trick.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
           {sectionCopy.trick.sub}
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-rule pt-6 md:grid-cols-2 md:gap-8">
+        <div className="mt-4 grid grid-cols-1 gap-4 border-t border-rule pt-4 md:grid-cols-2 md:gap-6">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,10 +98,10 @@ export default function SteerByWire() {
             transition={{ duration: 0.5 }}
             className="flex flex-col"
           >
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-red">
               {steerByWire.heading}
             </span>
-            <p className="mt-3 text-base leading-relaxed text-ink md:text-lg">
+            <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">
               {steerByWire.description}
             </p>
 
@@ -115,7 +115,7 @@ export default function SteerByWire() {
               />
             </div>
 
-            <ul className="mt-4 space-y-2 text-sm text-ink md:text-base">
+            <ul className="mt-4 space-y-2 text-[15px] text-ink md:text-[17px]">
               {steerByWire.benefits.map((b) => (
                 <li key={b}>— {b}</li>
               ))}
@@ -129,10 +129,10 @@ export default function SteerByWire() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col"
           >
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-red">
               {crabWalk.heading}
             </span>
-            <p className="mt-3 text-base leading-relaxed text-ink md:text-lg">
+            <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">
               {crabWalk.description}
             </p>
 
@@ -142,7 +142,7 @@ export default function SteerByWire() {
               ))}
             </div>
 
-            <ul className="mt-4 space-y-2 text-sm text-ink md:text-base">
+            <ul className="mt-4 space-y-2 text-[15px] text-ink md:text-[17px]">
               {crabWalk.benefits.map((b) => (
                 <li key={b}>— {b}</li>
               ))}

@@ -123,7 +123,7 @@ export default function InvestButton({
                   <h2 id="invest-heading" className="display-md text-ink">
                     {investCopy.heading}
                   </h2>
-                  <p className="mt-3 text-base text-muted">{investCopy.sub}</p>
+                  <p className="mt-3 text-[17px] text-muted">{investCopy.sub}</p>
 
                   <form onSubmit={handleSubmit} className="mt-6">
                     {/* Honeypot — hidden from humans and assistive tech. */}
@@ -152,14 +152,14 @@ export default function InvestButton({
                       placeholder={investCopy.placeholder}
                       aria-invalid={error ? "true" : undefined}
                       aria-describedby={error ? "invest-email-error" : undefined}
-                      className="w-full border border-rule bg-paper px-4 py-4 text-base text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
+                      className="w-full border border-rule bg-paper px-4 py-4 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
                     />
 
                     {error && (
                       <p
                         id="invest-email-error"
                         role="alert"
-                        className="mt-3 text-sm text-red"
+                        className="mt-3 text-[15px] text-red"
                       >
                         {error}
                       </p>
@@ -169,21 +169,21 @@ export default function InvestButton({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="border border-ink bg-ink px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
+                        className="border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
                       >
                         {investCopy.submit}
                       </button>
                       <button
                         type="button"
                         onClick={() => setStep("closed")}
-                        className="border border-rule px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
+                        className="border border-rule px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
                       >
                         {investCopy.cancel}
                       </button>
                     </div>
                   </form>
 
-                  <p className="mt-6 text-xs text-muted/70">{investCopy.privacy}</p>
+                  <p className="mt-6 text-[13px] text-muted/70">{investCopy.privacy}</p>
                 </>
               ) : (
                 <div aria-live="polite">
@@ -194,7 +194,7 @@ export default function InvestButton({
                   <button
                     type="button"
                     onClick={() => setStep("closed")}
-                    className="mt-6 border border-ink bg-ink px-8 py-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red"
+                    className="mt-6 border border-ink bg-ink px-8 py-4 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red"
                   >
                     {investCopy.close}
                   </button>

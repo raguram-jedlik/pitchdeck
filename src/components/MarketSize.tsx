@@ -159,7 +159,7 @@ function MetricCard({
     >
       <MarketIcon kind={m.label} />
       <p className="eyebrow mt-3">{m.label}</p>
-      <p className="mt-2 font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
+      <p className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">
         <CountUpNumber
           value={m.numericValue}
           prefix={m.prefix ?? ""}
@@ -167,7 +167,7 @@ function MetricCard({
           decimals={m.numericValue % 1 !== 0 ? 1 : 0}
         />
       </p>
-      <p className="mt-1.5 max-w-[28ch] text-xs leading-relaxed text-muted md:text-sm">
+      <p className="mt-1.5 max-w-[28ch] text-[13px] leading-relaxed text-muted md:text-[15px]">
         {m.description}
       </p>
     </motion.div>
@@ -176,13 +176,14 @@ function MetricCard({
 
 export default function MarketSize() {
   return (
+    <>
     <section className="relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.market.eyebrow}</p>
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">
           {sectionCopy.market.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
           {sectionCopy.market.sub}
         </p>
 
@@ -190,7 +191,7 @@ export default function MarketSize() {
             Mobile: 2 cards in a row, the 3rd centered below at the same
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
-          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
             India, sized at the market's own prices
           </h3>
 
@@ -215,10 +216,18 @@ export default function MarketSize() {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+    <section className="relative px-6 py-8 md:px-10 md:py-12">
+      <div className="mx-auto max-w-deck">
+        <p className="eyebrow">
+          {sectionCopy.market.eyebrow}
+          <span className="text-muted"> · continued</span>
+        </p>
 
         {/* India stats — iconified per stat */}
         <div className="mt-5">
-          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
             India
           </h3>
           <div className="mt-3 grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
@@ -232,10 +241,10 @@ export default function MarketSize() {
                 className="bg-paper-2 p-3 md:p-4"
               >
                 <IndiaStatIcon label={s.label} />
-                <p className="mt-2 font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
+                <p className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">
                   {s.value}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted md:text-[15px]">
                   {s.label}
                 </p>
               </motion.div>
@@ -244,7 +253,7 @@ export default function MarketSize() {
         </div>
 
         <div className="mt-5">
-          <h3 className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-muted">
             Where we go next
           </h3>
 
@@ -255,21 +264,22 @@ export default function MarketSize() {
                 className="bg-paper-2 p-3 md:p-4"
               >
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display text-xs font-semibold text-ink">
+                  <span className="font-display text-[13px] font-semibold text-ink">
                     {g.region}
                   </span>
-                  <span className="font-display text-xs text-red">{g.display}</span>
+                  <span className="font-display text-[13px] text-red">{g.display}</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted">{g.note}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{g.note}</p>
               </li>
             ))}
           </ul>
 
-          <p className="mt-2 max-w-[62ch] text-[11px] leading-relaxed text-muted">
+          <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-muted">
             {geoExpansionSource}
           </p>
         </div>
       </div>
     </section>
+    </>
   );
 }

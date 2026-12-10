@@ -26,7 +26,7 @@ export default function ProductReveal() {
           <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
             {copy.headline}
           </h2>
-          <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+          <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
             {copy.sub}
           </p>
 
@@ -35,10 +35,10 @@ export default function ProductReveal() {
               <li key={f.label} className="flex gap-3">
                 <span className="dot mt-2 shrink-0" aria-hidden="true" />
                 <span>
-                  <span className="block text-sm font-semibold uppercase tracking-tight text-ink md:text-base">
+                  <span className="block text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                     {f.label}
                   </span>
-                  <span className="mt-1 block text-sm leading-relaxed text-muted">
+                  <span className="mt-1 block text-[15px] leading-relaxed text-muted">
                     {f.note}
                   </span>
                 </span>

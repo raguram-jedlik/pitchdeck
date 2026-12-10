@@ -91,7 +91,7 @@ export default function BuildingEPod() {
           <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
             {sectionCopy.build.headline}
           </h2>
-          <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+          <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
             {sectionCopy.build.sub}
           </p>
           <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">

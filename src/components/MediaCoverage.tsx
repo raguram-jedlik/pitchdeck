@@ -47,13 +47,13 @@ function Tile({
             }
           />
         ) : (
-          <span className="font-display text-xl font-bold tracking-tight text-red">
+          <span className="font-display text-[22px] font-bold tracking-tight text-red">
             {item.outlet.split(" ")[0]}
           </span>
         )}
       </div>
 
-      <p className="mt-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-red">
+      <p className="mt-2 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-red">
         {item.outlet}
       </p>
       <p
@@ -72,7 +72,7 @@ function Tile({
       </p>
 
       <div className="mt-auto flex items-center justify-between pt-2">
-        <span className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+        <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
           {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
         </span>
         <ExternalLink className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-red" />
@@ -89,7 +89,7 @@ export default function MediaCoverage() {
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
           {sectionCopy.press.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
           {sectionCopy.press.sub}
         </p>
 

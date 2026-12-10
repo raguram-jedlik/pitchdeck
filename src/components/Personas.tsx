@@ -109,10 +109,10 @@ export default function Personas() {
               className="bg-paper-2 p-3.5 md:p-5"
             >
               <div className="flex items-baseline justify-between">
-                <span className="font-display text-sm font-bold text-red">
+                <span className="font-display text-[15px] font-bold text-red">
                   {p.number}
                 </span>
-                <span className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
                   {p.tam}
                 </span>
               </div>
@@ -121,14 +121,14 @@ export default function Personas() {
               <div className="mt-2.5 flex items-center gap-3 md:mt-3 md:gap-4">
                 <PersonaDonut share={p.share} accent={p.accent} />
                 <div className="flex-1">
-                  <h3 className="font-display text-base font-semibold uppercase leading-tight tracking-tight text-ink md:text-lg">
+                  <h3 className="font-display text-[17px] font-semibold uppercase leading-tight tracking-tight text-ink md:text-[19px]">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-xs text-muted">{p.profile}</p>
+                  <p className="mt-1 text-[13px] text-muted">{p.profile}</p>
                 </div>
               </div>
 
-              <dl className="mt-3 space-y-1.5 text-sm md:space-y-2 md:text-base">
+              <dl className="mt-3 space-y-1.5 text-[15px] md:space-y-2 md:text-[17px]">
                 {[
                   ["Age", p.age],
                   ["Income", p.income],
@@ -136,7 +136,7 @@ export default function Personas() {
                   ["Trigger", p.trigger],
                 ].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                    <dt className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                    <dt className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
                       {k}
                     </dt>
                     <dd className="text-ink">{v}</dd>
@@ -146,10 +146,10 @@ export default function Personas() {
 
               <div className="mt-2.5 border-t border-rule pt-2.5 md:mt-3 md:pt-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  <span className="font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-muted">
                     LTV
                   </span>
-                  <span className="font-display text-sm font-bold text-ink md:text-base">
+                  <span className="font-display text-[15px] font-bold text-ink md:text-[17px]">
                     {p.ltv}
                   </span>
                 </div>

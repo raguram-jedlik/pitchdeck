@@ -51,7 +51,7 @@ export default function B2BFleet() {
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
           {sectionCopy.fleet.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-base text-muted md:text-lg">
+        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
           {sectionCopy.fleet.sub}
         </p>
 
@@ -80,7 +80,7 @@ export default function B2BFleet() {
                 priority
               />
             </div>
-            <figcaption className="mt-2.5 text-xs leading-relaxed text-muted">
+            <figcaption className="mt-2.5 text-[13px] leading-relaxed text-muted">
               <span className="font-display font-semibold uppercase tracking-[0.14em] text-ink">
                 {b2bFleet.config}
               </span>
@@ -99,10 +99,10 @@ export default function B2BFleet() {
               <div key={group.title}>
                 {/* Group label sits on a full-bleed rail so the two
                     groups read as distinct bands, not a running list. */}
-                <h3 className="flex items-center gap-2.5 border-y border-rule py-1.5 font-display text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink">
+                <h3 className="flex items-center gap-2.5 border-y border-rule py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
                   <span className="dot shrink-0" aria-hidden="true" />
                   {group.title}
-                  <span className="ml-auto text-[0.7rem] font-medium tracking-[0.12em] text-muted">
+                  <span className="ml-auto text-[11px] font-medium tracking-[0.12em] text-muted">
                     {String(group.items.length).padStart(2, "0")}
                   </span>
                 </h3>
@@ -121,10 +121,10 @@ export default function B2BFleet() {
                         className="mt-[0.3rem] h-1 w-1 shrink-0 rounded-full bg-rule"
                       />
                       <span className="min-w-0">
-                        <span className="font-display text-[0.8rem] font-bold leading-snug tracking-tight text-ink md:text-[0.9rem]">
+                        <span className="font-display text-[13px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
                           {f.label}
                         </span>
-                        <span className="mt-0.5 block text-[0.72rem] leading-relaxed text-muted md:text-[0.8rem]">
+                        <span className="mt-0.5 block text-[13px] leading-relaxed text-muted md:text-[13px]">
                           {f.detail}
                         </span>
                       </span>
@@ -146,10 +146,10 @@ export default function B2BFleet() {
               {b2bFleet.eyebrow}
               <span className="text-muted"> · continued</span>
             </p>
-            <h2 className="mt-2 font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
+            <h2 className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">
               Built to work, all day, in any weather
             </h2>
-            <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted md:text-base">
+            <p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-muted md:text-[17px]">
               {b2bFleet.lede}
             </p>
 
@@ -164,10 +164,10 @@ export default function B2BFleet() {
                   transition={{ duration: 0.4, delay: i * 0.06 }}
                   className="border-l-2 border-red bg-paper-2/70 px-3 py-2.5 sm:px-3.5 sm:py-3"
                 >
-                  <p className="font-display text-[0.8rem] font-bold leading-snug tracking-tight text-ink md:text-[0.9rem]">
+                  <p className="font-display text-[13px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
                     {p.title}
                   </p>
-                  <p className="mt-0.5 text-[0.72rem] leading-relaxed text-muted md:text-[0.8rem]">
+                  <p className="mt-0.5 text-[13px] leading-relaxed text-muted md:text-[13px]">
                     {p.body}
                   </p>
                 </motion.div>
@@ -177,7 +177,7 @@ export default function B2BFleet() {
 
           {/* Right: the specification table */}
           <div>
-            <h3 className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink">
+            <h3 className="font-display text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
               Vehicle specifications
             </h3>
             {/* Two columns even on a phone: the cards are short, and a
@@ -193,7 +193,7 @@ export default function B2BFleet() {
                   className="bg-paper p-3 md:p-4"
                 >
                   <p className="eyebrow">{s.spec}</p>
-                  <p className="mt-1.5 font-display text-[0.85rem] font-bold leading-snug tracking-tight text-ink md:text-[0.95rem]">
+                  <p className="mt-1.5 font-display text-[15px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
                     {s.value}
                   </p>
                 </motion.div>
