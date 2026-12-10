@@ -32,6 +32,16 @@ export default function Hero() {
           {brand.name}
         </motion.h1>
 
+        {/* One line under the title, naming the service the e-POD is for. */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.28 }}
+          className="mt-3 max-w-[46ch] font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:text-base"
+        >
+          {brand.sectionTitle}
+        </motion.p>
+
         <div className="mt-4 md:mt-5">
           <p className="eyebrow">{copy.eyebrow}</p>
           <motion.h2

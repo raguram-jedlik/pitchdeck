@@ -3,7 +3,8 @@ export const brand = {
   name: "Jedlik Motors",
   year: "2026",
   note: "Jedlik is named after Ányos Jedlik, who built the world's first electric motor in 1828. We are continuing that legacy on Indian roads.",
-  sectionTitle: "We are redefining the way the world commutes in cities.",
+  sectionTitle:
+    "Institutional shuttle services, redefined — we are changing the way the world commutes in cities.",
   logo: "/assets/logo-uploaded.png",
   silhouette: "/assets/epod-silhouette.png",
 };

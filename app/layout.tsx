@@ -51,7 +51,7 @@ const tamilFont = Noto_Sans_Tamil({
 export const metadata: Metadata = {
   metadataBase: new URL("https://pitch.jedlik.in"),
   title: brand.name,
-  description: `${brand.name} is redefining the way the world commutes in cities. Introducing the E-POD — a fully enclosed, two-wheeled electric vehicle with car-grade safety.`,
+  description: `${brand.name} builds institutional shuttle services. Introducing the E-POD — a fully enclosed, two-wheeled electric vehicle with car-grade safety.`,
   openGraph: {
     title: brand.name,
     description: "The investor pitch for the E-POD.",
