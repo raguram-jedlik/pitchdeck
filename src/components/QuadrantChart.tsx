@@ -8,7 +8,7 @@ import { quadrantPoints, sectionCopy } from "@/data/jedlikData";
  * rivals and the actual e-POD render for Jedlik. Optimised for mobile:
  * the chart scales down cleanly.
  *
- * The e-POD render leads the plot on both axes. MG Comet and PMV Eas-E
+ * The e-POD render tops the plot on both axes. MG Comet and PMV Eas-E
  * reach the top-right quadrant with it — the two closest rivals — but
  * neither gets as high on both: MG Comet leans on comfort, PMV Eas-E on
  * maneuverability, and both sit below and to the left of Jedlik.
@@ -273,7 +273,7 @@ export default function QuadrantChart() {
         <p className="mx-auto mt-3 max-w-xl px-2 text-center text-[15px] text-muted sm:px-0 md:text-[17px]">
           Seven serious attempts at an enclosed commuter. MG Comet and PMV Eas-E reach the
           top-right quadrant — one leans on comfort, the other on maneuverability. The e-POD
-          is the only vehicle high on both.
+          tops both.
         </p>
       </div>
     </section>

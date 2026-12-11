@@ -79,7 +79,7 @@ export default function BuildingEPod() {
   }, [reducedMotion]);
 
   return (
-    <section className="relative px-6 py-8 text-ink md:px-10 md:py-10">
+    <section className="snap-fit-center relative px-6 py-8 text-ink md:px-10 md:py-10">
       <div className="mx-auto max-w-deck">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -115,8 +115,15 @@ export default function BuildingEPod() {
                   src={src}
                   alt=""
                   aria-hidden={i >= buildPhotos.length}
-                  loading="lazy"
-                  className="h-52 w-80 shrink-0 object-cover sm:h-64 sm:w-96 md:h-80 md:w-[24rem] lg:h-[24rem] lg:w-[32rem]"
+                  /* NOT lazy-loaded. The browser decides what counts as
+                     "near the viewport" from the element's layout box, and
+                     the track's layout box is one straight 13,000px row that
+                     slides sideways — so the cards that had not been
+                     scrolled into view yet were never fetched, and the
+                     marquee scrolled past blank frames. Every photo in the
+                     track is needed, so they are all fetched up front; the
+                     set is ~1.8MB in total, compressed for exactly this. */
+                  className="h-52 w-80 shrink-0 object-cover sm:h-64 sm:w-96 md:h-[22rem] md:w-[30rem] lg:h-[28rem] lg:w-[38rem]"
                 />
               ))}
             </div>

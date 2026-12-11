@@ -54,18 +54,18 @@ export interface QuadrantPoint {
 }
 
 export const quadrantPoints: QuadrantPoint[] = [
-  // MG Comet and PMV Eas-E are the two closest rivals, and both now sit
-  // in the top-right quadrant — the one with high comfort AND high
-  // maneuverability. Neither reaches the e-POD: MG Comet is the more
-  // comfortable of the two (its dot sits further right, further from the
-  // maneuverability axis) and PMV Eas-E the more maneuverable (higher up,
-  // closer to the vertical axis). Both sit below and to the left of
-  // Jedlik, which leads on both axes.
+  // MG Comet and PMV Eas-E are the two closest rivals, and both sit in
+  // the top-right quadrant — the one with high comfort AND high
+  // maneuverability, the quadrant Jedlik is in. Neither reaches the
+  // e-POD: MG Comet is the more comfortable of the two (its dot sits
+  // further right, further from the maneuverability axis) and PMV Eas-E
+  // the more maneuverable (higher up, closer to the vertical axis).
+  // Jedlik tops both axes.
   //
   // MG Comet's name goes under its own dot now: the clear space that let
   // it sit to the left has gone with the old top-left position.
-  { name: "MG Comet",         comfort: 70, maneuverability: 60, image: "/assets/rival-mg-comet.webp",        color: "#7C3AED" },
-  { name: "PMV Eas-E",        comfort: 56, maneuverability: 74, image: "/assets/rival-pmv-ease.webp",        color: "#D946EF" },
+  { name: "MG Comet",         comfort: 74, maneuverability: 64, image: "/assets/rival-mg-comet.webp",        color: "#7C3AED" },
+  { name: "PMV Eas-E",        comfort: 62, maneuverability: 80, image: "/assets/rival-pmv-ease.webp",        color: "#D946EF" },
   // Gensol's dot sits up and to the right of Wings Robin's picture and
   // just left of Sina's. Its name goes to the left of the dot, where
   // the clear space is, rather than under it (which landed on Wings
@@ -75,9 +75,9 @@ export const quadrantPoints: QuadrantPoint[] = [
   { name: "Sina Version-E",   comfort: 58, maneuverability: 44, image: "/assets/rival-sina-version-e.webp",  color: "#60A5FA" },
   { name: "T-Shell Bad Boy",  comfort: 52, maneuverability: 14, image: "/assets/rival-tshell-badboy.webp",   color: "#7F1D1D", labelSide: "right" },
   { name: "Lit Motors C-1",   comfort: 80, maneuverability: 42, image: "/assets/rival-lit-motors-c1.webp",   color: "#1E3A8A" },
-  // Jedlik leads on both axes — the only vehicle high on comfort and high
-  // on maneuverability at the same time.
-  { name: "Jedlik",           comfort: 90, maneuverability: 90, isJedlik: true, image: "/assets/epod-reveal.jpg",                              color: "#059669" },
+  // Jedlik tops both axes — the highest on comfort and the highest on
+  // maneuverability, in the one quadrant where the two meet.
+  { name: "Jedlik",           comfort: 92, maneuverability: 92, isJedlik: true, image: "/assets/epod-reveal.jpg",                              color: "#059669" },
 ];
 
 // ---------- Section 4: Team & Advisors ----------
@@ -603,6 +603,11 @@ export const supporters: { name: string; src: string; alt: string }[] = [
 ];
 
 export const buildPhotos = [
+  // The three newest shots lead: the cockpit, the side profile and the
+  // headlight are the clearest pictures of the vehicle as it stands.
+  "/assets/build-14.jpg",
+  "/assets/build-16.jpg",
+  "/assets/build-15.jpg",
   "/assets/build-1.jpg",
   "/assets/build-2.jpg",
   "/assets/build-3.jpg",
@@ -787,7 +792,7 @@ export const sectionCopy = {
   },
   map: {
     eyebrow: "Section 02 — The Map",
-    headline: "SEVEN TRIED. ONE IS HIGH ON BOTH.",
+    headline: "SEVEN TRIED. ONE TOPS BOTH.",
     sub: "Every enclosed commuter forced a compromise—either cramped like a toy or too wide for city traffic. The e-POD leads on comfort and maneuverability at once.",
   },
   trick: {

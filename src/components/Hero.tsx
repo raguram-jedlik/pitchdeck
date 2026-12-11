@@ -61,7 +61,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:text-[19px]"
+            className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:max-w-[64ch] md:text-[19px]"
           >
             {copy.sub}
           </motion.p>
@@ -72,15 +72,17 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="relative mt-4 w-full md:mt-4"
+          className="relative mt-3 w-full md:mt-3"
         >
-          {/* The clip is shown whole — never cropped. It is capped by
-              WIDTH on a desktop so the hero still fits one screen
-              unscaled: at the full column width the 16:9 frame pushed the
-              section past the viewport, and the whole hero (wordmark
-              included) was then shrunk to 88% to fit. Narrowing the frame
-              keeps every pixel of the video and gives that height back. */}
-          <div className="relative mx-auto w-full overflow-hidden bg-paper-3 md:max-w-[900px]">
+          {/* The clip is shown whole — never cropped — and it is aligned
+              with the type above it rather than centred in the column,
+              which is what made the hero look stranded. Its height is a
+              share of the viewport, not a fixed width, because the frame
+              is 16:9: a fixed width that fills a 1080px screen pushes the
+              hero past a 900px screen, where the whole section (wordmark
+              included) then gets scaled down to fit. Sized by height, the
+              hero sits at full scale on every screen. */}
+          <div className="relative w-full overflow-hidden bg-paper-3 md:w-fit">
             <video
               autoPlay
               muted
@@ -89,7 +91,7 @@ export default function Hero() {
               preload="auto"
               poster={productSpecs.poster}
               aria-label="The Jedlik e-POD driving on a bridge at sunset"
-              className="block h-auto w-full select-none object-cover"
+              className="block h-auto w-full select-none object-cover md:h-[42vh] md:w-auto"
             >
               <source src={productSpecs.video} type="video/mp4" />
             </video>
@@ -100,7 +102,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-4 max-w-2xl text-sm leading-relaxed text-muted md:text-base"
+          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base"
         >
           {brand.note}
         </motion.p>

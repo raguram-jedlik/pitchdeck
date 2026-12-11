@@ -128,6 +128,9 @@ scripts/
   shot-traction.js      headless Chrome -> the traction section, plus its items
   shot-hero.js          headless Chrome -> the hero section
   diag-hero.js          headless Chrome -> hero layout diagnostics
+  compress-image.js     re-encode a photo as a smaller JPEG (the build
+                        photos are fetched by every visitor, so they are
+                        kept at ~150KB each)
   measure-type.js       headless Chrome -> per-section fit scale and the
                         rendered size of every piece of type (use it to
                         check that a section still fits one screen)
