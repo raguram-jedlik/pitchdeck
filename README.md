@@ -9,8 +9,12 @@ Two routes:
 
 | Route | What it is |
 |---|---|
-| `/` | The deck — 14 full-screen sections, one screen per scroll stop. |
+| `/` | The deck — 13 full-screen sections plus the footer, one screen per scroll stop. |
 | `/detail` | The long-form data room — specs, BOM, unit economics, cap table, milestones, patents. |
+
+The deck's eyebrow numbers (Section 01 – Section 09) are the *story*, not the
+scroll count: several of them continue across two screens ("Section 07 — The
+Market" / "Section 07 — The Customers · continued").
 
 ## Running it
 
@@ -49,8 +53,8 @@ Fonts are four `next/font/google` faces wired to CSS variables in
 `app/layout.tsx`: Space Grotesk (`--font-display`), Inter (`--font-body`),
 Antonio (`--font-headline`), Roboto Mono (`--font-label`).
 
-Section eyebrows (`Section 12 — Your Verdict`) and the red wordmark at the
-reveal are the only colour accents.
+Section eyebrows (`Section 09 — Your Verdict · continued`) and the red wordmark
+at the reveal are the only colour accents.
 
 ## Editing content
 
@@ -68,25 +72,28 @@ components for copy — it is not there.
 ```
 app/
   layout.tsx            fonts, metadata, root HTML shell
-  page.tsx              composes the deck sections in order (12 components
-                        render the 14 full-screen sections on /)
+  page.tsx              composes the deck sections in order (13 components
+                        render the full-screen sections on /)
   detail/page.tsx       the data room
   api/feedback/route.ts POST /api/feedback — investor vote + intent capture
   globals.css           Tailwind entrypoint + deck scroll/snap tokens
 src/
   data/jedlikData.ts    all deck content — the only file you edit for copy
   data/detailData.ts    all data-room content
-  components/           one component per section (Hero, CommuterNeeds,
-                        QuadrantChart, TeamForces, RoadmapScrolly,
-                        ProductReveal, SteerByWire, BuildingEPod, MarketSize,
-                        Personas, MediaCoverage, Feedback, Footer) plus the
+  components/           one component per section (Hero, QuadrantChart,
+                        SteerByWire, ProductReveal, BuildingEPod, B2BFleet,
+                        MarketSize, Personas, MediaCoverage, TeamForces,
+                        Traction, RoadmapScrolly, Feedback, Footer) plus the
                         shared Nav, DeckShell, SnapSection, DetailNav,
                         InvestButton, KnowMoreCta, RevealHeadline,
                         ScrollReveal, ScrollToTopOnMount
-  components/charts/    shared chart and diagram parts (CountUpNumber,
-                        AnimatedBar, DonutChart, LineChart, ColumnChart,
-                        CanvasWheel, CompareBars, StageTimeline, SpecTile,
-                        ValidationCollage)
+  components/charts/    shared chart and diagram parts, grouped by file:
+                        ChartParts.tsx (CountUpNumber, AnimatedBar,
+                        DonutChart, LineChart, ColumnChart), DiagramParts.tsx
+                        (CanvasWheel, CanvasBlockGrid, StageTimeline,
+                        CompareBars), IconStats.tsx (IconStat, PrototypeCard,
+                        ValuePropStrip), SpecVisuals.tsx (SpecTile,
+                        SpecGauge), ValidationCollage.tsx
   hooks/useFitScale.ts  scales a section's content to fit one screen
   lib/visitor.ts        the visitor's session id, shared by every capture point
   lib/feedbackStore.ts  Neon-backed storage for investor feedback
@@ -96,10 +103,40 @@ public/assets/          e-POD renders and video, build photos, team portraits,
 scripts/
   export-pdf.js         headless Chrome -> Jedlik-Pitch-Deck-Brief.pdf
   export-detail-pdf.js  headless Chrome -> Jedlik-Pitch-Deck-Detailed.pdf
+  optimize-pdf.js       shrinks the exported PDFs in place
   shot.js               headless Chrome -> per-section screenshots
   shot-section.js       headless Chrome -> one section, plus its font sizes
   shot-traction.js      headless Chrome -> the traction section, plus its items
+  shot-hero.js          headless Chrome -> the hero section
+  diag-hero.js          headless Chrome -> hero layout diagnostics
+docs/
+  FEEDBACK.md           how to point the feedback widget at a database
+  superpowers/specs/    the original design spec
 ```
+
+## The deck, in order
+
+`app/page.tsx` composes the brief deck. Every entry below is one full-screen
+section:
+
+| # | Component | Story beat |
+|---|---|---|
+| 1 | `Hero` | Section 01 — The Unveil |
+| 2 | `QuadrantChart` | Section 02 — The Map |
+| 3 | `SteerByWire` | Section 03 — The Trick |
+| 4 | `ProductReveal` | Section 04 — What the E-POD Comes With |
+| 5 | `BuildingEPod` | Section 05 — Building the E-POD |
+| 6 | `B2BFleet` | Section 06 — B2B Fleet Solutions |
+| 7 | `MarketSize` | Section 07 — The Market |
+| 8 | `Personas` | Section 07 — The Customers · continued |
+| 9 | `MediaCoverage` | Section 08 — In The News |
+| 10 | `TeamForces` | Section 08 — The Forces · continued |
+| 11 | `Traction` | Section 08 — The Forces · continued |
+| 12 | `RoadmapScrolly` | Section 09 — The Fuel |
+| 13 | `Feedback` | Your Verdict |
+
+`Footer` sits outside `DeckShell` and is fitted separately, so it gets its own
+scroll stop.
 
 ## Motion
 
@@ -113,17 +150,20 @@ The deck's scroll behaviour lives in `DeckShell` + `useFitScale`: every section
 is exactly one screen tall, and a section whose content is taller than the
 screen is scaled down (via the standalone CSS `scale` property, so it composes
 with Framer Motion's `transform` rather than overwriting it) until all of it
-fits at once. The reader never has to scroll twice to finish reading.
+fits at once. The reader never has to scroll twice to finish reading. Below
+640px the fit is switched off entirely and the deck becomes an ordinary
+scrolling page.
 
 ## Investor feedback
 
-The verdict widget (Section 12) and the header Invest button both write to
+The verdict widget (Section 09) and the header Invest button both write to
 `POST /api/feedback`, which stores into Neon via `@neondatabase/serverless`.
 The schema is created lazily on first write, so there is no migration step.
 
 `DATABASE_URL` is optional. With no database configured every write degrades to
 a no-op that reports `stored: false` instead of throwing — a dead database is
-our problem, never something an investor sees on screen.
+our problem, never something an investor sees on screen. See
+[`docs/FEEDBACK.md`](docs/FEEDBACK.md) for the setup.
 
 ## Scripts
 
@@ -145,7 +185,11 @@ installed) and point it at the Chrome binary named by `CHROME_PATH`. Without it
 the script tries to require the full `puppeteer` package, which is not a
 dependency and will fail. `shot.js` always uses `puppeteer-core`.
 
+The two deck PDFs in the repo root are build artefacts, regenerated with the
+commands above and committed so they can be emailed without a build step.
+
 ## Deploying
 
 Push to `main`. Vercel builds and deploys to pitch.jedlik.in automatically —
-there is no CI workflow file and no deploy step to run by hand.
+there is no CI workflow file and no deploy step to run by hand. `vercel.json`
+pins the framework and the build command.
