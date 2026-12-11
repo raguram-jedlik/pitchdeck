@@ -6,9 +6,12 @@ import { quadrantPoints, sectionCopy } from "@/data/jedlikData";
 /**
  * Positioning map — true 4-quadrant scatter graph with vehicle images for
  * rivals and the actual e-POD render for Jedlik. Optimised for mobile:
- * the chart scales down cleanly and the e-POD render is positioned in
- * the only empty quadrant (top-right, the highest comfort / highest
- * maneuverability quadrant).
+ * the chart scales down cleanly.
+ *
+ * The e-POD render leads the plot on both axes. MG Comet and PMV Eas-E
+ * reach the top-right quadrant with it — the two closest rivals — but
+ * neither gets as high on both: MG Comet leans on comfort, PMV Eas-E on
+ * maneuverability, and both sit below and to the left of Jedlik.
  *
  * Axis convention: comfort is the x axis, maneuverability is the y axis.
  * +x (right) = higher comfort, -x (left) = lower comfort, +y (top) = higher
@@ -17,7 +20,7 @@ import { quadrantPoints, sectionCopy } from "@/data/jedlikData";
  * Corner labels (screen reading order: TL, TR, BL, BR) — each names the
  * quadrant by the side of the chart its own axis points to:
  *   Q1 TL — Lower Comfort, High Maneuverability
- *   Q2 TR — Higher Comfort, High Maneuverability   ← Jedlik
+ *   Q2 TR — Higher Comfort, High Maneuverability   ← Jedlik, MG Comet, PMV Eas-E
  *   Q3 BL — Lower Comfort, Low Maneuverability
  *   Q4 BR — Higher Comfort, Low Maneuverability
  */
@@ -218,8 +221,8 @@ export default function QuadrantChart() {
               They must not sit inside the plot area: every corner of the
               square has a rival in it.
 
-                lower comfort  = MG Comet (22/78), PMV Eas-E (30/70)
-                                 -> top-left, names hang BELOW the dot
+                lower comfort  = Wings Robin (35/38), Gensol (45/50)
+                                 -> top-left and middle-left
                 higher comfort = T-Shell Bad Boy (52/14)
                                  -> bottom-right, name hangs below too
 
@@ -268,9 +271,9 @@ export default function QuadrantChart() {
         </ul>
 
         <p className="mx-auto mt-3 max-w-xl px-2 text-center text-[15px] text-muted sm:px-0 md:text-[17px]">
-          Seven serious attempts at an enclosed commuter. None of them sit in the
-          top-right quadrant — the only one with both high comfort and high
-          maneuverability, where Jedlik lives.
+          Seven serious attempts at an enclosed commuter. MG Comet and PMV Eas-E reach the
+          top-right quadrant — one leans on comfort, the other on maneuverability. The e-POD
+          is the only vehicle high on both.
         </p>
       </div>
     </section>
