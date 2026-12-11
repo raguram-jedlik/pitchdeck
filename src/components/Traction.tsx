@@ -41,11 +41,11 @@ export default function Traction() {
                 <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
                   {t.party}
                 </span>
-                <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-red md:text-base">
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-red md:text-base md:text-base">
                   {t.status}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-muted md:text-base md:text-base">
                 {t.unlocks}
               </p>
             </motion.li>

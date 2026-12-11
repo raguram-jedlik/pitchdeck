@@ -38,6 +38,23 @@ To run several copies side by side (deck plus verification instances), see
 Black, white, and red — nothing else. No glow, no glass, no parallax orbs, no
 gradient text, no decorative icons. Just type, hairline rules, and photography.
 
+### Type scale
+
+The brief deck and the data room are set at the same size, so a number read in
+the deck reads the same in the detail deck. On a desktop the scale is:
+
+| Role | Size |
+|---|---|
+| Body copy | 16px (`text-sm md:text-base`) |
+| Card notes, list items | 15–16px |
+| Micro-labels, eyebrows, chart labels | 13px |
+| Stat values | 22–26px |
+| Section headline | 51px (`display-lg`) |
+| Hero wordmark | 104px (`display-xl`) |
+
+Nothing in the brief deck is set below 13px, and the hero is no longer scaled
+down to fit — every section sits at scale 1, one section per screen.
+
 The palette is defined once in `tailwind.config.ts`:
 
 | Token | Value | Role |
@@ -109,6 +126,9 @@ scripts/
   shot-traction.js      headless Chrome -> the traction section, plus its items
   shot-hero.js          headless Chrome -> the hero section
   diag-hero.js          headless Chrome -> hero layout diagnostics
+  measure-type.js       headless Chrome -> per-section fit scale and the
+                        rendered size of every piece of type (use it to
+                        check that a section still fits one screen)
 docs/
   FEEDBACK.md           how to point the feedback widget at a database
   superpowers/specs/    the original design spec

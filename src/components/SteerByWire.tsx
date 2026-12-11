@@ -98,7 +98,7 @@ export default function SteerByWire() {
             transition={{ duration: 0.5 }}
             className="flex flex-col"
           >
-            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red md:text-base">
               {steerByWire.heading}
             </span>
             <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">
@@ -130,7 +130,7 @@ export default function SteerByWire() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col"
           >
-            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red">
+            <span className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-red md:text-base">
               {crabWalk.heading}
             </span>
             <p className="mt-3 text-[17px] leading-relaxed text-ink md:text-[19px]">

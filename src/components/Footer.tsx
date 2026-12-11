@@ -62,7 +62,7 @@ export default function Footer() {
           className="mt-8 grid grid-cols-1 gap-3 border-t border-paper/15 pt-6 text-[15px] md:text-[17px]"
         >
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60 md:text-base">
               Web
             </span>
             <a
@@ -75,7 +75,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60 md:text-base">
               Email
             </span>
             <a
@@ -86,7 +86,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60 md:text-base">
               Phone
             </span>
             <a
@@ -97,7 +97,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60 md:text-base">
               Instagram
             </span>
             <a
@@ -110,7 +110,7 @@ export default function Footer() {
             </a>
           </li>
           <li className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60">
+            <span className="w-36 shrink-0 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper/60 md:text-base">
               LinkedIn
             </span>
             <a
@@ -137,7 +137,7 @@ export default function Footer() {
             {supporters.map((s) => (
               <li
                 key={s.name}
-                className="font-display text-[13px] font-semibold uppercase tracking-[0.16em]"
+                className="font-display text-[15px] font-semibold uppercase tracking-[0.16em]"
               >
                 {s.name}
               </li>

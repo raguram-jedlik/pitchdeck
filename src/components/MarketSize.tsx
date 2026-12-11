@@ -190,7 +190,7 @@ export default function MarketSize() {
             Mobile: 2 cards in a row, the 3rd centered below at the same
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
             India, sized at the market's own prices
           </h3>
 
@@ -226,7 +226,7 @@ export default function MarketSize() {
 
         {/* India stats — iconified per stat */}
         <div className="mt-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
             India
           </h3>
           <div className="mt-3 grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
@@ -252,7 +252,7 @@ export default function MarketSize() {
         </div>
 
         <div className="mt-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
             Where we go next
           </h3>
 

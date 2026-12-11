@@ -79,7 +79,12 @@ export default function Hero() {
               preload="auto"
               poster={productSpecs.poster}
               aria-label="The Jedlik e-POD driving on a bridge at sunset"
-              className="block h-auto w-full select-none object-cover"
+              /* Capped so the hero's content fits one screen unscaled — at
+                 full height the clip pushed the section past the viewport,
+                 and the whole hero (wordmark included) was then shrunk to
+                 88% to fit. The crop comes off the bottom, where the road
+                 is, not off the top where the vehicle is. */
+              className="block h-auto w-full select-none object-cover md:max-h-[40vh] md:object-top"
             >
               <source src={productSpecs.video} type="video/mp4" />
             </video>

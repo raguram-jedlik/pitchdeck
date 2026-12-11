@@ -14,9 +14,13 @@ import { mediaCoverage, sectionCopy, type MediaCoverageItem } from "@/data/jedli
 function Tile({
   item,
   index,
+  span,
 }: {
   item: MediaCoverageItem;
   index: number;
+  /** Extra grid classes — the last tile spans the row at the 3-up
+   *  breakpoint so the wall closes without an empty cell. */
+  span?: string;
 }) {
   // A tile with neither an image nor an outlet name has nothing to show.
   // Rendering it would leave an empty bordered box on the press wall.
@@ -33,7 +37,7 @@ function Tile({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="group flex flex-col bg-paper-2 p-3"
+      className={`group flex flex-col bg-paper-2 p-3 ${span ?? ""}`}
     >
       <div className="flex h-20 w-full items-center justify-center overflow-hidden bg-paper">
         {item.image ? (
@@ -53,11 +57,11 @@ function Tile({
         )}
       </div>
 
-      <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.16em] text-red">
+      <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:text-base">
         {item.outlet}
       </p>
       <p
-        className="mt-1 line-clamp-3 text-sm leading-snug text-ink"
+        className="mt-1 line-clamp-3 text-sm leading-snug text-ink md:text-base"
         lang={item.script === "tamil" ? "ta" : undefined}
         style={
           item.script === "tamil"
@@ -72,7 +76,7 @@ function Tile({
       </p>
 
       <div className="mt-auto flex items-center justify-between pt-2">
-        <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
+        <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
           {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
         </span>
         <ExternalLink className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-red" />
@@ -95,7 +99,18 @@ export default function MediaCoverage() {
 
         <div className="mt-4 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-5">
           {mediaCoverage.map((item, i) => (
-            <Tile key={item.url} item={item} index={i} />
+            <Tile
+              key={item.url}
+              item={item}
+              index={i}
+              /* Ten features in a three-column grid leave two empty cells
+                 in the last row. The last tile takes the whole row at
+                 that width, and nothing at the widths where the wall
+                 already divides evenly. */
+              span={
+                i === mediaCoverage.length - 1 ? "sm:col-span-3 lg:col-span-1" : ""
+              }
+            />
           ))}
         </div>
       </div>

@@ -41,7 +41,7 @@ export default function TeamForces() {
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">
           {/* Founders — scroll container isolated from vertical page scroll */}
           <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
               Founders
             </h3>
             <div className="mt-1 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]">
@@ -70,7 +70,7 @@ export default function TeamForces() {
                     <span className="font-display text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                       {f.name}
                     </span>
-                    <span className="mt-1 text-sm text-muted md:text-base">{f.role}</span>
+                    <span className="mt-1 text-sm text-muted md:text-base md:text-base">{f.role}</span>
                   </figcaption>
                 </motion.figure>
               ))}
@@ -81,7 +81,7 @@ export default function TeamForces() {
           {/* Mentors */}
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
                 Mentors &amp; Advisors
               </h3>
               <div className="flex gap-1 md:hidden">
@@ -134,7 +134,7 @@ export default function TeamForces() {
                       </span>
                       <span className="mt-1 text-sm text-ink md:text-base">{m.role}</span>
                       {m.detail && (
-                        <span className="mt-1 text-sm leading-relaxed text-muted">
+                        <span className="mt-1 text-sm leading-relaxed text-muted md:text-base">
                           {m.detail}
                         </span>
                       )}

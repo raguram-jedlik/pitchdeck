@@ -122,14 +122,14 @@ export default function Feedback() {
                   <button
                     type="button"
                     onClick={() => handleVote("up")}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red hover:border-red"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors md:text-base hover:bg-red hover:border-red"
                   >
                     {feedbackCopy.voteUp}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleVote("down")}
-                    className="border border-rule px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink"
+                    className="border border-rule px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base transition-colors hover:border-ink hover:text-ink"
                   >
                     {feedbackCopy.voteDown}
                   </button>
@@ -184,7 +184,7 @@ export default function Feedback() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-red hover:bg-red disabled:opacity-50"
+                    className="border border-ink bg-ink px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-paper transition-colors md:text-base hover:border-red hover:bg-red disabled:opacity-50"
                   >
                     {feedbackCopy.emailSubmit}
                   </button>
@@ -194,7 +194,7 @@ export default function Feedback() {
                   <p
                     id="feedback-email-error"
                     role="alert"
-                    className="mt-3 text-[15px] text-red"
+                    className="mt-3 text-[15px] text-red md:text-base"
                   >
                     {error}
                   </p>
@@ -203,12 +203,12 @@ export default function Feedback() {
                 <button
                   type="button"
                   onClick={() => setStep("done")}
-                  className="mt-4 text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline"
+                  className="mt-4 text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline md:text-base"
                 >
                   {feedbackCopy.emailSkip}
                 </button>
 
-                <p className="mt-6 max-w-xl text-[13px] text-muted/70">
+                <p className="mt-6 max-w-xl text-[14px] text-muted/70">
                   {feedbackCopy.privacy}
                 </p>
               </motion.div>

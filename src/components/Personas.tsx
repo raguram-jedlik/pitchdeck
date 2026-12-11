@@ -112,7 +112,7 @@ export default function Personas() {
                 <span className="font-display text-[15px] font-bold text-red">
                   {p.number}
                 </span>
-                <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
                   {p.tam}
                 </span>
               </div>
@@ -124,7 +124,7 @@ export default function Personas() {
                   <h3 className="font-display text-[17px] font-semibold uppercase leading-tight tracking-tight text-ink md:text-[19px]">
                     {p.title}
                   </h3>
-                  <p className="mt-1 text-sm text-muted">{p.profile}</p>
+                  <p className="mt-1 text-sm text-muted md:text-base">{p.profile}</p>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ export default function Personas() {
                   ["Trigger", p.trigger],
                 ].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                    <dt className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
+                    <dt className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
                       {k}
                     </dt>
                     <dd className="text-ink">{v}</dd>
@@ -146,10 +146,10 @@ export default function Personas() {
 
               <div className="mt-2.5 border-t border-rule pt-2.5 md:mt-3 md:pt-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted">
+                  <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
                     LTV
                   </span>
-                  <span className="font-display text-[15px] font-bold text-ink md:text-[17px]">
+                  <span className="font-display text-[15px] font-bold text-ink md:text-base md:text-[17px]">
                     {p.ltv}
                   </span>
                 </div>
