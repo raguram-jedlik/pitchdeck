@@ -53,7 +53,9 @@ the deck reads the same in the detail deck. On a desktop the scale is:
 | Hero wordmark | 104px (`display-xl`) |
 
 Nothing in the brief deck is set below 13px, and the hero is no longer scaled
-down to fit — every section sits at scale 1, one section per screen.
+down to fit — every section sits at scale 1, one section per screen. The hero's
+video is capped by *width* (900px on a desktop) rather than cropped, so the
+whole 16:9 frame is always on screen.
 
 The palette is defined once in `tailwind.config.ts`:
 

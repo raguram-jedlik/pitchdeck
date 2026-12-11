@@ -67,10 +67,10 @@ export default function TeamForces() {
                     </div>
                   )}
                   <figcaption className="mt-2 flex flex-col">
-                    <span className="font-display text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
+                    <span className="font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                       {f.name}
                     </span>
-                    <span className="mt-1 text-sm text-muted md:text-base md:text-base">{f.role}</span>
+                    <span className="mt-1 text-sm text-muted md:text-base">{f.role}</span>
                   </figcaption>
                 </motion.figure>
               ))}
@@ -129,7 +129,7 @@ export default function TeamForces() {
                       </div>
                     )}
                     <div className="mt-2 flex flex-col">
-                      <span className="font-display text-[15px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
+                      <span className="font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                         {m.name}
                       </span>
                       <span className="mt-1 text-sm text-ink md:text-base">{m.role}</span>

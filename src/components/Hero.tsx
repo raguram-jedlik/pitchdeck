@@ -32,12 +32,16 @@ export default function Hero() {
           {brand.name}
         </motion.h1>
 
-        {/* One line under the title, naming the service the e-POD is for. */}
+        {/* One line under the title, naming the service the e-POD is for.
+            It reads as a single line on a desktop — the measure was set
+            to 46ch, which broke the sentence in two. On a phone it still
+            wraps, because one line of 16px across a 335px screen would be
+            unreadable. */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.28 }}
-          className="mt-3 max-w-[46ch] font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:text-base"
+          className="mt-3 max-w-[46ch] font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:max-w-none md:whitespace-nowrap md:text-base"
         >
           {brand.sectionTitle}
         </motion.p>
@@ -70,7 +74,13 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
           className="relative mt-4 w-full md:mt-4"
         >
-          <div className="relative overflow-hidden bg-paper-3">
+          {/* The clip is shown whole — never cropped. It is capped by
+              WIDTH on a desktop so the hero still fits one screen
+              unscaled: at the full column width the 16:9 frame pushed the
+              section past the viewport, and the whole hero (wordmark
+              included) was then shrunk to 88% to fit. Narrowing the frame
+              keeps every pixel of the video and gives that height back. */}
+          <div className="relative mx-auto w-full overflow-hidden bg-paper-3 md:max-w-[900px]">
             <video
               autoPlay
               muted
@@ -79,12 +89,7 @@ export default function Hero() {
               preload="auto"
               poster={productSpecs.poster}
               aria-label="The Jedlik e-POD driving on a bridge at sunset"
-              /* Capped so the hero's content fits one screen unscaled — at
-                 full height the clip pushed the section past the viewport,
-                 and the whole hero (wordmark included) was then shrunk to
-                 88% to fit. The crop comes off the bottom, where the road
-                 is, not off the top where the vehicle is. */
-              className="block h-auto w-full select-none object-cover md:max-h-[40vh] md:object-top"
+              className="block h-auto w-full select-none object-cover"
             >
               <source src={productSpecs.video} type="video/mp4" />
             </video>
