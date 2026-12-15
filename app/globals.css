@@ -413,8 +413,10 @@ hr.rule {
  */
 @media (max-width: 767px) {
   .deck-header {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    /* Matches the sections' px-6 on a phone, so the logo lines up with
+       the content column there too. */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
     align-items: center;
   }
 }

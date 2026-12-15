@@ -50,15 +50,22 @@ export default function Nav() {
         style={{ scaleX: scrollYProgress }}
       />
       <header
-        className={`deck-header fixed top-0 left-0 right-0 z-40 flex items-start justify-between gap-3 py-2 transition-opacity duration-300 md:gap-6 ${
+        className={`deck-header fixed top-0 left-0 right-0 z-40 flex items-start py-2 transition-opacity duration-300 md:gap-6 ${
           overFooter ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        <a href="#title" aria-label={`${brand.name} — home`} className="flex min-h-[44px] items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/logo-cropped.png" alt={brand.name} className="h-9 w-auto md:h-16" />
-        </a>
-        <InvestButton />
+        {/* The header's contents sit in the deck's own measure, so the
+            logo lines up with the wordmark below it and the CTA with the
+            right edge of the content. The header is fixed and spans the
+            viewport, while the deck's column is centred and 1180px wide
+            — on a wide screen the two used to sit at different edges. */}
+        <div className="mx-auto flex w-full max-w-deck items-start justify-between gap-3">
+          <a href="#title" aria-label={`${brand.name} — home`} className="flex min-h-[44px] items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/logo-cropped.png" alt={brand.name} className="h-9 w-auto md:h-16" />
+          </a>
+          <InvestButton />
+        </div>
       </header>
     </>
   );

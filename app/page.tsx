@@ -18,7 +18,9 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative">
+    /* The photo backdrop is the one the data room uses, so the two decks
+       read as the same publication. */
+    <main className="deck-photo-bg relative">
       <ScrollReveal />
       <Nav />
       {/* DeckShell enforces one-section-at-a-time scrolling: every section

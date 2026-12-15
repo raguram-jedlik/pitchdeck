@@ -75,13 +75,17 @@ export default function Hero() {
           className="relative mt-3 w-full md:mt-3"
         >
           {/* The clip is shown whole — never cropped — and it is aligned
-              with the type above it rather than centred in the column,
-              which is what made the hero look stranded. Its height is a
-              share of the viewport, not a fixed width, because the frame
-              is 16:9: a fixed width that fills a 1080px screen pushes the
-              hero past a 900px screen, where the whole section (wordmark
-              included) then gets scaled down to fit. Sized by height, the
-              hero sits at full scale on every screen. */}
+              with the type above it rather than centred in the column.
+
+              Its HEIGHT is the free space in the section and its width
+              follows from the 16:9 frame, so the video fills the measure
+              on any screen and always shows every pixel of the shot.
+              Sized by width instead, a frame that fills a 1080px screen
+              pushes the hero past a 900px screen, where the whole section
+              (wordmark included) then gets scaled down to fit.
+
+              The 460px is the space the hero's type block and the frame's
+              own padding take up; the height is what is left over. */}
           <div className="relative w-full overflow-hidden bg-paper-3 md:w-fit">
             <video
               autoPlay
@@ -91,7 +95,7 @@ export default function Hero() {
               preload="auto"
               poster={productSpecs.poster}
               aria-label="The Jedlik e-POD driving on a bridge at sunset"
-              className="block h-auto w-full select-none object-cover md:h-[42vh] md:w-auto"
+              className="block h-auto w-full select-none object-cover md:h-[calc(100dvh-460px)] md:w-auto"
             >
               <source src={productSpecs.video} type="video/mp4" />
             </video>
@@ -102,7 +106,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base"
+          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:max-w-[62rem] md:text-base"
         >
           {brand.note}
         </motion.p>
