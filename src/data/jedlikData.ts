@@ -379,11 +379,12 @@ export const productSpecs = {
     "Range 200 km",
     "Pushback Seats",
   ],
-  // The reveal stage now runs the cinematic driving loop continuously.
-  // No audio stream is muxed into the file, and the <video> is muted too.
-  // Forward-only: the loop is a crossfade of the clip's tail back into its
-  // head, so no part of the footage ever plays in reverse.
-  video: "/assets/epod-reveal-loop.mp4",
+  // The opening film: the e-POD on the bridge at sunset, then the
+  // cockpit, then the doors. Cut together from the Tron site's own
+  // footage (jedlik-vehicle, interior-1 and interior-3), which is where
+  // the interior renders were made. No audio stream is muxed into the
+  // file, and the <video> is muted too.
+  video: "/assets/epod-hero-loop.mp4",
   // Poster frame — the first frame of the loop, shown before playback starts.
   poster: "/assets/epod-reveal-poster.jpg",
   // Feature callouts lifted off the original annotated still, with a short
@@ -928,7 +929,11 @@ export const sectionCopy = {
   hero: {
     eyebrow: "Section 01 — The Unveil",
     headline: "MEET THE E-POD.",
-    sub: "Car-grade comfort. Two-wheeler agility. Built for how cities actually move.",
+    /*
+     * No lede on the cover. The promise line above the headline says it
+     * once, and the map section two screens later makes the same claim
+     * with the chart that backs it.
+     */
   },
   traction: {
     eyebrow: "Section 02 — Traction",

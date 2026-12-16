@@ -1,7 +1,7 @@
 # Graph Report - pitchdeck  (2026-12-16)
 
 ## Corpus Check
-- 63 files · ~52,224 words
+- 63 files · ~52,529 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 332,541 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `f952be17`
+- Built from commit: `d8ccc796`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -55,61 +55,61 @@
 5. `QuadrantChart component` - 16 edges
 6. `compilerOptions` - 16 edges
 7. `Svg()` - 15 edges
-8. `MarketSize component` - 14 edges
-9. `SteerByWire section component with CrabDiagram subcomponent` - 14 edges
+8. `MarketSize()` - 14 edges
+9. `sectionCopy` - 14 edges
 10. `Svg()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)` --references--> `RoadmapScrolly component`  [AMBIGUOUS]
   public/assets/build-5.jpg → src/components/RoadmapScrolly.tsx
-- `Close Section` --implements--> `Footer (close) component`  [INFERRED]
-  docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Footer.tsx
-- `Footer (close) component` --references--> `Jedlik Wordmark (Light)`  [INFERRED]
-  src/components/Footer.tsx → public/assets/logo.svg
-- `Drivetrain Road Test (driver in bare chassis on public road)` --references--> `Hero section component`  [INFERRED]
+- `Drivetrain Road Test (driver in bare chassis on public road)` --references--> `Hero()`  [INFERRED]
   public/assets/build-1.jpg → src/components/Hero.tsx
-- `Urban Street Pencil Sketch (SE Asian city)` --references--> `Hero section component`  [INFERRED]
+- `Urban Street Pencil Sketch (SE Asian city)` --references--> `Hero()`  [INFERRED]
   public/assets/street-sketch.png → src/components/Hero.tsx
+- `Title Section` --implements--> `Hero()`  [INFERRED]
+  docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Hero.tsx
+- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
+  public/assets/world-map.svg → src/components/MarketSize.tsx
 
 ## Import Cycles
 - None detected.
 
 ## Hyperedges (group relationships)
-- **Competitive Positioning Quadrant (comfort vs maneuverability)** — src_data_jedlikdata_quadrantpoints, jedlik_concept_competitor_set, jedlik_concept_epod [INFERRED 0.85]
-- **Phased Funding Roadmap with Valuation Trajectory** — src_data_jedlikdata_roadmap, jedlik_concept_roadmap_phases, jedlik_concept_market_sizing [INFERRED 0.85]
-- **Three-Persona Market Segmentation** — src_data_jedlikdata_personas, jedlik_concept_commuter_needs, jedlik_concept_india_market, jedlik_concept_market_sizing [INFERRED 0.85]
-- **brand export reused across hero, nav, footer for wordmark/year** — src_components_hero_hero, src_components_nav_nav, src_components_footer_footer, src_data_jedlikdata_brand [EXTRACTED 1.00]
-- **whileInView staggered fade-up reveal (delay = i * 0.04-0.08) shared across all five sections** — src_components_teamforces_teamforces, src_components_personas_personas, src_components_quadrantchart_quadrantchart, src_components_marketsize_marketsize, src_components_roadmapscrolly_roadmapscrolly [EXTRACTED 0.95]
 - **Isolated mobile horizontal-scroll container using overflow-x:auto + overflow-y:hidden + [touch-action:pan-y_pan-x]** — src_components_teamforces_teamforces, src_components_roadmapscrolly_roadmapscrolly [EXTRACTED 0.95]
-- **Strict red (#E5091E) / black / paper palette consistently applied across all analytical sections** — src_components_marketsize_marketsize, src_components_quadrantchart_quadrantchart, src_components_personas_personas, src_components_roadmapscrolly_roadmapscrolly, src_components_teamforces_teamforces [INFERRED 0.85]
-- **Eleven-Beat Continuous Investor Narrative** — spec_title_section, spec_needs_section, spec_positioning_section, spec_team_section, spec_funding_section, spec_tease_section, spec_reveal_section, spec_technology_section, spec_market_section, spec_customers_section, spec_close_section [EXTRACTED 1.00]
-- **Pitchdeck Visual Token System** — spec_crimson, spec_crimson_deep, spec_navy, spec_mist_gradient, spec_paper, spec_lime, spec_ink, spec_poppins, spec_dm_sans, spec_logo_lockup, spec_year_marker_2026, spec_question_mark_silhouette [EXTRACTED 1.00]
-- **Steering Technology Demonstration** — spec_technology_section, spec_steer_by_wire, spec_crab_walk_steering, spec_front_wheel_drive_mode, spec_circle_mode, spec_glide_mode [EXTRACTED 1.00]
+- **whileInView staggered fade-up reveal (delay = i * 0.04-0.08) shared across all five sections** — src_components_teamforces_teamforces, src_components_personas_personas, src_components_quadrantchart_quadrantchart, src_components_marketsize_marketsize, src_components_roadmapscrolly_roadmapscrolly [EXTRACTED 0.95]
+- **brand export reused across hero, nav, footer for wordmark/year** — src_components_hero_hero, src_components_nav_nav, src_components_footer_footer, src_data_jedlikdata_brand [EXTRACTED 1.00]
 - **Jedlik Wordmark Family (Light + Dark)** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark [EXTRACTED 1.00]
-- **Jedlik Full Lockup Variants (with Tagline)** — public_assets_logo_lockup, public_assets_logo_png, public_apple_touch_icon [INFERRED 0.85]
-- **Light / Dark Asset Pairings** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark, light_dark_theming [INFERRED 0.95]
-- **Urban Mobility Visual Stage** — public_assets_street_sketch, public_assets_ground, ground_plate_composition, urban_commuter_context [INFERRED 0.75]
-- **Market Geography Argument Stack** — public_assets_world_map, market_geography, src_components_marketsize_marketsize [INFERRED 0.85]
-- **Sequential Jedlik Fabrication Sequence (frame -> suspension/drivetrain -> body -> road test)** — public_assets_build_5, public_assets_build_3, public_assets_build_1, public_assets_build_4, public_assets_build_6 [INFERRED 0.85]
-- **Evidence Bundle for Working Prototype Validation** — public_assets_build_1, public_assets_build_6, jedlik_concept_road_testing, jedlik_concept_prototype_validation [INFERRED 0.85]
-- **Engineering Milestones Demonstrated Across Build Photo Set** — jedlik_concept_chassis_fabrication, jedlik_concept_drivetrain_integration, jedlik_concept_body_panel_fabrication, jedlik_concept_prototype_validation, jedlik_concept_team_assembly [INFERRED 0.85]
-- **Self-balancing enclosed two-wheeler competitive category** — public_assets_rival_lit_motors_c1, public_assets_rival_sina_version_e [INFERRED 0.90]
-- **Micro 3-wheel city-pod competitive category** — public_assets_rival_pmv_ease, public_assets_rival_wings_robin, public_assets_rival_tshell_badboy [INFERRED 0.75]
-- **Conventional micro-EV / L7e 4-wheel quadricycle category** — public_assets_rival_gensol_ezio, public_assets_rival_mg_comet [INFERRED 0.85]
+- **Eleven-Beat Continuous Investor Narrative** — spec_title_section, spec_needs_section, spec_positioning_section, spec_team_section, spec_funding_section, spec_tease_section, spec_reveal_section, spec_technology_section, spec_market_section, spec_customers_section, spec_close_section [EXTRACTED 1.00]
+- **Steering Technology Demonstration** — spec_technology_section, spec_steer_by_wire, spec_crab_walk_steering, spec_front_wheel_drive_mode, spec_circle_mode, spec_glide_mode [EXTRACTED 1.00]
+- **Pitchdeck Visual Token System** — spec_crimson, spec_crimson_deep, spec_navy, spec_mist_gradient, spec_paper, spec_lime, spec_ink, spec_poppins, spec_dm_sans, spec_logo_lockup, spec_year_marker_2026, spec_question_mark_silhouette [EXTRACTED 1.00]
 - **Jedlik Founding Team** — public_assets_team_muthuram, public_assets_team_nishanthraj, public_assets_team_raguram, public_assets_team_shankar, public_assets_team_srikanthan, public_assets_team_swathi [INFERRED 0.75]
+- **Micro 3-wheel city-pod competitive category** — public_assets_rival_pmv_ease, public_assets_rival_wings_robin, public_assets_rival_tshell_badboy [INFERRED 0.75]
 - **Urban Congestion Frustrations** — public_assets_needs_parking, public_assets_needs_maneuver, public_assets_needs_speed [INFERRED 0.75]
-- **Two-Wheeler Pain Points Jedlik Solves** — public_assets_needs_weather, public_assets_needs_helmet, public_assets_needs_storage, public_assets_needs_parking [INFERRED 0.85]
+- **Urban Mobility Visual Stage** — public_assets_street_sketch, public_assets_ground, ground_plate_composition, urban_commuter_context [INFERRED 0.75]
+- **Competitive Positioning Quadrant (comfort vs maneuverability)** — src_data_jedlikdata_quadrantpoints, jedlik_concept_competitor_set, jedlik_concept_epod [INFERRED 0.85]
+- **Three-Persona Market Segmentation** — src_data_jedlikdata_personas, jedlik_concept_commuter_needs, jedlik_concept_india_market, jedlik_concept_market_sizing [INFERRED 0.85]
+- **Engineering Milestones Demonstrated Across Build Photo Set** — jedlik_concept_chassis_fabrication, jedlik_concept_drivetrain_integration, jedlik_concept_body_panel_fabrication, jedlik_concept_prototype_validation, jedlik_concept_team_assembly [INFERRED 0.85]
+- **Sequential Jedlik Fabrication Sequence (frame -> suspension/drivetrain -> body -> road test)** — public_assets_build_5, public_assets_build_3, public_assets_build_1, public_assets_build_4, public_assets_build_6 [INFERRED 0.85]
+- **Phased Funding Roadmap with Valuation Trajectory** — src_data_jedlikdata_roadmap, jedlik_concept_roadmap_phases, jedlik_concept_market_sizing [INFERRED 0.85]
+- **Conventional micro-EV / L7e 4-wheel quadricycle category** — public_assets_rival_gensol_ezio, public_assets_rival_mg_comet [INFERRED 0.85]
+- **Jedlik Full Lockup Variants (with Tagline)** — public_assets_logo_lockup, public_assets_logo_png, public_apple_touch_icon [INFERRED 0.85]
+- **Market Geography Argument Stack** — public_assets_world_map, market_geography, src_components_marketsize_marketsize [INFERRED 0.85]
 - **Dynamic Ride Performance** — public_assets_needs_comfort, public_assets_needs_speed, public_assets_needs_pickup, public_assets_needs_efficiency [INFERRED 0.85]
+- **Two-Wheeler Pain Points Jedlik Solves** — public_assets_needs_weather, public_assets_needs_helmet, public_assets_needs_storage, public_assets_needs_parking [INFERRED 0.85]
+- **Evidence Bundle for Working Prototype Validation** — public_assets_build_1, public_assets_build_6, jedlik_concept_road_testing, jedlik_concept_prototype_validation [INFERRED 0.85]
+- **Strict red (#E5091E) / black / paper palette consistently applied across all analytical sections** — src_components_marketsize_marketsize, src_components_quadrantchart_quadrantchart, src_components_personas_personas, src_components_roadmapscrolly_roadmapscrolly, src_components_teamforces_teamforces [INFERRED 0.85]
+- **Self-balancing enclosed two-wheeler competitive category** — public_assets_rival_lit_motors_c1, public_assets_rival_sina_version_e [INFERRED 0.90]
+- **Light / Dark Asset Pairings** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark, light_dark_theming [INFERRED 0.95]
 
 ## Communities (49 total, 27 thin omitted)
 
 ### Community 0 - "Market Sizing & Funding Roadmap"
 Cohesion: 0.07
-Nodes (14): World Map (low-resolution SVG), SIAM 2024, CountUpNumber(), MarketIcon(), MarketSize component, MetricCard(), LtvBar(), PersonaDonut() (+6 more)
+Nodes (14): World Map (low-resolution SVG), SIAM 2024, CountUpNumber(), MarketIcon(), MarketSize(), MetricCard(), LtvBar(), PersonaDonut() (+6 more)
 
 ### Community 1 - "E-Pod Product & Steer-by-Wire"
 Cohesion: 0.11
-Nodes (10): e-Pod Blurred Pre-Reveal Frame, e-Pod Silhouette (transparent PNG), Desert Sand Ground Plate, Steer-by-Wire Comparison Diagram, CrabDiagram subcomponent (SVG with mode-driven wheel rotation), CrabModeBlock subcomponent (diagram + mode label), SteerByWire section component with CrabDiagram subcomponent, jedlikData.CrabMode type export (+2 more)
+Nodes (10): e-Pod Blurred Pre-Reveal Frame, e-Pod Silhouette (transparent PNG), Desert Sand Ground Plate, Steer-by-Wire Comparison Diagram, CrabDiagram subcomponent (SVG with mode-driven wheel rotation), CrabModeBlock subcomponent (diagram + mode label), SteerByWire section component with CrabDiagram subcomponent, CrabMode (+2 more)
 
 ### Community 2 - "Site Architecture & Design Principles"
 Cohesion: 0.06
@@ -194,13 +194,13 @@ Nodes (3): Answer, Q: Why does the Footer close component bridge five separate c
 ## Ambiguous Edges - Review These
 - `RoadmapScrolly component` → `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)`  [AMBIGUOUS]
   public/assets/build-5.jpg · relation: references
-- `Jedlik Wordmark (Light)` → `Jedlik Uploaded Logo (Legacy)`  [AMBIGUOUS]
-  public/assets/logo-uploaded.png · relation: references
 - `Lit Motors C-1 (self-balancing enclosed 2-wheeler)` → `PMV EaS-E (micro 3-wheel quadricycle)`  [AMBIGUOUS]
   public/assets/rival-lit-motors-c1.png · relation: semantically_similar_to
+- `Jedlik Wordmark (Light)` → `Jedlik Uploaded Logo (Legacy)`  [AMBIGUOUS]
+  public/assets/logo-uploaded.png · relation: references
 
 ## Knowledge Gaps
-- **46 isolated node(s):** `RFC-5322`, `Next.js Config (reactStrictMode)`, `Next.js Type References`, `Tailwind Config (strict B/W/R theme)`, `Marquee Keyframe Animation` (+41 more)
+- **46 isolated node(s):** `RFC-5322`, `Muthuram B`, `Nishanthraj GV`, `Raguram SK`, `Shankar Subramanian` (+41 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 234 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -209,9 +209,9 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `detail/page.tsx`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
   _High betweenness centrality (0.155) - this node is a cross-community bridge._
-- **Are the 17 inferred relationships involving `Home()` (e.g. with `Build Photo Gallery` and `Closing Copy`) actually correct?**
+- **Are the 17 inferred relationships involving `Home()` (e.g. with `buildPhotos` and `close`) actually correct?**
   _`Home()` has 17 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `RFC-5322`, `Next.js Config (reactStrictMode)`, `Next.js Type References` to the rest of the system?**
+- **What connects `RFC-5322`, `Muthuram B`, `Nishanthraj GV` to the rest of the system?**
   _46 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Market Sizing & Funding Roadmap` be split into smaller, more focused modules?**
   _Cohesion score 0.07017543859649122 - nodes in this community are weakly interconnected._
@@ -223,5 +223,5 @@ _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
 
 - **What is the exact relationship between `RoadmapScrolly component` and `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
-- **What is the exact relationship between `Jedlik Wordmark (Light)` and `Jedlik Uploaded Logo (Legacy)`?**
-  _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
+- **What is the exact relationship between `Lit Motors C-1 (self-balancing enclosed 2-wheeler)` and `PMV EaS-E (micro 3-wheel quadricycle)`?**
+  _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._

@@ -36,15 +36,15 @@
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797433116.8246157,
-    "seen": 1797433798.183342,
-    "ast_hash": "8a6d44410a343580efda5d4e52f08c83",
+    "mtime": 1797435954.4933157,
+    "seen": 1797436014.9682162,
+    "ast_hash": "e0251030612150b65bb8595abf50fe2f",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
-    "mtime": 1797428275.2195609,
-    "seen": 1797432181.045432,
-    "ast_hash": "21838a05a0eb20a31858cc1936753cad",
+    "mtime": 1797435492.669748,
+    "seen": 1797436014.96822,
+    "ast_hash": "cdf33432dc030fdd9d6572a433a72ddd",
     "semantic_hash": ""
   },
   "src/components/TeamForces.tsx": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/data/jedlikData.ts": {
-    "mtime": 1797433666.0275924,
-    "seen": 1797433798.18336,
-    "ast_hash": "199d6dc451c1dad5d7bf3916648427d8",
+    "mtime": 1797435593.3045442,
+    "seen": 1797436014.9682329,
+    "ast_hash": "3d72e9215fbea40454c6e60cb0ae61b1",
     "semantic_hash": ""
   },
   "README.md": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1797433546.8195515,
-    "seen": 1797433798.183323,
-    "ast_hash": "7ac47cc3c73282842fe27ce5b9b78257",
+    "mtime": 1797435478.368859,
+    "seen": 1797436014.968197,
+    "ast_hash": "1398301506ed3b907b64fa8c075be4e5",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1053,6 +1053,12 @@
     "mtime": 1786107970.8571947,
     "seen": 1797432181.045548,
     "ast_hash": "927577232a9af126f31c28257b535104",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-hero-loop.mp4": {
+    "mtime": 1797435430.3814538,
+    "seen": 1797436014.968322,
+    "ast_hash": "d89849f19db3c9127f49f5aaafcd8bf9",
     "semantic_hash": ""
   },
   "package-lock.json": {

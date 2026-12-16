@@ -4,22 +4,22 @@ import { motion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 01 — Hero + The Unveil, merged.
+ * Section 01 — The Unveil.
  *
- * The wordmark, the headline and the e-POD itself all land in the first
- * screen: the sunset-bridge driving loop plays immediately, so there is no
- * withheld-vehicle build-up and no mystery-box reveal later in the deck.
+ * The opening is a film, not a layout: the e-POD drives on the bridge at
+ * sunset, the camera goes inside to the cockpit, and the doors open. The
+ * type sits over it, the way it sits over the video on the Tron site.
  *
- * The vehicle is the page. The clip used to be inset in the text column
- * and sized by whatever height the type left over, which left the e-POD
- * reading as a small object in a wide picture. It now runs the full width
- * of the page and is cropped top and bottom — the sky and the road go,
- * the vehicle stays whole — so the e-POD is close to twice the size it
- * used to be on screen. See `.hero-media` in globals.css for the frame
- * maths and the short-screen fallback.
+ * The film is absolutely positioned on purpose. DeckShell fits each
+ * section to one screen by scaling its content, and it skips absolutely
+ * positioned children — so the film always fills the screen at its own
+ * size while the type scales with everything else.
  *
- * The animated sketch backdrop that used to sit behind the old hero is
- * gone — the e-POD footage is the hero image now.
+ * The scrim under the type is two layers: a flat black over the whole
+ * frame, and a gradient that is heaviest at the top and the bottom. The
+ * type has to read over three very different shots — a bright sunset, a
+ * black cockpit and a black studio — and one overlay cannot do that
+ * without flattening the sunset.
  */
 export default function Hero() {
   const copy = sectionCopy.hero;
@@ -27,80 +27,91 @@ export default function Hero() {
   return (
     <section
       id="title"
-      className="relative flex w-full flex-col overflow-hidden pb-6 pt-14 md:pb-8 md:pt-16"
+      className="snap-fit-center relative flex w-full flex-col overflow-hidden bg-ink"
     >
-      {/*
-        The vehicle is the page. The type is a caption above it, not a
-        competitor for the screen: the wordmark is smaller, the promise
-        is one line, and the reveal clip takes the rest of the viewport
-        at full width, zoomed in on the e-POD.
-      */}
-      <div className="relative mx-auto w-full">
-        <div className="relative mx-auto w-full max-w-deck px-6 md:px-10">
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-display text-[clamp(2.25rem,5vw,3.75rem)] font-bold uppercase leading-none tracking-[-0.02em] text-red"
-          >
-            {brand.name}
-          </motion.h1>
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={productSpecs.poster}
+        aria-label="The Jedlik e-POD driving on a bridge at sunset, its cockpit, and its doors opening"
+        className="absolute inset-0 h-full w-full select-none object-cover"
+      >
+        <source src={productSpecs.video} type="video/mp4" />
+      </video>
 
-          {/* One line under the name: the promise the whole deck makes.
-              On a phone it wraps, because one line of 14px across a
-              335px screen would be unreadable. */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="mt-3 max-w-[46ch] font-display text-xs font-semibold uppercase tracking-[0.16em] text-red md:max-w-none md:whitespace-nowrap md:text-sm"
-          >
-            {brand.sectionTitle}
-          </motion.p>
+      {/* The scrims */}
+      <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"
+      />
+      {/* A soft bed under the type: the vehicle drives through the middle
+          of the frame, and the wordmark has to sit on top of it without
+          fighting it. The vignette sinks the centre and leaves the edges
+          of the shot alone. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(55%_40%_at_50%_46%,rgba(0,0,0,0.72),transparent_100%)]"
+      />
+      {/* The red hairline the Tron site runs along the foot of its hero */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red to-transparent"
+      />
 
-          <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-tight text-ink"
-            >
-              {copy.headline}
-            </motion.h2>
-          </div>
-        </div>
-
-        {/* The unveil — the e-POD on the bridge at sunset, shown at once */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="hero-media relative mt-4"
-        >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={productSpecs.poster}
-            aria-label="The Jedlik e-POD driving on a bridge at sunset"
-            className="block h-full w-full select-none object-cover"
-          >
-            <source src={productSpecs.video} type="video/mp4" />
-          </video>
-        </motion.div>
-
+      <div className="relative mx-auto flex w-full max-w-deck flex-col items-center px-6 py-24 text-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mx-auto mt-3 w-full max-w-deck px-6 text-xs leading-relaxed text-muted md:px-10 md:text-sm"
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="eyebrow text-paper/60"
         >
-          <span className="block max-w-[62rem]">{brand.note}</span>
+          {copy.eyebrow}
         </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.22 }}
+          className="display-xl mt-4 text-red"
+        >
+          {brand.name}
+        </motion.h1>
+
+        {/* The promise the whole deck makes. The hero used to carry a
+            second marketing line underneath it, which said the same
+            thing as the map section two screens later. */}
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.32 }}
+          className="mt-4 max-w-[40ch] font-display text-sm font-semibold uppercase tracking-[0.18em] text-paper/90 md:text-base"
+        >
+          {brand.sectionTitle}
+        </motion.p>
+
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.38 }}
+          className="display-lg mt-6 max-w-[18ch] text-paper"
+        >
+          {copy.headline}
+        </motion.h2>
       </div>
+
+      {/* The heritage line, set in the dark at the foot of the frame. */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.7 }}
+        className="relative mx-auto mt-8 hidden max-w-deck px-6 text-center text-xs leading-relaxed text-paper/45 md:absolute md:inset-x-0 md:bottom-6 md:mt-0 md:block"
+      >
+        {brand.note}
+      </motion.p>
     </section>
   );
 }

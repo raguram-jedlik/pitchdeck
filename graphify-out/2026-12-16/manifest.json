@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797431960.4057076,
-    "seen": 1797432181.0454268,
-    "ast_hash": "cd2bbe06ca35450bf1da07ee5cbbd33d",
+    "mtime": 1797433116.8246157,
+    "seen": 1797433798.183342,
+    "ast_hash": "8a6d44410a343580efda5d4e52f08c83",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
@@ -78,9 +78,9 @@
     "semantic_hash": ""
   },
   "src/components/MarketSize.tsx": {
-    "mtime": 1797431628.3103418,
-    "seen": 1797432181.04543,
-    "ast_hash": "c3d28780bbf6af78081338573bba71dd",
+    "mtime": 1797433165.7937884,
+    "seen": 1797433798.1833441,
+    "ast_hash": "47e3268003e587656eeda83d8aa7be64",
     "semantic_hash": ""
   },
   "src/components/RoadmapScrolly.tsx": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/data/jedlikData.ts": {
-    "mtime": 1797431596.8257613,
-    "seen": 1797432181.045461,
-    "ast_hash": "f9ccf69aab8a573d74bc55714934542d",
+    "mtime": 1797433666.0275924,
+    "seen": 1797433798.18336,
+    "ast_hash": "199d6dc451c1dad5d7bf3916648427d8",
     "semantic_hash": ""
   },
   "README.md": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1797431671.5998812,
-    "seen": 1797432181.045404,
-    "ast_hash": "555bbdb3050ffe236360b53d6f88ba8c",
+    "mtime": 1797433546.8195515,
+    "seen": 1797433798.183323,
+    "ast_hash": "7ac47cc3c73282842fe27ce5b9b78257",
     "semantic_hash": ""
   },
   "package.json": {
@@ -624,9 +624,9 @@
     "semantic_hash": ""
   },
   "src/components/Validation.tsx": {
-    "mtime": 1797431651.4422352,
-    "seen": 1797432181.0454552,
-    "ast_hash": "515bab5e72d37d082798440d563a9001",
+    "mtime": 1797433435.010045,
+    "seen": 1797433798.1833549,
+    "ast_hash": "a210e42d94dc1bfed11e547034b5ddfe",
     "semantic_hash": ""
   },
   "src/components/charts/ChartParts.tsx": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "src/data/detailData.ts": {
-    "mtime": 1797431611.4928055,
-    "seen": 1797432181.04546,
-    "ast_hash": "f300b39d0103c7eb137844ee5948b200",
+    "mtime": 1797433153.5480716,
+    "seen": 1797433798.183359,
+    "ast_hash": "5ad73a02c1892b902ba31a3624ca5ce2",
     "semantic_hash": ""
   },
   "src/hooks/useFitScale.ts": {

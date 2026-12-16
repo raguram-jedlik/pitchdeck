@@ -18,6 +18,7 @@ import InvestButton from "@/components/InvestButton";
 export default function Nav() {
   const { scrollYProgress } = useScroll();
   const [overFooter, setOverFooter] = useState(false);
+  const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
     const footer = document.getElementById("site-footer");
@@ -35,6 +36,23 @@ export default function Nav() {
   // The browser restores the previous scroll position on reload, which
   // can leave a section's eyebrow tucked under the fixed header. Jump to
   // the top unless the URL carries an in-page anchor.
+  /*
+   * The hero is a dark film, and the logo is a dark mark: left up, it
+   * would sit on the black as an invisible smudge. The hero carries the
+   * wordmark itself, so the header's logo steps out while the hero is on
+   * screen and comes back the moment it is not.
+   */
+  useEffect(() => {
+    const hero = document.getElementById("title");
+    if (!hero) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOverHero(entry.isIntersecting),
+      { rootMargin: "-15% 0px 0px 0px", threshold: 0 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (window.location.hash) return;
     if ("scrollRestoration" in window.history) {
@@ -60,7 +78,13 @@ export default function Nav() {
             viewport, while the deck's column is centred and 1180px wide
             — on a wide screen the two used to sit at different edges. */}
         <div className="mx-auto flex w-full max-w-deck items-start justify-between gap-3">
-          <a href="#title" aria-label={`${brand.name} — home`} className="flex min-h-[44px] items-center">
+          <a
+            href="#title"
+            aria-label={`${brand.name} — home`}
+            className={`flex min-h-[44px] items-center transition-opacity duration-300 ${
+              overHero ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo-cropped.png" alt={brand.name} className="h-9 w-auto md:h-16" />
           </a>
