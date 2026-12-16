@@ -187,7 +187,7 @@ export const unitEconomics = {
   bomTotal: "₹1.2 L",
   sellPrice: "₹2.5 L",
   grossMargin: "52%",
-  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens further as tooling and sub-assembly costs come down. At a ₹1.2 L BOM against a ₹2.5 L vehicle, that is ₹1.30 L a vehicle — a 52% gross margin, against the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs. The margin sits above that band because the e-POD is assembled in our own factory on integrated, in-house components rather than sourced as a finished unit.",
+  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens further as tooling and sub-assembly costs come down. At a ₹1.2 L BOM against a ₹2.5 L vehicle, that is ₹1.30 L a vehicle — a 52% gross margin, against the 12–18% band Bernstein estimates for established electric-two-wheeler programs. The margin sits above that band because the e-POD is assembled in our own factory on integrated, in-house components rather than sourced as a finished unit.",
 };
 
 // ---------- Section 08 — Manufacturing ----------

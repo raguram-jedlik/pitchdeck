@@ -2,7 +2,7 @@
 export const brand = {
   name: "Jedlik Motors",
   year: "2026",
-  note: "Jedlik is named after Ányos Jedlik, who built the world's first electric motor in 1828. We are continuing that legacy on Indian roads.",
+  note: "Jedlik is named after Ányos Jedlik, who built the world's first electric motor in 1828. We are continuing that legacy on the world's roads.",
   sectionTitle:
     "We are redefining the way the world commutes in cities.",
   logo: "/assets/logo-uploaded.png",
@@ -99,7 +99,7 @@ export const founders: TeamMember[] = [
 ];
 
 export const teamHighlight =
-  "Combined 15+ years experience in automotive design across India's leading two-wheeler, commercial-vehicle and consumer-electronics programmes.";
+  "Combined 15+ years experience in automotive design across leading two-wheeler, commercial-vehicle and consumer-electronics programmes.";
 
 /**
  * Traction signals — signed LOI and live discussions.
@@ -119,15 +119,15 @@ export interface TractionSignal {
 
 export const tractionSignals: TractionSignal[] = [
   {
-    party: "Anna University, Chennai",
-    status: "LoI to be signed",
+    party: "Anna University",
+    status: "LOI signed",
     unlocks: "For shuttle services.",
   },
   {
     party: "Keeta Qatar (Meituan)",
-    status: "In talks",
+    status: "PO received",
     unlocks:
-      "Keeta is Meituan's international food and consumer delivery brand. A route into its Qatar operations, where an enclosed, climate-controlled vehicle suits high-ambient-temperature last-mile delivery.",
+      "Meituan's international food and consumer delivery brand. A purchase order for its Qatar operations, where an enclosed, climate-controlled vehicle suits high-ambient-temperature last-mile delivery.",
   },
 ];
 
@@ -326,7 +326,7 @@ export const roadmap: Milestone[] = [
     points: [
       "Investment Ask: ₹7 Cr",
       "Valuation: ₹75 Cr",
-      "Goals: MVP Testing & Initial ARAI Approval",
+      "Goals: MVP Testing & Initial Type Approval",
     ],
     isNow: true,
   },
@@ -495,9 +495,9 @@ export const b2bSpecs: B2BSpec[] = [
 
 export const b2bFleet = {
   heading: "Fleet-grade last-mile delivery.",
-  sub: "Built for India's fleet operators.",
+  sub: "Built for fleet operators.",
   lede:
-    "India's first enclosed electric fleet vehicle — configured for temperature-sensitive, multi-stop urban last-mile fleet operations.",
+    "An enclosed electric fleet vehicle — configured for temperature-sensitive, multi-stop urban last-mile fleet operations.",
   configImage: "/assets/epod-fleet-config.jpg",
   configImageAlt:
     "e-POD fleet delivery configuration — cutaway view showing the climate-controlled cabin, tablet navigation, multi-zone secure cargo hold, heated parcels, thermally insulated rack and refrigerated storage.",
@@ -571,7 +571,7 @@ export const marketMetrics: MarketMetric[] = [
     prefix: "$",
     suffix: "B/yr",
     description:
-      "India's annual new two-wheeler market — 21.7M units a year, valued at the market's own ~$965 average selling price (Kearney, FY2025)",
+      "21.7M new two-wheelers a year in our first market, valued at the market's own ~$965 average selling price (Kearney, FY2025)",
   },
   {
     label: "SAM",
@@ -580,7 +580,7 @@ export const marketMetrics: MarketMetric[] = [
     prefix: "$",
     suffix: "B/yr",
     description:
-      "The electric two-wheeler segment in India — 1.47M units a year at 6.6% of sales, valued at a blended ₹1.0–1.2 lakh per unit (Vahan, FY2025-26)",
+      "The electric slice of it — 1.47M units a year at 6.6% of sales, valued at a blended $1,200–1,450 per unit (Vahan, FY2025-26)",
   },
   {
     label: "SOM",
@@ -690,7 +690,7 @@ export const personas: Persona[] = [
     tam: "25% of TAM",
     age: "30–45",
     income: "$800–$2.5K/mo household",
-    location: "India + Indonesia + Vietnam",
+    location: "South and Southeast Asia",
     trigger: "Growing kids",
     pain: "Ferrying a child and a helmet in the same two-wheeler is unsafe, unhygienic and unprotected.",
     fit: "A helmet-free cabin with a proper seat and a screen — the child rides as a passenger, not a pillion.",
@@ -949,7 +949,7 @@ export const sectionCopy = {
   validation: {
     eyebrow: "Section 03 — Validation",
     headline: "THE MARKET ANSWERED BEFORE WE DID.",
-    sub: "Unsolicited reactions to the public launch — comments and inbound emails, sent before anyone asked them to.",
+    sub: "Unsolicited comments and inbound emails — the market, unprompted.",
   },
   map: {
     eyebrow: "Section 04 — The Map",
@@ -971,16 +971,16 @@ export const sectionCopy = {
   build: {
     eyebrow: "Section 07 — Building the E-POD",
     headline: "NOT A RENDER. ALREADY IN STEEL.",
-    sub: "From 3D-printed scale models to a welded tubular chassis and body shell—built in our Chennai workshop.",
+    sub: "From 3D-printed scale models to a welded tubular chassis and body shell—built in our own workshop.",
   },
   fleet: {
     eyebrow: "Section 08 — B2B Fleet Solutions",
     headline: "ONE 800 MM PLATFORM. TWO REVENUE ENGINES.",
-    sub: "Swap the rear cabin for a 600 L climate-controlled cargo bay, and the same crab-walking chassis unlocks India's last-mile fleet market.",
+    sub: "Swap the rear cabin for a 600 L climate-controlled cargo bay, and the same crab-walking chassis unlocks the last-mile fleet market.",
   },
   market: {
     eyebrow: "Section 09 — The Market",
-    headline: "230–250 MILLION RIDERS READY TO UPGRADE.",
+    headline: "230–250 MILLION RIDERS IN OUR FIRST MARKET.",
     /*
      * No lede here: the market's own numbers (21.7M, 1.47M, the ₹14,700 Cr
      * segment) live in the TAM/SAM/SOM cards below, and the volume targets
