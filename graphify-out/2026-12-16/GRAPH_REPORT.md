@@ -1,7 +1,7 @@
 # Graph Report - pitchdeck  (2026-12-16)
 
 ## Corpus Check
-- 63 files · ~52,356 words
+- 63 files · ~52,621 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 332,541 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `e030bace`
+- Built from commit: `58879bc8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -68,8 +68,8 @@
   public/assets/street-sketch.png → src/components/Hero.tsx
 - `Title Section` --implements--> `Hero()`  [INFERRED]
   docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Hero.tsx
-- `Question-Mark Vehicle Silhouette` --implements--> `Nav()`  [INFERRED]
-  docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Nav.tsx
+- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
+  public/assets/world-map.svg → src/components/MarketSize.tsx
 
 ## Import Cycles
 - None detected.

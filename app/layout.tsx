@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import {
   Space_Grotesk,
   Inter,
@@ -84,7 +85,14 @@ export default function RootLayout({
       className={`${displayFont.variable} ${bodyFont.variable} ${headlineFont.variable} ${labelFont.variable} ${tamilFont.variable}`}
     >
       <body className="font-body bg-paper text-ink antialiased">
-        {children}
+        {/*
+          reducedMotion="user" makes every framer-motion animation in the
+          deck follow the reader's own motion preference: transform and
+          layout animations are dropped, opacity is kept. Without it the
+          deck animates in full even for a reader who has asked their
+          system for less motion.
+        */}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </body>
     </html>
   );

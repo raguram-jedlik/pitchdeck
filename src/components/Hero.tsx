@@ -1,97 +1,111 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Section 01 — The Unveil.
  *
  * The opening is a film, not a layout: the e-POD drives on the bridge at
- * sunset, the camera goes inside to the cockpit, and the doors open.
+ * sunset, the camera goes inside to the cockpit, and the doors open. The
+ * type sits over the film.
  *
- * The type does NOT sit on the film. It has its own band above it, the
- * way a poster has its caption above the print. The vehicle drives
- * through the middle of the frame, so any type laid over it would cover
- * the product for a third of every loop — and a hero whose headline
- * sits on the thing it is selling is a bad trade.
+ * The composition is set by where the vehicle actually is. The camera
+ * tracks the e-POD, so it holds the middle of the frame in every shot —
+ * which means the copy cannot sit over the middle. It lives in the top
+ * band instead, over the sky in the bridge shot, the glass roof in the
+ * cockpit and the black of the studio in the doors: three different
+ * backgrounds for one lockup, and the vehicle stays whole below it in
+ * all three.
  *
- * The film is absolutely positioned on a desktop screen and in the flow
- * on a phone. DeckShell fits each section to one screen by scaling its
- * content and skips absolutely positioned children, so on a desktop the
- * film always fills the width at its own size while the type scales
- * with everything else; on a phone, where the deck is a scrolling page,
- * it simply sits under the type.
+ * The scrim does the legibility work: a hard gradient down the top for
+ * the copy, a softer one up from the foot for the heritage line. The
+ * type never needs a panel of its own, so the film runs uninterrupted
+ * behind it.
  *
- * The film is cut from the Tron project's own footage (jedlik-vehicle,
- * interior-1 and interior-3) into a 10s loop.
+ * On a phone the deck is a scrolling page rather than a slide deck, so
+ * the film flows under the type instead of sitting behind it — a 16:9
+ * film on a phone is too short to carry a headline over the car.
+ *
+ * The film stops when the reader is not looking at it, and it never
+ * starts at all if the reader has asked for less motion.
  */
 export default function Hero() {
   const copy = sectionCopy.hero;
+  const reduced = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (reduced) {
+      video.pause();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+
+    return () => observer.disconnect();
+  }, [reduced]);
 
   return (
     <section
       id="title"
       className="relative flex w-full flex-col overflow-hidden bg-ink"
     >
-      {/* The type — its own band, clear of the film. The band is a fixed
-          height on a desktop so the film can start exactly where the type
-          ends; on a phone it takes the height its type needs. It is not
-          a positioning context: the film is positioned against the
-          section, so the two always meet at the same line. */}
-      <div className="hero-band z-10 mx-auto flex w-full max-w-deck flex-col justify-center">
-        <div className="px-6 pb-4">
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-red"
-        >
-          {brand.name}
-        </motion.h1>
-
-        {/* The promise the whole deck makes. The hero used to carry a
-            second marketing line underneath it, which said the same
-            thing as the map section two screens later. */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="mt-3 max-w-[46ch] font-display text-xs font-semibold uppercase tracking-[0.18em] text-paper/80 md:text-sm"
-        >
-          {brand.sectionTitle}
-        </motion.p>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.35 }}
-          className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-tight text-paper"
-        >
-          {copy.headline}
-        </motion.h2>
-
-          {/* The heritage line, under the type and clear of the film. */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-5 max-w-[52ch] text-xs leading-relaxed text-paper/45"
+      {/* The type — over the film on a desktop, above it on a phone */}
+      <div className="hero-copy relative z-10 mx-auto w-full max-w-deck pb-5 pt-0">
+        <div className="max-w-[30rem] px-6 md:max-w-[34rem]">
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-red"
           >
-            {brand.note}
+            {brand.name}
+          </motion.h1>
+
+          {/* The promise the whole deck makes. The hero used to carry a
+              second marketing line underneath it, which said the same
+              thing as the map section two screens later. */}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-3 max-w-[38ch] font-display text-xs font-semibold uppercase tracking-[0.18em] text-paper/85 md:text-sm"
+          >
+            {brand.sectionTitle}
           </motion.p>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-tight text-paper"
+          >
+            {copy.headline}
+          </motion.h2>
         </div>
+
       </div>
 
-      {/*
-        The film is a child of the section, not of the type band: the
-        band's inner wrapper is scaled by the fit, and a scaled element
-        becomes the containing block for anything positioned inside it.
-        On a phone the fit is off and the film simply flows under the
-        type, full width.
-      */}
+      {/* The film */}
       <div className="hero-film relative w-full">
         <video
-          autoPlay
+          ref={videoRef}
+          autoPlay={!reduced}
           muted
           loop
           playsInline
@@ -109,6 +123,22 @@ export default function Hero() {
           className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red to-transparent"
         />
       </div>
+
+      {/* The scrims — the top one carries the type, the bottom one the
+          heritage line. */}
+      <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
+
+      {/* The heritage line. It sits at the foot of the frame on a
+          desktop, and under the film on a phone — it is a line of
+          provenance, not part of the lockup. */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="hero-note relative z-10 mx-auto w-full max-w-deck px-6 pb-6 pt-4 text-xs leading-relaxed text-paper/60 md:absolute md:bottom-6 md:left-6 md:max-w-[46ch] md:px-0 md:pb-0 md:pt-0 md:text-paper/50"
+      >
+        {brand.note}
+      </motion.p>
     </section>
   );
 }
