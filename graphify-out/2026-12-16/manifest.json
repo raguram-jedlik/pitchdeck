@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "app/layout.tsx": {
-    "mtime": 1797428275.1932337,
-    "seen": 1797432181.0454059,
-    "ast_hash": "03ad29f8ab495de1cb3dcb11d4d175a5",
+    "mtime": 1797438207.6512818,
+    "seen": 1797438612.90293,
+    "ast_hash": "9edb5835cddfc34ce57ebeb3997db0d3",
     "semantic_hash": ""
   },
   "app/page.tsx": {
@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797437210.3908424,
-    "seen": 1797437290.6965802,
-    "ast_hash": "88a3e192c44e8b094758da9449229d33",
+    "mtime": 1797438420.775438,
+    "seen": 1797438612.902949,
+    "ast_hash": "776f010ba7c2188e8fc396866dd65d1a",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1797436919.0530245,
-    "seen": 1797437290.6965609,
-    "ast_hash": "abf3fc1614bd31de533d5122feba8cb8",
+    "mtime": 1797438148.0362039,
+    "seen": 1797438612.9029288,
+    "ast_hash": "d3c29e44f2b36c0fa9ffb8e8f7d0a5cf",
     "semantic_hash": ""
   },
   "package.json": {
@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "public/assets/epod-hero-loop.mp4": {
-    "mtime": 1797435430.3814538,
-    "seen": 1797436014.968322,
-    "ast_hash": "d89849f19db3c9127f49f5aaafcd8bf9",
+    "mtime": 1797438029.787486,
+    "seen": 1797438612.903062,
+    "ast_hash": "2e01cb2d41c6607371f2c3cfd18e49a4",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,17 +1,17 @@
 # Graph Report - pitchdeck  (2026-12-16)
 
 ## Corpus Check
-- 63 files · ~52,811 words
+- 63 files · ~52,815 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
 ## Summary
-- 614 nodes · 1061 edges · 49 communities (22 shown, 27 thin omitted)
+- 614 nodes · 1047 edges · 52 communities (25 shown, 27 thin omitted)
 - Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 180 edges (avg confidence: 0.84)
 - Token cost: 332,541 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `f0a82e16`
+- Built from commit: `62c0d761`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,33 +43,36 @@
 - Q: Why does the Footer close component bridge five separate communities - product, brand, hero, institutional backing and supporters - more than any other node except the page root?
 - next.config.js
 - e-Pod Reveal Frame (dark/blank)
+- dependencies
+- scripts
 - React Strict Mode Setting
 - Next.js Type References
 - Marquee Keyframe Animation
+- tailwindcss
 
 ## God Nodes (most connected - your core abstractions)
-1. `Home()` - 37 edges
+1. `Home()` - 30 edges
 2. `framer-motion` - 28 edges
 3. `DetailPage()` - 21 edges
 4. `react` - 20 edges
-5. `QuadrantChart component` - 16 edges
-6. `compilerOptions` - 16 edges
-7. `Svg()` - 15 edges
+5. `compilerOptions` - 16 edges
+6. `Svg()` - 15 edges
+7. `sectionCopy` - 14 edges
 8. `MarketSize()` - 14 edges
 9. `Svg()` - 14 edges
-10. `SteerByWire section component with CrabDiagram subcomponent` - 14 edges
+10. `QuadrantChart component` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)` --references--> `RoadmapScrolly component`  [AMBIGUOUS]
   public/assets/build-5.jpg → src/components/RoadmapScrolly.tsx
+- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
+  public/assets/world-map.svg → src/components/MarketSize.tsx
 - `Drivetrain Road Test (driver in bare chassis on public road)` --references--> `Hero()`  [INFERRED]
   public/assets/build-1.jpg → src/components/Hero.tsx
 - `Urban Street Pencil Sketch (SE Asian city)` --references--> `Hero()`  [INFERRED]
   public/assets/street-sketch.png → src/components/Hero.tsx
 - `Title Section` --implements--> `Hero()`  [INFERRED]
   docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Hero.tsx
-- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
-  public/assets/world-map.svg → src/components/MarketSize.tsx
 
 ## Import Cycles
 - None detected.
@@ -101,7 +104,7 @@
 - **Self-balancing enclosed two-wheeler competitive category** — public_assets_rival_lit_motors_c1, public_assets_rival_sina_version_e [INFERRED 0.90]
 - **Light / Dark Asset Pairings** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark, light_dark_theming [INFERRED 0.95]
 
-## Communities (49 total, 27 thin omitted)
+## Communities (52 total, 27 thin omitted)
 
 ### Community 0 - "Market Sizing & Funding Roadmap"
 Cohesion: 0.07
@@ -120,8 +123,8 @@ Cohesion: 0.09
 Nodes (22): Gensol Ezio (micro 4-wheel EV hatchback), Gensol Ezio - WebP variant, Lit Motors C-1 (self-balancing enclosed 2-wheeler), Lit Motors C-1 - WebP variant, MG Comet EV (micro 4-wheel quadricycle), MG Comet EV - WebP variant, PMV EaS-E (micro 3-wheel quadricycle), PMV EaS-E - WebP variant (+14 more)
 
 ### Community 4 - "jedlikData.ts"
-Cohesion: 0.06
-Nodes (49): Home(), Urban Street Pencil Sketch (SE Asian city), Composite Supporter Logos Strip, framer-motion, Ányos Jedlik, B2BFleet(), Block(), BuildingEPod() (+41 more)
+Cohesion: 0.05
+Nodes (51): Home(), Urban Street Pencil Sketch (SE Asian city), Composite Supporter Logos Strip, framer-motion, Ányos Jedlik, B2BFleet(), Block(), BuildingEPod() (+43 more)
 
 ### Community 5 - "Commuter Needs Taxonomy"
 Cohesion: 0.25
@@ -144,8 +147,8 @@ Cohesion: 0.05
 Nodes (58): DetailPage(), isFounder(), metadata, Note(), Section(), SectionPages(), Stat(), next@^14.2.18 (+50 more)
 
 ### Community 11 - "Team Section"
-Cohesion: 0.07
-Nodes (17): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+9 more)
+Cohesion: 0.08
+Nodes (15): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+7 more)
 
 ### Community 12 - "puppeteer-core"
 Cohesion: 0.05
@@ -156,8 +159,8 @@ Cohesion: 0.29
 Nodes (6): Anna Incubator, DPIIT Startup India, DST NIDHI PRAYAS, EDII-TN, MAARG, Startup India Seed Fund Scheme
 
 ### Community 14 - "package.json"
-Cohesion: 0.06
-Nodes (39): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, react@^18.3.1, react-dom@^18.3.1, devDependencies, autoprefixer@^10.4.20 (+31 more)
+Cohesion: 0.13
+Nodes (21): devDependencies, autoprefixer@^10.4.20, eslint@^8.57.1, eslint-config-next@^14.2.18, postcss@^8.4.49, puppeteer-core@^25.16.0, @types/node@^22.9.0, @types/react@^18.3.12 (+13 more)
 
 ### Community 15 - "Feedback.tsx"
 Cohesion: 0.22
@@ -191,6 +194,18 @@ Nodes (4): buildCommand, framework, installCommand, outputDirectory
 Cohesion: 0.50
 Nodes (3): Answer, Q: Why does the Footer close component bridge five separate communities - product, brand, hero, institutional backing and supporters - more than any other node except the page root?, Source Nodes
 
+### Community 34 - "dependencies"
+Cohesion: 0.22
+Nodes (9): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, react@^18.3.1, react-dom@^18.3.1, lucide-react, @neondatabase/serverless (+1 more)
+
+### Community 35 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, build, build:prod, dev, lint, start
+
+### Community 51 - "tailwindcss"
+Cohesion: 0.50
+Nodes (3): tailwindcss@^3.4.17, tailwindcss, config
+
 ## Ambiguous Edges - Review These
 - `RoadmapScrolly component` → `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)`  [AMBIGUOUS]
   public/assets/build-5.jpg · relation: references
@@ -207,8 +222,8 @@ Nodes (3): Answer, Q: Why does the Footer close component bridge five separate c
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `layout.tsx`, `detail/page.tsx`, `Team Section`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `dependencies`, `layout.tsx`, `detail/page.tsx`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `Home()` (e.g. with `buildPhotos` and `close`) actually correct?**
   _`Home()` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-5322`, `Muthuram B`, `Nishanthraj GV` to the rest of the system?**

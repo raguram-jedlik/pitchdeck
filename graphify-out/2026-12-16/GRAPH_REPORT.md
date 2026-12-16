@@ -1,17 +1,17 @@
 # Graph Report - pitchdeck  (2026-12-16)
 
 ## Corpus Check
-- 63 files · ~52,621 words
+- 63 files · ~52,811 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
 ## Summary
-- 614 nodes · 1059 edges · 49 communities (22 shown, 27 thin omitted)
+- 614 nodes · 1061 edges · 49 communities (22 shown, 27 thin omitted)
 - Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 180 edges (avg confidence: 0.84)
 - Token cost: 332,541 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `58879bc8`
+- Built from commit: `f0a82e16`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,15 +49,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Home()` - 37 edges
-2. `framer-motion` - 27 edges
+2. `framer-motion` - 28 edges
 3. `DetailPage()` - 21 edges
-4. `react` - 19 edges
+4. `react` - 20 edges
 5. `QuadrantChart component` - 16 edges
 6. `compilerOptions` - 16 edges
 7. `Svg()` - 15 edges
-8. `sectionCopy` - 14 edges
-9. `MarketSize()` - 14 edges
-10. `Svg()` - 14 edges
+8. `MarketSize()` - 14 edges
+9. `Svg()` - 14 edges
+10. `SteerByWire section component with CrabDiagram subcomponent` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)` --references--> `RoadmapScrolly component`  [AMBIGUOUS]
@@ -120,8 +120,8 @@ Cohesion: 0.09
 Nodes (22): Gensol Ezio (micro 4-wheel EV hatchback), Gensol Ezio - WebP variant, Lit Motors C-1 (self-balancing enclosed 2-wheeler), Lit Motors C-1 - WebP variant, MG Comet EV (micro 4-wheel quadricycle), MG Comet EV - WebP variant, PMV EaS-E (micro 3-wheel quadricycle), PMV EaS-E - WebP variant (+14 more)
 
 ### Community 4 - "jedlikData.ts"
-Cohesion: 0.05
-Nodes (54): Home(), Urban Street Pencil Sketch (SE Asian city), Composite Supporter Logos Strip, framer-motion, Ányos Jedlik, B2BFleet(), Block(), BuildingEPod() (+46 more)
+Cohesion: 0.06
+Nodes (49): Home(), Urban Street Pencil Sketch (SE Asian city), Composite Supporter Logos Strip, framer-motion, Ányos Jedlik, B2BFleet(), Block(), BuildingEPod() (+41 more)
 
 ### Community 5 - "Commuter Needs Taxonomy"
 Cohesion: 0.25
@@ -144,8 +144,8 @@ Cohesion: 0.05
 Nodes (58): DetailPage(), isFounder(), metadata, Note(), Section(), SectionPages(), Stat(), next@^14.2.18 (+50 more)
 
 ### Community 11 - "Team Section"
-Cohesion: 0.09
-Nodes (12): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+4 more)
+Cohesion: 0.07
+Nodes (17): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+9 more)
 
 ### Community 12 - "puppeteer-core"
 Cohesion: 0.05
@@ -207,8 +207,8 @@ Nodes (3): Answer, Q: Why does the Footer close component bridge five separate c
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `detail/page.tsx`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
-  _High betweenness centrality (0.155) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `layout.tsx`, `detail/page.tsx`, `Team Section`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
+  _High betweenness centrality (0.158) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `Home()` (e.g. with `buildPhotos` and `close`) actually correct?**
   _`Home()` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-5322`, `Muthuram B`, `Nishanthraj GV` to the rest of the system?**

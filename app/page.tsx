@@ -30,10 +30,10 @@ export default function Home() {
 
           Narrative order (01-12):
             01 Hero + The Unveil          Hero
-            02 Traction                   Traction
-            03 Validation                 Validation
-            04 The Map                    QuadrantChart
-            05 The Trick                  SteerByWire
+            02 The Map                    QuadrantChart
+            03 The Trick                  SteerByWire
+            04 Traction                   Traction
+            05 Validation                 Validation
             06 What the E-POD Comes With  ProductReveal
             07 Building the E-POD         BuildingEPod
             08 B2B Fleet Solutions        B2BFleet
@@ -41,9 +41,9 @@ export default function Home() {
             10 In The News + The Forces   MediaCoverage, TeamForces
             12 The Fuel + Your Verdict    RoadmapScrolly, Feedback
 
-          Traction and validation lead the deck: a reader meets the
-          signed institution and the market's own reaction before they
-          meet the argument for the vehicle. */}
+          The deck now opens with the vehicle and what makes it work —
+          the map and the trick — and brings the proof in behind them:
+          traction, then validation. */}
       <DeckShell
         title="Jedlik Motors — Brief"
         sectionSelector=".deck-shell > section"
@@ -51,10 +51,10 @@ export default function Home() {
         extraFitSelector="#site-footer"
       >
         <Hero />
-        <Traction />
-        <Validation />
         <QuadrantChart />
         <SteerByWire />
+        <Traction />
+        <Validation />
         <ProductReveal />
         <BuildingEPod />
         <B2BFleet />

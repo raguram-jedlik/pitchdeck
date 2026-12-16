@@ -939,7 +939,7 @@ export const sectionCopy = {
      */
   },
   traction: {
-    eyebrow: "Section 02 — Traction",
+    eyebrow: "Section 04 — Traction",
     headline: "SIGNED. AND IN THE ROOM.",
     /*
      * The sub interprets the two cards below it rather than repeating
@@ -955,17 +955,17 @@ export const sectionCopy = {
     statLabel: "pre-trials and pre-bookings registered",
   },
   validation: {
-    eyebrow: "Section 03 — Validation",
+    eyebrow: "Section 05 — Validation",
     headline: "THE MARKET ANSWERED BEFORE WE DID.",
     sub: "Unsolicited comments and inbound emails — the market, unprompted.",
   },
   map: {
-    eyebrow: "Section 04 — The Map",
+    eyebrow: "Section 02 — The Map",
     headline: "SEVEN TRIED. ONE TOPS BOTH.",
     sub: "Every enclosed commuter forced a compromise—either cramped like a toy or too wide for city traffic. The e-POD leads on comfort and maneuverability at once.",
   },
   trick: {
-    eyebrow: "Section 05 — The Trick",
+    eyebrow: "Section 03 — The Trick",
     headline: "HOW TWO WHEELS MOVE LIKE NOTHING ELSE.",
     sub: "Zero steering column. Dual-wheel steer-by-wire lets the e-POD glide sideways into spaces a scooter can't touch.",
   },
