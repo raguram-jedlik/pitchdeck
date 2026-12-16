@@ -165,9 +165,12 @@ export interface ValidationTile {
    */
   wide?: boolean;
   /**
-   * When true the tile leads the brief deck's validation screen. The brief
-   * deck fits one section to one screen, so it can only carry a few
-   * readable tiles; the data room still shows the whole wall.
+   * When true the tile leads the brief deck's validation screen.
+   *
+   * The deck fits one section to one screen, so the wall it carries is
+   * the set of tiles that are actually readable in a narrow column —
+   * a screenshot with a ratio of 4.5 or more renders as a strip of text
+   * a few dozen pixels high, which is not a proof point, it is a smear.
    */
   feature?: boolean;
 }
@@ -227,6 +230,7 @@ export const validationTiles: ValidationTile[] = [
     alt: "LinkedIn comment saying the vehicle helps with traffic congestion and pollution, and calling it a great innovation",
     group: "social",
     ratio: 1.4591,
+    feature: true,
   },
   {
     src: "/assets/validation/linkedin-10.png",
@@ -240,6 +244,7 @@ export const validationTiles: ValidationTile[] = [
     alt: "LinkedIn comments reacting to the launch with hearts and the word amazing",
     group: "social",
     ratio: 1.5090,
+    feature: true,
   },
   {
     src: "/assets/validation/linkedin-13.png",

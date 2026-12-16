@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand, validationTiles } from "@/data/jedlikData";
+import { brand } from "@/data/jedlikData";
 import {
   snapshot,
   prototypeBuilds,
@@ -32,7 +32,6 @@ import {
   CanvasBlockGrid,
   StageTimeline,
 } from "@/components/charts/DiagramParts";
-import ValidationCollage from "@/components/charts/ValidationCollage";
 import { IconStat, PrototypeCard, ValuePropStrip } from "@/components/charts/IconStats";
 import InvestButton from "@/components/InvestButton";
 import DeckShell from "@/components/DeckShell";
@@ -319,21 +318,10 @@ export default function DetailPage() {
 
       </Section>
 
-      {/* ---------- 03 Validation ---------- */}
-      <Section
-        id="validation"
-        index="03"
-        eyebrow="Validation"
-        title="The market answered before we did"
-        lede="60+ pre-trials and pre-bookings registered — and below, what the public said when the launch landed, unprompted."
-      >
-        <ValidationCollage tiles={validationTiles} />
-      </Section>
-
-      {/* ---------- 04 Product ---------- */}
+      {/* ---------- 03 Product ---------- */}
       <Section
         id="product"
-        index="04"
+        index="03"
         eyebrow="Product"
         title="What the e-POD is"
         lede="A fully enclosed two-wheeled electric vehicle. Weather protection at two-wheeler scale."
@@ -346,10 +334,10 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 05 Vehicle specifications ---------- */}
+      {/* ---------- 04 Vehicle specifications ---------- */}
       <Section
         id="specifications"
-        index="05"
+        index="04"
         eyebrow="Vehicle specifications"
         title="Technical specifications"
         lede="The measured and targeted specifications of the e-POD."
@@ -361,10 +349,10 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 06 Business model ---------- */}
+      {/* ---------- 05 Business model ---------- */}
       <SectionPages
         id="model"
-        index="06"
+        index="05"
         eyebrow="Business model"
         title="How the business is put together"
         lede="The nine blocks of the business model canvas, as the founders have framed them."
@@ -397,10 +385,10 @@ export default function DetailPage() {
         ]}
       />
 
-      {/* ---------- 07 Revenue mix ---------- */}
+      {/* ---------- 06 Revenue mix ---------- */}
       <Section
         id="revenue"
-        index="07"
+        index="06"
         eyebrow="Revenue mix"
         title="Where the money comes from"
         lede="Vehicle sales carry the business. The rest is the recurring layer that builds on top of a growing fleet."
@@ -435,7 +423,7 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 08 Unit economics ---------- */}
+      {/* ---------- 07 Unit economics ---------- */}
       {/*
         * One screen, three numbers and the note that explains them. The
         * production plan that used to follow on a second screen is gone,
@@ -444,7 +432,7 @@ export default function DetailPage() {
         */}
       <Section
         id="economics"
-        index="08"
+        index="07"
         eyebrow="Unit economics"
         title="What one vehicle costs, and what it earns"
       >
@@ -457,10 +445,10 @@ export default function DetailPage() {
         <Note>{unitEconomics.note}</Note>
       </Section>
 
-      {/* ---------- 09 Manufacturing ---------- */}
+      {/* ---------- 08 Manufacturing ---------- */}
       <SectionPages
         id="manufacturing"
-        index="09"
+        index="08"
         eyebrow="Manufacturing"
         title="The dark factory"
         blocks={[
@@ -486,10 +474,10 @@ export default function DetailPage() {
         ]}
       />
 
-      {/* ---------- 10 Go to market ---------- */}
+      {/* ---------- 09 Go to market ---------- */}
       <Section
         id="gtm"
-        index="10"
+        index="09"
         eyebrow="Go to market"
         title="The path from pilot to break-even"
         lede="Four stages, each with a different scale and a different commercial model."
@@ -497,10 +485,10 @@ export default function DetailPage() {
         <StageTimeline stages={goToMarket} />
       </Section>
 
-      {/* ---------- 11 The round ---------- */}
+      {/* ---------- 10 The round ---------- */}
       <SectionPages
         id="round"
-        index="11"
+        index="10"
         eyebrow="The round"
         title="₹7 crore, and exactly what it buys"
         lede="Every rupee is assigned to a named use. This is the plan, not the intention."
@@ -562,10 +550,10 @@ export default function DetailPage() {
         ]}
       />
 
-      {/* ---------- 12 Cap table ---------- */}
+      {/* ---------- 11 Cap table ---------- */}
       <Section
         id="captable"
-        index="12"
+        index="11"
         eyebrow="Cap table"
         title="Who owns the company"
         lede="Founders hold 87%. The incubator and the three angels hold the balance."
@@ -612,10 +600,10 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 13 Operations ---------- */}
+      {/* ---------- 12 Operations and supply chain ---------- */}
       <Section
         id="operations"
-        index="13"
+        index="12"
         eyebrow="Operations and supply chain"
         title="How the company operates"
         lede="Deliberately asset-light where it does not need to be, and rigorous where safety demands it."
@@ -632,10 +620,10 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 14 IP ---------- */}
+      {/* ---------- 13 IP ---------- */}
       <Section
         id="ip"
-        index="14"
+        index="13"
         eyebrow="Intellectual property"
         title="Two patents"
         lede="One granted, one published and under examination. International filings are funded by this round."
@@ -661,10 +649,10 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 15 Projection ---------- */}
+      {/* ---------- 14 Projection ---------- */}
       <SectionPages
         id="projection"
-        index="15"
+        index="14"
         eyebrow="Financial projection"
         title="The projection"
         lede="Revenue and valuation against years counted from Year 1, the start of the plan. Figures in USD at ₹83 to the dollar."
