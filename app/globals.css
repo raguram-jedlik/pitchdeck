@@ -1154,3 +1154,37 @@ html:has(.deck-shell):not(:has(.deck-detail)) #site-footer {
   height: 100%;
   overflow: hidden;
 }
+
+/*
+ * The hero's type band and its film.
+ *
+ * The type has its own band above the film so that nothing ever sits on
+ * top of the vehicle — the e-POD drives through the middle of the frame,
+ * and a hero whose headline covers the thing it is selling is a bad
+ * trade. The band's height is a viewport-relative clamp: it has to hold
+ * the wordmark, the promise and the headline on a short laptop as well
+ * as on a tall monitor, and the film takes whatever is left.
+ *
+ * The film's top edge is the bottom of the band, and its bottom edge is
+ * the foot of the screen. It is positioned rather than sized, so the two
+ * always meet exactly, whatever the viewport.
+ */
+@media (min-width: 640px) {
+  :root {
+    --hero-band-h: clamp(200px, 30vh, 300px);
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-band {
+    height: var(--hero-band-h);
+  }
+
+  .hero-film {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: calc(var(--deck-header-h) + 0.75rem + var(--hero-band-h));
+  }
+}

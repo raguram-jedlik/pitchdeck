@@ -927,7 +927,10 @@ export const investCopy = {
 // Section components render these and hold no headlines of their own.
 export const sectionCopy = {
   hero: {
-    eyebrow: "Section 01 — The Unveil",
+    /*
+     * No eyebrow on the cover. The founder took the section label off
+     * it: the cover should read as a cover, not as a numbered slide.
+     */
     headline: "MEET THE E-POD.",
     /*
      * No lede on the cover. The promise line above the headline says it
