@@ -4,30 +4,47 @@ import { motion } from "framer-motion";
 import { tractionSignals, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 08 — Traction, as its own section.
+ * Section 02 — Traction, as its own section, right after the cover.
  *
  * Traction used to sit at the bottom of the team section, which buried it:
- * the anchor deal (a signed LOI with Anna University) is one of the
- * strongest proof points in the deck and it was reading as a footnote under
- * the portraits. It now gets its own screen, placed right after the team so
- * the narrative runs people -> proof -> market.
+ * the anchor deal (an LOI with Anna University) is one of the strongest
+ * proof points in the deck and it was reading as a footnote under the
+ * portraits. It is now the second thing the reader sees.
  *
  * Each item states the counterparty, the status and what it unlocks. Nothing
  * here is a customer order or a revenue commitment.
  */
 export default function Traction() {
+  const copy = sectionCopy.traction;
+
   return (
     <section className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">{sectionCopy.traction.eyebrow}</p>
+        <p className="eyebrow">{copy.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
-          {sectionCopy.traction.headline}
+          {copy.headline}
         </h2>
         <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
-          {sectionCopy.traction.sub}
+          {copy.sub}
         </p>
 
-        <ul className="mt-5 grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
+        {/* The registrations — the one traction number, stated once. */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+          className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-y-2 border-ink bg-paper-2 px-4 py-3"
+        >
+          <span className="font-display text-4xl font-bold leading-none tracking-tight text-red md:text-5xl">
+            {copy.stat}
+          </span>
+          <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink md:text-base">
+            {copy.statLabel}
+          </span>
+        </motion.div>
+
+        <ul className="mt-4 grid grid-cols-1 gap-px bg-rule md:grid-cols-2">
           {tractionSignals.map((t, i) => (
             <motion.li
               key={t.party}

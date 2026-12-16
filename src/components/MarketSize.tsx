@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { motion, animate } from "framer-motion";
 import {
   marketMetrics,
-  indiaStats,
   geoExpansion,
   sectionCopy,
 } from "@/data/jedlikData";
@@ -90,57 +89,6 @@ function MarketIcon({ kind }: { kind: string }) {
   );
 }
 
-/**
- * India stat icon — keyed off the stat label. Small inline SVG, same
- * black-stroke/red-accent language as MarketIcon.
- */
-function IndiaStatIcon({ label }: { label: string }) {
-  const common = { viewBox: "0 0 64 64", className: "h-8 w-8 md:h-9 md:w-9", "aria-hidden": true } as const;
-  if (/on Indian roads/i.test(label)) {
-    // Fleet — a scooter side-profile, unambiguous "two-wheeler" read
-    return (
-      <svg {...common}>
-        <circle cx="16" cy="46" r="8" fill="none" stroke="#000" strokeWidth="2" />
-        <circle cx="46" cy="46" r="8" fill="none" stroke="#000" strokeWidth="2" />
-        <path
-          d="M16 46 H32 L38 26 H48 M32 46 L38 32 M22 26 H34"
-          fill="none"
-          stroke="#C8023B"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
-  }
-  if (/New two-wheelers sold/i.test(label)) {
-    // Sales — upward bar trend
-    return (
-      <svg {...common}>
-        <rect x="10" y="38" width="8" height="16" fill="none" stroke="#000" strokeWidth="2" />
-        <rect x="24" y="28" width="8" height="26" fill="none" stroke="#000" strokeWidth="2" />
-        <rect x="38" y="14" width="8" height="40" fill="none" stroke="#C8023B" strokeWidth="2" />
-      </svg>
-    );
-  }
-  if (/Electric two-wheelers/i.test(label)) {
-    // EV share — bolt
-    return (
-      <svg {...common}>
-        <path d="M34 8 L16 36 H28 L22 56 L48 26 H34 Z" fill="none" stroke="#C8023B" strokeWidth="2" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  // Opportunity — target
-  return (
-    <svg {...common}>
-      <circle cx="32" cy="32" r="20" fill="none" stroke="#000" strokeWidth="2" />
-      <circle cx="32" cy="32" r="12" fill="none" stroke="#000" strokeWidth="1.5" />
-      <circle cx="32" cy="32" r="4" fill="#C8023B" />
-    </svg>
-  );
-}
-
 function MetricCard({
   m,
   i,
@@ -182,9 +130,6 @@ export default function MarketSize() {
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">
           {sectionCopy.market.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
-          {sectionCopy.market.sub}
-        </p>
 
         {/* Funnel — icon + count + description, aligned like the India stats below.
             Mobile: 2 cards in a row, the 3rd centered below at the same
@@ -224,48 +169,17 @@ export default function MarketSize() {
           <span className="text-muted"> · continued</span>
         </p>
 
-        {/* India stats — iconified per stat */}
-        <div className="mt-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-            India
-          </h3>
-          <div className="mt-3 grid grid-cols-2 gap-px bg-rule lg:grid-cols-4">
-            {indiaStats.map((s, i) => (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="bg-paper-2 p-3 md:p-4"
-              >
-                <IndiaStatIcon label={s.label} />
-                <p className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">
-                  {s.value}
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-base">
-                  {s.label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
+        {/* The market's own numbers live in the TAM/SAM/SOM cards on the
+            first screen, so nothing is repeated here. What is left is
+            where the same product goes after India. */}
         <div className="mt-5">
           <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
             Where we go next
           </h3>
 
           <ul className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
-            {geoExpansion.map((g, i) => (
-              <li
-                key={g.region}
-                /* 7 markets in a 3-column grid: the last one spans the
-                   full row so the grid closes with no empty cell. */
-                className={`bg-paper-2 p-4 md:p-5 ${
-                  i === geoExpansion.length - 1 ? "sm:col-span-2 lg:col-span-3" : ""
-                }`}
-              >
+            {geoExpansion.map((g) => (
+              <li key={g.region} className="bg-paper-2 p-4 md:p-5">
                 <div className="flex flex-col gap-1">
                   <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
                     {g.region}

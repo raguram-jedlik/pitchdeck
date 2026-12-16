@@ -10,6 +10,14 @@ import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
  * screen: the sunset-bridge driving loop plays immediately, so there is no
  * withheld-vehicle build-up and no mystery-box reveal later in the deck.
  *
+ * The vehicle is the page. The clip used to be inset in the text column
+ * and sized by whatever height the type left over, which left the e-POD
+ * reading as a small object in a wide picture. It now runs the full width
+ * of the page and is cropped top and bottom — the sky and the road go,
+ * the vehicle stays whole — so the e-POD is close to twice the size it
+ * used to be on screen. See `.hero-media` in globals.css for the frame
+ * maths and the short-screen fallback.
+ *
  * The animated sketch backdrop that used to sit behind the old hero is
  * gone — the e-POD footage is the hero image now.
  */
@@ -19,10 +27,11 @@ export default function Hero() {
   return (
     <section
       id="title"
-      className="relative flex w-full flex-col overflow-hidden px-6 pb-8 pt-14 md:px-10 md:pb-10 md:pt-16"
+      className="relative flex w-full flex-col overflow-hidden pb-8 pt-14 md:pb-10 md:pt-16"
     >
-      <div className="relative mx-auto flex w-full max-w-deck flex-1 flex-col">
-        {/* Big company name — the wordmark */}
+      <div className="relative mx-auto w-full">
+        <div className="relative mx-auto w-full max-w-deck px-6 md:px-10">
+          {/* Big company name — the wordmark */}
         <motion.h1
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -65,6 +74,7 @@ export default function Hero() {
           >
             {copy.sub}
           </motion.p>
+          </div>
         </div>
 
         {/* The unveil — the e-POD on the bridge at sunset, shown at once */}
@@ -72,43 +82,29 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-          className="relative mt-3 w-full md:mt-3"
+          className="hero-media relative mt-3"
         >
-          {/* The clip is shown whole — never cropped — and it is aligned
-              with the type above it rather than centred in the column.
-
-              Its HEIGHT is the free space in the section and its width
-              follows from the 16:9 frame, so the video fills the measure
-              on any screen and always shows every pixel of the shot.
-              Sized by width instead, a frame that fills a 1080px screen
-              pushes the hero past a 900px screen, where the whole section
-              (wordmark included) then gets scaled down to fit.
-
-              The 460px is the space the hero's type block and the frame's
-              own padding take up; the height is what is left over. */}
-          <div className="relative w-full overflow-hidden bg-paper-3 md:w-fit">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              poster={productSpecs.poster}
-              aria-label="The Jedlik e-POD driving on a bridge at sunset"
-              className="block h-auto w-full select-none object-cover md:h-[calc(100dvh-460px)] md:w-auto"
-            >
-              <source src={productSpecs.video} type="video/mp4" />
-            </video>
-          </div>
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster={productSpecs.poster}
+            aria-label="The Jedlik e-POD driving on a bridge at sunset"
+            className="block h-full w-full select-none object-cover"
+          >
+            <source src={productSpecs.video} type="video/mp4" />
+          </video>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:max-w-[62rem] md:text-base"
+          className="mx-auto mt-3 w-full max-w-deck px-6 text-sm leading-relaxed text-muted md:px-10 md:text-base"
         >
-          {brand.note}
+          <span className="block max-w-[62rem]">{brand.note}</span>
         </motion.p>
       </div>
     </section>

@@ -149,7 +149,7 @@ export default function B2BFleet() {
           {/* Left: the claim the specs back up */}
           <div>
             <p className="eyebrow">
-              {b2bFleet.eyebrow}
+              {sectionCopy.fleet.eyebrow}
               <span className="text-muted"> · continued</span>
             </p>
             <h2 className="mt-2 font-display text-[22px] font-bold tracking-tight text-ink md:text-[26px]">

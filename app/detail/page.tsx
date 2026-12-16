@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { brand } from "@/data/jedlikData";
+import { brand, validationTiles } from "@/data/jedlikData";
 import {
   snapshot,
   prototypeBuilds,
   vehicleSpecs,
   valueProposition,
-  validationTiles,
   canvasBlocks,
   revenueStreams,
   unitEconomics,
-  productionPlan,
   darkFactory,
   goToMarket,
   fundUse,
@@ -322,7 +320,13 @@ export default function DetailPage() {
       </Section>
 
       {/* ---------- 03 Validation ---------- */}
-      <Section id="validation" index="03" eyebrow="Validation" title="The market answered before we did">
+      <Section
+        id="validation"
+        index="03"
+        eyebrow="Validation"
+        title="The market answered before we did"
+        lede="60+ pre-trials and pre-bookings registered — and below, what the public said when the launch landed, unprompted."
+      >
         <ValidationCollage tiles={validationTiles} />
       </Section>
 
@@ -432,53 +436,26 @@ export default function DetailPage() {
       </Section>
 
       {/* ---------- 08 Unit economics ---------- */}
-      <SectionPages
+      {/*
+        * One screen, three numbers and the note that explains them. The
+        * production plan that used to follow on a second screen is gone,
+        * and so is the line that repeated the three numbers back at the
+        * reader — the tiles are the statement.
+        */}
+      <Section
         id="economics"
         index="08"
         eyebrow="Unit economics"
         title="What one vehicle costs, and what it earns"
-        lede="Three numbers per vehicle: what it costs to build, the margin it carries, and what the customer finally pays."
-        blocks={[
-          {
-            key: "economics-headline",
-            label: "The headline numbers",
-            node: (
-              <>
-                <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-3">
-                  <Stat label="BOM cost" value={unitEconomics.bomTotal} accent />
-                  <Stat label="Gross margin" value={unitEconomics.grossMargin} accent />
-                  <Stat label="Final cost" value={unitEconomics.sellPrice} />
-                </div>
+      >
+        <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-3">
+          <Stat label="BOM cost" value={unitEconomics.bomTotal} accent />
+          <Stat label="Gross margin" value={unitEconomics.grossMargin} accent />
+          <Stat label="Final cost" value={unitEconomics.sellPrice} />
+        </div>
 
-                <p className="mt-6 bg-paper-2 px-4 py-3 font-display text-base font-semibold leading-relaxed tracking-tight text-ink md:text-lg">
-                  {unitEconomics.headline}
-                </p>
-
-                <Note>{unitEconomics.note}</Note>
-              </>
-            ),
-          },
-          {
-            key: "production-plan",
-            label: "Production plan",
-            node: (
-              <>
-                <p className="eyebrow">Production plan</p>
-                <div className="mt-5 grid gap-px border border-rule bg-rule md:grid-cols-2">
-                  {productionPlan.map((p) => (
-                    <div key={p.label} className="bg-paper-2 px-5 py-4">
-                      <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-red">
-                        {p.label}
-                      </p>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{p.value}</p>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ),
-          },
-        ]}
-      />
+        <Note>{unitEconomics.note}</Note>
+      </Section>
 
       {/* ---------- 09 Manufacturing ---------- */}
       <SectionPages
@@ -486,7 +463,6 @@ export default function DetailPage() {
         index="09"
         eyebrow="Manufacturing"
         title="The dark factory"
-        lede={darkFactory.sub}
         blocks={[
           {
             key: "headline",
@@ -726,10 +702,11 @@ export default function DetailPage() {
             label: "What the forecast depends on",
             node: (
               <Note>
-                Breakeven lands in Year 8–10. Gross margin starts at 15% and widens
-                toward 25% as volume scales. Across the same period, capital raised
-                grows steadily while valuation compounds far faster — that multiple
-                expansion is what the plan depends on.
+                Breakeven lands in Year 8–10. Gross margin starts at 52% on a ₹1.2 L
+                BOM and widens further as tooling and sub-assembly costs come down.
+                Across the same period, capital raised grows steadily while valuation
+                compounds far faster — that multiple expansion is what the plan
+                depends on.
               </Note>
             ),
           },

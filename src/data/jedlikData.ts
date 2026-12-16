@@ -131,6 +131,165 @@ export const tractionSignals: TractionSignal[] = [
   },
 ];
 
+// ---------- Validation: unsolicited inbound proof ----------
+//
+// Real reactions to the public launch, captured as screenshots. The two
+// inbound-email screenshots are published with the sender's address blurred;
+// the recipient line and message body are left intact so the message reads
+// as a genuine enquiry. Nothing here is written copy — each tile is a
+// screenshot of a real post or a real email.
+//
+// The wall lives on both decks now: the data room shows all of it, the
+// brief deck leads with the handful of tiles that carry the argument.
+
+export interface ValidationTile {
+  src: string;
+  alt: string;
+  /** Which of the two collage groups this tile belongs to. */
+  group: "social" | "email";
+  /**
+   * Intrinsic width / height of the source screenshot. The collage uses this
+   * to reserve the exact space each tile will occupy before the image
+   * loads, so the layout never jumps and the masonry can be balanced
+   * without measuring anything on screen.
+   */
+  ratio: number;
+  /**
+   * When true the tile is laid out on its own full-width row instead of
+   * inside a masonry column.
+   *
+   * A very wide screenshot (a long LinkedIn comment) cannot be read inside
+   * a narrow masonry column: the box height works out to a few dozen pixels
+   * and the text shrinks to an illegible strip. Giving those tiles the full
+   * width of the collage lets the image render at close to its natural size.
+   */
+  wide?: boolean;
+  /**
+   * When true the tile leads the brief deck's validation screen. The brief
+   * deck fits one section to one screen, so it can only carry a few
+   * readable tiles; the data room still shows the whole wall.
+   */
+  feature?: boolean;
+}
+
+export const validationTiles: ValidationTile[] = [
+  {
+    src: "/assets/validation/linkedin-1.png",
+    alt: "LinkedIn comment describing the enclosed electric two-wheeler as a game-changer for city commuting",
+    group: "social",
+    ratio: 4.5245,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-2.png",
+    alt: "LinkedIn comment congratulating the team",
+    group: "social",
+    ratio: 5.0000,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-3.png",
+    alt: "LinkedIn comment encouraging the team to take the vehicle to the MVP and production, and asking for a roof for heat, sun and dust protection",
+    group: "social",
+    ratio: 2.4695,
+    feature: true,
+  },
+  {
+    src: "/assets/validation/linkedin-4.png",
+    alt: "LinkedIn comment on the e-POD challenging the assumption that urban mobility must choose between two-wheeler agility and four-wheeler protection",
+    group: "social",
+    ratio: 2.1474,
+    feature: true,
+  },
+  {
+    src: "/assets/validation/linkedin-5.png",
+    alt: "LinkedIn comment saying the product is great",
+    group: "social",
+    ratio: 5.5043,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-6.png",
+    alt: "LinkedIn comment noting price is key and that Europe and cold-winter countries need the product",
+    group: "social",
+    ratio: 3.7049,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-7.png",
+    alt: "LinkedIn comment saying the next generation will love this product",
+    group: "social",
+    ratio: 4.5855,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-8.png",
+    alt: "LinkedIn comment saying the vehicle helps with traffic congestion and pollution, and calling it a great innovation",
+    group: "social",
+    ratio: 1.4591,
+  },
+  {
+    src: "/assets/validation/linkedin-10.png",
+    alt: "LinkedIn comments with a mix of reactions, one calling the product much needed and a Gr8 news, one calling it a nice concept, and one calling it amazing for police patrol, delivery professionals and micro ambulance use cases",
+    group: "social",
+    ratio: 1.2443,
+    feature: true,
+  },
+  {
+    src: "/assets/validation/linkedin-12.png",
+    alt: "LinkedIn comments reacting to the launch with hearts and the word amazing",
+    group: "social",
+    ratio: 1.5090,
+  },
+  {
+    src: "/assets/validation/linkedin-13.png",
+    alt: "LinkedIn comment saying offering the battery as a service instead of bundling it into the sticker price is what actually gets the on-road cost down to something a daily commuter will consider",
+    group: "social",
+    ratio: 4.7647,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-14.png",
+    alt: "LinkedIn comment saying the team was expected to build something like this ten years back and is finally doing it, and that if it works well the markets of Bangalore, Mumbai, Delhi and Chennai are wide open",
+    group: "social",
+    ratio: 8.9189,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/linkedin-15.png",
+    alt: "LinkedIn comment saying they would really like to buy the vehicle",
+    group: "social",
+    ratio: 1.6667,
+    feature: true,
+  },
+  {
+    src: "/assets/validation/linkedin-16.png",
+    alt: "LinkedIn comment saying it is great to see someone attempting to solve this problem in India",
+    group: "social",
+    ratio: 5.4098,
+    wide: true,
+  },
+  {
+    src: "/assets/validation/mail-10.png",
+    alt: "Inbound email congratulating the team on the product and looking forward to the launch, with the sender's address blurred",
+    group: "email",
+    ratio: 1.9767,
+    feature: true,
+  },
+  {
+    src: "/assets/validation/mail-9.png",
+    alt: "Inbound email from an industry reader who saw the vision and wants to be on the line for a collaboration, with the sender's address blurred",
+    group: "email",
+    ratio: 2.3325,
+    feature: true,
+  },
+];
+
+/**
+ * The validation tiles that lead the brief deck's validation screen.
+ */
+export const validationHighlights = validationTiles.filter((t) => t.feature);
+
 export const mentors: TeamMember[] = [
   {
     name: "Srikanthan Sridharan",
@@ -335,7 +494,6 @@ export const b2bSpecs: B2BSpec[] = [
 ];
 
 export const b2bFleet = {
-  eyebrow: "Section 06 — B2B Fleet Solutions",
   heading: "Fleet-grade last-mile delivery.",
   sub: "Built for India's fleet operators.",
   lede:
@@ -435,18 +593,6 @@ export const marketMetrics: MarketMetric[] = [
   },
 ];
 
-export interface IndiaStat {
-  value: string;
-  label: string;
-}
-
-export const indiaStats: IndiaStat[] = [
-  { value: "21.7M", label: "New two-wheelers sold in India (SIAM, FY2025-26)" },
-  { value: "1.47M", label: "Electric two-wheelers sold in India — 6.6% of the segment (Vahan, FY2025-26)" },
-  { value: "230–250M", label: "Two-wheelers on Indian roads (estimate)" },
-  { value: "₹14,700 Cr", label: "India's electric two-wheeler segment at a blended ₹1.0–1.2 lakh per unit" },
-];
-
 export interface GeoExpansion {
   region: string;
   /** Annual electric two- and three-wheeler sales in the region (units). */
@@ -458,12 +604,6 @@ export interface GeoExpansion {
 }
 
 export const geoExpansion: GeoExpansion[] = [
-  {
-    region: "India",
-    value: 2100000,
-    display: "2.1M e-2W/3W a year",
-    note: "",
-  },
   {
     region: "Vietnam",
     value: 740000,
@@ -744,7 +884,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
 
 // ---------- Section 13: Feedback ----------
 export const feedbackCopy = {
-  eyebrow: "Section 09 — Your Verdict · continued",
+  eyebrow: "Section 12 — Your Verdict · continued",
   heading: "Did this land for you?",
   sub: "One click. We read every response.",
   voteUp: "Yes, I'm interested",
@@ -790,56 +930,81 @@ export const sectionCopy = {
     headline: "MEET THE E-POD.",
     sub: "Car-grade comfort. Two-wheeler agility. Built for how cities actually move.",
   },
+  traction: {
+    eyebrow: "Section 02 — Traction",
+    headline: "SIGNED. AND IN THE ROOM.",
+    /*
+     * The sub interprets the two cards below it rather than repeating
+     * them — the cards carry the counterparty and the status, so the
+     * sentence here only says what they add up to.
+     *
+     * "SIGNED" in the headline is carried by the registrations below and
+     * by the anchor institution; the Anna University card states its own
+     * status precisely, so the two never contradict each other.
+     */
+    sub: "Institutions want an enclosed, climate-controlled commuter they can put on the road today — and they are putting their own commitments behind that want.",
+    stat: "60+",
+    statLabel: "pre-trials and pre-bookings registered",
+  },
+  validation: {
+    eyebrow: "Section 03 — Validation",
+    headline: "THE MARKET ANSWERED BEFORE WE DID.",
+    sub: "Unsolicited reactions to the public launch — comments and inbound emails, sent before anyone asked them to.",
+  },
   map: {
-    eyebrow: "Section 02 — The Map",
+    eyebrow: "Section 04 — The Map",
     headline: "SEVEN TRIED. ONE TOPS BOTH.",
     sub: "Every enclosed commuter forced a compromise—either cramped like a toy or too wide for city traffic. The e-POD leads on comfort and maneuverability at once.",
   },
   trick: {
-    eyebrow: "Section 03 — The Trick",
+    eyebrow: "Section 05 — The Trick",
     headline: "HOW TWO WHEELS MOVE LIKE NOTHING ELSE.",
     sub: "Zero steering column. Dual-wheel steer-by-wire lets the e-POD glide sideways into spaces a scooter can't touch.",
   },
   features: {
-    eyebrow: "Section 04 — What the E-POD Comes With",
+    eyebrow: "Section 06 — What the E-POD Comes With",
     headline: "EVERYTHING A CAR GIVES YOU. NONE OF THE TRAFFIC.",
-    sub: "Fully enclosed, air-conditioned, airbag-protected, and autonomous-ready—at 120 km/hr and 200 km per charge.",
+    /* The callouts below carry the feature list, so this line does not
+       enumerate them a second time. */
+    sub: "Each of these is measured on the prototypes or targeted on the production spec — nothing here is a promise for later.",
   },
   build: {
-    eyebrow: "Section 05 — Building the E-POD",
+    eyebrow: "Section 07 — Building the E-POD",
     headline: "NOT A RENDER. ALREADY IN STEEL.",
     sub: "From 3D-printed scale models to a welded tubular chassis and body shell—built in our Chennai workshop.",
   },
   fleet: {
-    eyebrow: "Section 06 — B2B Fleet Solutions",
+    eyebrow: "Section 08 — B2B Fleet Solutions",
     headline: "ONE 800 MM PLATFORM. TWO REVENUE ENGINES.",
     sub: "Swap the rear cabin for a 600 L climate-controlled cargo bay, and the same crab-walking chassis unlocks India's last-mile fleet market.",
   },
   market: {
-    eyebrow: "Section 07 — The Market",
+    eyebrow: "Section 09 — The Market",
     headline: "230–250 MILLION RIDERS READY TO UPGRADE.",
-    sub: "India: 21.7M two-wheelers a year · 1.47M of them electric · our Year-5 target: 25,000 units, with EBITDA break-even further out at 120,000–180,000 units a year in Year 8–10, after this round and the Series B it unlocks.",
+    /*
+     * No lede here: the market's own numbers (21.7M, 1.47M, the ₹14,700 Cr
+     * segment) live in the TAM/SAM/SOM cards below, and the volume targets
+     * live in the go-to-market section of the data room. Repeating them in
+     * a sentence said the same thing twice on two screens.
+     */
   },
   customers: {
-    eyebrow: "Section 07 — The Customers · continued",
+    eyebrow: "Section 09 — The Customers · continued",
     headline: "Target customers.",
   },
   press: {
-    eyebrow: "Section 08 — In The News",
+    eyebrow: "Section 10 — In The News",
     headline: "THE PRESS NOTICED. THE BUILDERS DELIVER.",
-    sub: "10 national and regional features before launch—backed by 15+ years of automotive engineering across India's leading two-wheeler, commercial-vehicle and consumer-electronics programmes.",
+    /* The founders' 15+ years of experience is stated once, on the team
+       screen that introduces them — not repeated here. */
+    sub: "10 national and regional features — on a vehicle that has not shipped a single unit yet.",
   },
   team: {
-    eyebrow: "Section 08 — The Forces · continued",
+    eyebrow: "Section 11 — The Forces · continued",
     headline: "THE TEAM BRINGING THE E-POD ALIVE.",
   },
-  traction: {
-    eyebrow: "Section 08 — The Forces · continued",
-    headline: "SIGNED. AND IN THE ROOM.",
-    sub: "One anchor agreement signed, one live discussion running. Both point at the same thing: institutions want an enclosed, climate-controlled commuter they can put on the road today.",
-  },
   fuel: {
-    eyebrow: "Section 09 — The Fuel",
+    eyebrow: "Section 12 — The Fuel",
     headline: "BACK THE NEW CLASS.",
     sub: "Raising ₹7 Cr Pre-Seed at ₹75 Cr valuation to take our prototype through testing and approval—and bring the e-POD to the road.",
   },

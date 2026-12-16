@@ -43,7 +43,7 @@ export const prototypeBuilds = [
 export const vehicleSpecs = [
   { spec: "Top speed", value: "120 km/hr" },
   { spec: "Range", value: "200 km" },
-  { spec: "Battery", value: "8.5 kWh" },
+  { spec: "Battery", value: "10 kWh" },
   { spec: "Pod weight", value: "200 kg" },
   { spec: "Charging time", value: "15 mins (0%–100% in 1.5 hrs)" },
   { spec: "Steer-by-wire", value: "Yes — granted patent" },
@@ -64,142 +64,8 @@ export const valueProposition = [
 
 // ---------- Topic validation — unsolicited inbound proof ----------
 //
-// Real reactions to the public launch, captured as screenshots. The two
-// inbound-email screenshots are published with the sender's address blurred;
-// the recipient line and message body are left intact so the message reads
-// as a genuine enquiry. Nothing here is written copy — each tile is a
-// screenshot of a real post or a real email.
-
-export interface ValidationTile {
-  src: string;
-  alt: string;
-  /** Which of the two collage groups this tile belongs to. */
-  group: "social" | "email";
-  /**
-   * Intrinsic width / height of the source screenshot. The collage uses this
-   * to reserve the exact space each tile will occupy before the image
-   * loads, so the layout never jumps and the masonry can be balanced
-   * without measuring anything on screen.
-   */
-  ratio: number;
-  /**
-   * When true the tile is laid out on its own full-width row instead of
-   * inside a masonry column.
-   *
-   * A very wide screenshot (a long LinkedIn comment) cannot be read inside
-   * a narrow masonry column: the box height works out to a few dozen pixels
-   * and the text shrinks to an illegible strip. Giving those tiles the full
-   * width of the collage lets the image render at close to its natural size.
-   */
-  wide?: boolean;
-}
-
-export const validationTiles: ValidationTile[] = [
-  {
-    src: "/assets/validation/linkedin-1.png",
-    alt: "LinkedIn comment describing the enclosed electric two-wheeler as a game-changer for city commuting",
-    group: "social",
-    ratio: 4.5245,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-2.png",
-    alt: "LinkedIn comment congratulating the team",
-    group: "social",
-    ratio: 5.0000,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-3.png",
-    alt: "LinkedIn comment encouraging the team to take the vehicle to the MVP and production, and asking for a roof for heat, sun and dust protection",
-    group: "social",
-    ratio: 2.4695,
-  },
-  {
-    src: "/assets/validation/linkedin-4.png",
-    alt: "LinkedIn comment on the e-POD challenging the assumption that urban mobility must choose between two-wheeler agility and four-wheeler protection",
-    group: "social",
-    ratio: 2.1474,
-  },
-  {
-    src: "/assets/validation/linkedin-5.png",
-    alt: "LinkedIn comment saying the product is great",
-    group: "social",
-    ratio: 5.5043,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-6.png",
-    alt: "LinkedIn comment noting price is key and that Europe and cold-winter countries need the product",
-    group: "social",
-    ratio: 3.7049,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-7.png",
-    alt: "LinkedIn comment saying the next generation will love this product",
-    group: "social",
-    ratio: 4.5855,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-8.png",
-    alt: "LinkedIn comment saying the vehicle helps with traffic congestion and pollution, and calling it a great innovation",
-    group: "social",
-    ratio: 1.4591,
-  },
-  {
-    src: "/assets/validation/linkedin-10.png",
-    alt: "LinkedIn comments with a mix of reactions, one calling the product much needed and a Gr8 news, one calling it a nice concept, and one calling it amazing for police patrol, delivery professionals and micro ambulance use cases",
-    group: "social",
-    ratio: 1.2443,
-  },
-  {
-    src: "/assets/validation/linkedin-12.png",
-    alt: "LinkedIn comments reacting to the launch with hearts and the word amazing",
-    group: "social",
-    ratio: 1.5090,
-  },
-  {
-    src: "/assets/validation/linkedin-13.png",
-    alt: "LinkedIn comment saying offering the battery as a service instead of bundling it into the sticker price is what actually gets the on-road cost down to something a daily commuter will consider",
-    group: "social",
-    ratio: 4.7647,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-14.png",
-    alt: "LinkedIn comment saying the team was expected to build something like this ten years back and is finally doing it, and that if it works well the markets of Bangalore, Mumbai, Delhi and Chennai are wide open",
-    group: "social",
-    ratio: 8.9189,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/linkedin-15.png",
-    alt: "LinkedIn comment saying they would really like to buy the vehicle",
-    group: "social",
-    ratio: 1.6667,
-  },
-  {
-    src: "/assets/validation/linkedin-16.png",
-    alt: "LinkedIn comment saying it is great to see someone attempting to solve this problem in India",
-    group: "social",
-    ratio: 5.4098,
-    wide: true,
-  },
-  {
-    src: "/assets/validation/mail-10.png",
-    alt: "Inbound email congratulating the team on the product and looking forward to the launch, with the sender's address blurred",
-    group: "email",
-    ratio: 1.9767,
-  },
-  {
-    src: "/assets/validation/mail-9.png",
-    alt: "Inbound email from an industry reader who saw the vision and wants to be on the line for a collaboration, with the sender's address blurred",
-    group: "email",
-    ratio: 2.3325,
-  },
-];
+// The validation screenshots now live in `jedlikData.ts`: the brief deck
+// leads with the same proof, so the wall is shared between the two decks.
 
 // ---------- Section 05 — Business model canvas ----------
 
@@ -318,33 +184,22 @@ export const revenueStreams: RevenueStream[] = [
 // ---------- Section 07 — Unit economics ----------
 
 export const unitEconomics = {
-  bomTotal: "₹5.79 L",
-  sellPrice: "₹3.00 L",
-  grossMargin: "15.3%",
-  headline:
-    "BOM ₹5.79 L, gross margin 15.3%, final cost ₹3.00 L per vehicle.",
-  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens as tooling and sub-assembly costs come down. Today's 15.3% sits inside the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs, and the mature target of 20–25% matches the gross margins of scaled Indian electric-two-wheeler manufacturers.",
+  bomTotal: "₹1.2 L",
+  sellPrice: "₹2.5 L",
+  grossMargin: "52%",
+  note: "The final cost is the price a customer pays for a built vehicle. Gross margin is what is left after BOM at current pricing, and it widens further as tooling and sub-assembly costs come down. At a ₹1.2 L BOM against a ₹2.5 L vehicle, that is ₹1.30 L a vehicle — a 52% gross margin, against the 12–18% band Bernstein estimates for established Indian electric-two-wheeler programs. The margin sits above that band because the e-POD is assembled in our own factory on integrated, in-house components rather than sourced as a finished unit.",
 };
-
-export const productionPlan = [
-  { label: "Output", value: "80 vehicles per month — 4 per day" },
-  { label: "Team", value: "60 staff" },
-  { label: "Cities", value: "Chennai, Bengaluru, Mumbai" },
-  { label: "Capacity", value: "Factory garage holds 900 vehicles" },
-  { label: "Fabrication", value: "Outsourced to Sriperumbudur, Hosur and Oragadam" },
-];
 
 // ---------- Section 08 — Manufacturing ----------
 
 export const darkFactory = {
   headline: "Dark factory — 1,000 units a year",
-  sub: "Right-sized cobot automation, a 202-minute takt and CKD assembly.",
   capex: "₹25 Cr",
   staff: "7",
   labourSaving: "₹6–9 Cr/yr",
   payback: "4–6 years",
   takt: "202 min",
-  output: "3.3 vehicles/day",
+  output: "3 vehicles/day",
   days: "300 days/year",
   oee: "70% OEE",
   roi: "22 systems including 6 cobots run the line with 7 people on the floor.",
@@ -366,13 +221,14 @@ export const goToMarket = [
   {
     stage: "Partnership",
     scale: "Delivery-service partnerships",
-    detail: "Fleet channel · direct sales · 25,000 units by Year 5",
+    /* The Year-5 volume is stated once, in the stage above it. */
+    detail: "Fleet channel · direct sales",
   },
   {
     stage: "Break-even",
     scale: "120,000–180,000 units / year",
     detail:
-      "₹2.5–3.5 lakh price · Year 8–10 · 120,000 units/yr at break-even · 180,000–240,000 units/yr at full scale (300,000 full)",
+      "₹2.5 lakh a vehicle · Year 8–10 · 52% gross margin is ₹1.30 L a vehicle, so 120,000 units a year is ₹156 Cr of gross profit against a ₹25 Cr factory",
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ValidationTile } from "@/data/detailData";
+import type { ValidationTile } from "@/data/jedlikData";
 
 /**
  * ValidationCollage — the wall of real reactions under "Validation".
@@ -32,13 +32,20 @@ const GAP = 10;
 
 export default function ValidationCollage({
   tiles,
+  columns = "columns-2 md:columns-3 lg:columns-4",
 }: {
   tiles: ValidationTile[];
+  /**
+   * The responsive column count. The data room shows the whole wall in
+   * four columns; the brief deck carries a handful of tiles and needs
+   * wider columns for the comment text to stay readable.
+   */
+  columns?: string;
 }) {
   return (
     <div
       id="validation-collage"
-      className="w-full columns-2 md:columns-3 lg:columns-4"
+      className={`w-full ${columns}`}
       style={{
         // CSS multi-column masonry: tiles of differing heights flow down one
         // column then into the next, packing into a tight collage. The column

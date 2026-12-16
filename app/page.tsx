@@ -2,6 +2,8 @@ import Nav from "@/components/Nav";
 import ScrollReveal from "@/components/ScrollReveal";
 import DeckShell from "@/components/DeckShell";
 import Hero from "@/components/Hero";
+import Traction from "@/components/Traction";
+import Validation from "@/components/Validation";
 import QuadrantChart from "@/components/QuadrantChart";
 import SteerByWire from "@/components/SteerByWire";
 import ProductReveal from "@/components/ProductReveal";
@@ -11,7 +13,6 @@ import MarketSize from "@/components/MarketSize";
 import Personas from "@/components/Personas";
 import MediaCoverage from "@/components/MediaCoverage";
 import TeamForces from "@/components/TeamForces";
-import Traction from "@/components/Traction";
 import RoadmapScrolly from "@/components/RoadmapScrolly";
 import Feedback from "@/components/Feedback";
 import Footer from "@/components/Footer";
@@ -27,17 +28,22 @@ export default function Home() {
           is exactly one screen tall and its content is scaled to fit, so
           the whole deck is read one page at a time.
 
-          Narrative order (01-09):
+          Narrative order (01-12):
             01 Hero + The Unveil          Hero
-            02 The Map                    QuadrantChart
-            03 The Trick                  SteerByWire
-            04 What the E-POD Comes With  ProductReveal
-            05 Building the E-POD         BuildingEPod
-            06 B2B Fleet Solutions        B2BFleet
-            07 Market + Target Customers  MarketSize, Personas
-            08 In The News + The Forces   MediaCoverage, TeamForces
-            08 The Forces - Traction      Traction
-            09 The Fuel + Your Verdict    RoadmapScrolly, Feedback */}
+            02 Traction                   Traction
+            03 Validation                 Validation
+            04 The Map                    QuadrantChart
+            05 The Trick                  SteerByWire
+            06 What the E-POD Comes With  ProductReveal
+            07 Building the E-POD         BuildingEPod
+            08 B2B Fleet Solutions        B2BFleet
+            09 Market + Target Customers  MarketSize, Personas
+            10 In The News + The Forces   MediaCoverage, TeamForces
+            12 The Fuel + Your Verdict    RoadmapScrolly, Feedback
+
+          Traction and validation lead the deck: a reader meets the
+          signed institution and the market's own reaction before they
+          meet the argument for the vehicle. */}
       <DeckShell
         title="Jedlik Motors — Brief"
         sectionSelector=".deck-shell > section"
@@ -45,6 +51,8 @@ export default function Home() {
         extraFitSelector="#site-footer"
       >
         <Hero />
+        <Traction />
+        <Validation />
         <QuadrantChart />
         <SteerByWire />
         <ProductReveal />
@@ -54,7 +62,6 @@ export default function Home() {
         <Personas />
         <MediaCoverage />
         <TeamForces />
-        <Traction />
         <RoadmapScrolly />
         <Feedback />
       </DeckShell>
