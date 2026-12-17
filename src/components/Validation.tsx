@@ -5,16 +5,24 @@ import { sectionCopy, validationHighlights } from "@/data/jedlikData";
 import ValidationCollage from "@/components/charts/ValidationCollage";
 
 /**
- * Section 03 — Validation, on the brief deck.
+ * Section 05 — Validation, on the brief deck.
  *
  * The proof used to live only in the data room, one click away. The
  * founder's call was to bring it to the front, right after the traction
  * screen, so a reader meets the evidence before they meet the argument.
  *
- * The data room still carries the full wall of sixteen screenshots; this
- * screen carries the handful that make the case — a pre-order, a call to
- * production, the two inbound emails — in three columns so each one is
- * still readable inside a single screen.
+ * This screen carries eight of the sixteen captured reactions — the ones
+ * that make the case: a call to take the vehicle to production, the
+ * challenge to the "two-wheeler or four-wheeler" compromise, the traffic
+ * and pollution note, the launch reactions, the buyer intent, and the two
+ * inbound emails. Three columns on a desktop, so each one is still
+ * readable inside a single screen.
+ *
+ * The other eight screenshots are wide strips — a long LinkedIn comment
+ * cropped to four or five times the width of its height. Inside a narrow
+ * column those render as a smear of unreadable text a few dozen pixels
+ * high, which is not a proof point; they are held in the data file and
+ * left out of the wall rather than shown badly.
  *
  * Two things this section must not do:
  *
@@ -52,7 +60,7 @@ export default function Validation() {
         >
           <ValidationCollage
             tiles={validationHighlights}
-            columns="columns-2 md:columns-3"
+            columns="columns-1 sm:columns-2 md:columns-3"
           />
         </motion.div>
       </div>

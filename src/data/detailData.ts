@@ -65,7 +65,7 @@ export const valueProposition = [
 // ---------- Topic validation — unsolicited inbound proof ----------
 //
 // The validation screenshots now live in `jedlikData.ts`: the brief deck
-// leads with the same proof, so the wall is shared between the two decks.
+// carries the wall, and the data room has no section of its own.
 
 // ---------- Section 05 — Business model canvas ----------
 

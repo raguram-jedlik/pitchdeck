@@ -35,18 +35,47 @@ const SHORT_LABELS: Record<string, string> = {
 };
 
 /**
- * Rough advance width of the bold display face at the label size.
+ * Advance width of every glyph the wheel can draw, in em.
  *
- * The display face is a wide grotesque, so the average glyph is close
- * to 0.62em. Measuring with a canvas would be exact but the SVG has to
- * stay deterministic for server rendering, and this estimate is
- * deliberately conservative so text errs on the side of fitting.
+ * These are MEASURED, not estimated. The wheel used to assume a flat
+ * 0.62em per character, which is far wider than the real face: it
+ * over-estimated "activities" by about 60%, so the wrapper believed the
+ * word could not fit inside its circle and broke it mid-word —
+ * "activitie" / "s", and "propositi" / "on" for "proposition". A
+ * hyphen-free word split across two lines reads as a typo.
+ *
+ * The table was measured off the loaded font with
+ * `scripts/measure-glyphs.js`, which sums the same per-character
+ * advances against a canvas and reports the difference. Every entry is
+ * a slight OVER-estimate of the painted width (kerning pairs the
+ * canvas applies but the sum does not), so a line that measures as
+ * fitting here really does fit.
+ *
+ * A static table rather than a live canvas measurement, because the SVG
+ * has to render identically on the server and in the browser.
  */
-const CHAR_W = LABEL_FONT_SIZE * 0.62;
+const GLYPH_EM: Record<string, number> = {
+  " ": 0.254, A: 0.634, B: 0.664, C: 0.644, D: 0.666, E: 0.554,
+  F: 0.534, G: 0.662, H: 0.656, I: 0.264, J: 0.61, K: 0.626,
+  L: 0.542, M: 0.882, N: 0.67, O: 0.676, P: 0.604, Q: 0.676,
+  R: 0.632, S: 0.606, T: 0.588, U: 0.672, V: 0.618, W: 0.898,
+  X: 0.644, Y: 0.624, Z: 0.576, a: 0.578, b: 0.638, c: 0.586,
+  d: 0.638, e: 0.577, f: 0.436, g: 0.638, h: 0.616, i: 0.266,
+  j: 0.268, k: 0.564, l: 0.266, m: 0.854, n: 0.616, o: 0.612,
+  p: 0.638, q: 0.638, r: 0.396, s: 0.524, t: 0.456, u: 0.616,
+  v: 0.548, w: 0.784, x: 0.592, y: 0.616, z: 0.518, "&": 0.591,
+  ".": 0.298, ",": 0.294, "-": 0.432, "'": 0.294, "(": 0.398,
+  ")": 0.39, "/": 0.388,
+};
+
+/** Advance width of a character the table does not know, in em. */
+const UNKNOWN_GLYPH_EM = 0.6;
 
 /** Width of a line of text in viewBox units. */
 function measureText(line: string): number {
-  return line.length * CHAR_W;
+  let em = 0;
+  for (const ch of line) em += GLYPH_EM[ch] ?? UNKNOWN_GLYPH_EM;
+  return em * LABEL_FONT_SIZE;
 }
 
 /**
@@ -123,14 +152,32 @@ export function CanvasWheel({
   };
 
   /**
+   * The width a line may occupy, given how many lines the stack has.
+   *
+   * The lines are centred on the circle's centre, so line `i` of an
+   * `n`-line stack sits at a vertical offset of
+   * `(i - (n - 1) / 2) * LABEL_LINE_HEIGHT` from it. The chord of the
+   * circle is widest through the middle and narrows towards the top
+   * and bottom, so the OUTER lines of a tall stack get less room than
+   * the middle one.
+   *
+   * This matters: a single global budget taken at the worst-case
+   * offset holds every line to the narrowest chord, which leaves the
+   * middle line using only a fraction of the room it actually has.
+   */
+  const lineBudgets = (n: number): number[] =>
+    Array.from({ length: n }, (_, i) => {
+      const dy = (i - (n - 1) / 2) * LABEL_LINE_HEIGHT;
+      return chordWidth(dy);
+    });
+
+  /**
    * Split a block title into lines that genuinely fit inside the circle.
    *
-   * The previous version wrapped on a character count alone, which let
-   * lines like "relationships" (14 characters) run well past the circle
-   * edge. Instead we measure each candidate line against the chord
-   * available at that line's own vertical offset, so a line near the
-   * top or bottom of the block is held to a narrower width than one
-   * running through the middle.
+   * Each candidate line is measured against the chord available at that
+   * line's own vertical offset, so a line near the top or bottom of the
+   * block is held to a narrower width than one running through the
+   * middle.
    *
    * Words are never broken across lines. A title that cannot be laid
    * out on word boundaries at a readable size uses the short form in
@@ -141,29 +188,43 @@ export function CanvasWheel({
     const label = SHORT_LABELS[title] ?? title;
     const words = label.split(" ");
 
-    // Width allowed for the widest line, at the vertical offset the
-    // first line will actually sit at. The centre line has the most
-    // room, and later lines sit further down where the chord narrows.
-    const firstDy = -((MAX_LINES - 1) * LABEL_LINE_HEIGHT) / 2;
-    const budget = Math.min(chordWidth(firstDy), chordWidth(0));
+    /*
+     * Try the shortest stack first: one line leaves the text on the
+     * circle's centre line, where the chord is widest, and every extra
+     * line pushes the outer lines further from it. Each attempt lays
+     * the words out greedily against the per-line budgets for that
+     * stack height, and is accepted only if every word is placed.
+     */
+    for (let n = 1; n <= MAX_LINES; n++) {
+      const budgets = lineBudgets(n);
+      const lines: string[] = [];
+      let placed = 0;
 
-    const lines: string[] = [];
-    let current = "";
-    for (const w of words) {
-      const candidate = current ? `${current} ${w}` : w;
-      if (current && measureText(candidate) > budget) {
+      for (let li = 0; li < n; li++) {
+        let current = "";
+        while (placed < words.length) {
+          const candidate = current ? `${current} ${words[placed]}` : words[placed];
+          if (measureText(candidate) > budgets[li]) break;
+          current = candidate;
+          placed++;
+        }
+        // No word at all fits on this line: this stack height is too
+        // small for the title.
+        if (!current) break;
         lines.push(current);
-        current = w;
-      } else {
-        current = candidate;
       }
-    }
-    if (current) lines.push(current);
 
-    // A single word too wide to sit on one line is the only case where
-    // characters are broken, and only as a last resort.
-    return lines.flatMap((l) =>
-      measureText(l) > budget ? splitWord(l, budget) : [l]
+      if (placed === words.length) return lines;
+    }
+
+    /*
+     * Nothing fits on word boundaries — a single word is wider than
+     * the circle. Breaking the characters is a last resort, but a
+     * smeared label is worse than a broken one.
+     */
+    const tightest = Math.min(...lineBudgets(MAX_LINES));
+    return words.flatMap((w) =>
+      measureText(w) > tightest ? splitWord(w, tightest) : [w]
     );
   };
 

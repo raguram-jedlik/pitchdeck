@@ -28,8 +28,8 @@ export default function Home() {
           is exactly one screen tall and its content is scaled to fit, so
           the whole deck is read one page at a time.
 
-          Narrative order (01-12):
-            01 Hero + The Unveil          Hero
+          Narrative order (01-11):
+            01 Hero                       Hero
             02 The Map                    QuadrantChart
             03 The Trick                  SteerByWire
             04 Traction                   Traction
@@ -39,7 +39,7 @@ export default function Home() {
             08 B2B Fleet Solutions        B2BFleet
             09 Market + Target Customers  MarketSize, Personas
             10 In The News + The Forces   MediaCoverage, TeamForces
-            12 The Fuel + Your Verdict    RoadmapScrolly, Feedback
+            11 The Fuel + Your Verdict    RoadmapScrolly, Feedback
 
           The deck now opens with the vehicle and what makes it work —
           the map and the trick — and brings the proof in behind them:

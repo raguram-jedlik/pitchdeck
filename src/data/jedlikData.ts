@@ -429,7 +429,7 @@ export const productSpecs = {
   blurImage: "/assets/epod-blur.jpg",
 };
 
-// ---------- Section 07: B2B Fleet Solutions ----------
+// ---------- Section 08: B2B Fleet Solutions ----------
 // Carried over from the "B2B Deck" — the fleet-operator facing cut of the
 // pitch. This section is deliberately the product story only: the vehicle
 // picture and the features a fleet operator buys. No cost-per-km tables,
@@ -789,7 +789,7 @@ export const close = {
   tail: "from here.",
 };
 
-// ---------- Section 12: Media Coverage ----------
+// ---------- Section 10: Media Coverage ----------
 export interface MediaCoverageItem {
   outlet: string
   title: string
@@ -888,9 +888,9 @@ export const mediaCoverage: MediaCoverageItem[] = [
   },
 ]
 
-// ---------- Section 13: Feedback ----------
+// ---------- Section 11: Feedback ----------
 export const feedbackCopy = {
-  eyebrow: "Section 12 — Your Verdict · continued",
+  eyebrow: "Section 11 — Your Verdict · continued",
   heading: "Did this land for you?",
   sub: "One click. We read every response.",
   voteUp: "Yes, I'm interested",
@@ -1013,11 +1013,17 @@ export const sectionCopy = {
     sub: "10 national and regional features — on a vehicle that has not shipped a single unit yet.",
   },
   team: {
-    eyebrow: "Section 11 — The Forces · continued",
+    /*
+     * The press wall above is Section 10; the team is the second half of
+     * it. This is the same "one section, two screens" pattern the market
+     * (09 / 09 continued) and the closing verdict (11 / 11 continued)
+     * use, and it keeps the deck's numbering gapless.
+     */
+    eyebrow: "Section 10 — The Forces · continued",
     headline: "THE TEAM BRINGING THE E-POD ALIVE.",
   },
   fuel: {
-    eyebrow: "Section 12 — The Fuel",
+    eyebrow: "Section 11 — The Fuel",
     headline: "BACK THE NEW CLASS.",
     sub: "Raising ₹7 Cr Pre-Seed at ₹75 Cr valuation to take our prototype through testing and approval—and bring the e-POD to the road.",
   },

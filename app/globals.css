@@ -284,14 +284,26 @@ hr.rule {
   border-radius: 9999px;
 }
 
-/* The eyebrow / section-label style — uppercase, tight tracking, small. */
-.eyebrow {
-  font-family: var(--font-body), system-ui, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: #6b6b6b;
+/*
+ * The eyebrow / section-label style — uppercase, tight tracking, small.
+ *
+ * It lives in the `components` layer so a Tailwind colour utility on the
+ * same element wins. Written as a plain rule it sat after
+ * `@tailwind utilities` in source order, and with the same specificity
+ * (one class) the later rule wins — so `eyebrow text-paper/60` on a dark
+ * panel stayed grey-on-grey, and `eyebrow text-ink/60` stayed muted.
+ * In the cascade, `utilities` is declared after `components`, so the
+ * layer order does what the source order could not.
+ */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-body), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #6b6b6b;
+  }
 }
 
 /*
@@ -1045,10 +1057,42 @@ html:has(.deck-shell):has(.deck-detail) .deck-snap-target {
 /*
  * The scaled content. `transform-origin: top center` keeps the content
  * centred horizontally and pinned to the top of the frame.
+ *
+ * `min-width: 0` is load-bearing on a phone.
+ *
+ * Where a section is vertically centred, the frame is a flex column and
+ * this is its flex item. A flex item's default `min-width: auto` is its
+ * MIN-CONTENT width, so a single wide child — the build-photo marquee,
+ * whose track is one straight 12,000px row — inflates the whole item
+ * to that width. The section then lays its text out 1,180px wide inside
+ * a 342px column, and the paragraph is cut off mid-word at the right
+ * edge of the screen.
+ *
+ * Setting the minimum to zero lets the item shrink to the column and
+ * lets the marquee's own `overflow-hidden` wrapper do the clipping, which
+ * is what it is for.
+ *
+ * `width: 100%` is the second half of the same fix, and `min-width: 0`
+ * alone does not finish the job. This element sits in a COLUMN flex
+ * frame, so its width is a CROSS-axis size, and a cross-axis size is
+ * never clamped by `min-width` — the automatic minimum only governs the
+ * main axis. With the cross-axis margins (`mx-auto`) the item falls back
+ * to a shrink-to-fit width, whose floor is the min-content width of its
+ * widest child: 12,000px of marquee. `min-width: 0` therefore changed
+ * nothing, and the inner stayed at its `max-w-deck` cap of 1,180px
+ * inside a 342px column.
+ *
+ * `width: 100%` makes the width a definite percentage of the frame
+ * instead of a shrink-to-fit guess. The element keeps its `max-w-deck`
+ * cap, so on a desktop the frame is 1,440px wide, the inner is capped at
+ * 1,180px and stays centred by its auto margins; on a phone the frame is
+ * 342px and the inner is 342px, and the marquee clips to it.
  */
 .snap-fit-inner {
   transform-origin: top center;
   will-change: scale;
+  min-width: 0;
+  width: 100%;
 }
 
 /*

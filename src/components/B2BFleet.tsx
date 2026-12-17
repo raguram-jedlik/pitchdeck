@@ -10,7 +10,7 @@ import {
 } from "@/data/jedlikData";
 
 /**
- * Section 07 — the B2B fleet cut.
+ * Section 08 — the B2B fleet cut.
  *
  * The brief deck is written for investors. This section is the product
  * story only: the vehicle picture from the B2B Deck and the features a

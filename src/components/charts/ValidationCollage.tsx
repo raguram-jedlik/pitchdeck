@@ -36,9 +36,10 @@ export default function ValidationCollage({
 }: {
   tiles: ValidationTile[];
   /**
-   * The responsive column count. The data room shows the whole wall in
-   * four columns; the brief deck carries a handful of tiles and needs
-   * wider columns for the comment text to stay readable.
+   * The responsive column count. The brief deck's validation screen steps
+   * from one column on a phone to three on a desktop: the comment text
+   * has to stay readable, so the columns get wider as the viewport does,
+   * not narrower.
    */
   columns?: string;
 }) {

@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { mediaCoverage, sectionCopy, type MediaCoverageItem } from "@/data/jedlikData";
 
 /**
- * Section 12 — the press wall: every article, podcast and community feature
+ * Section 10 — the press wall: every article, podcast and community feature
  * the e-POD has earned so far, carried over from the jedlik-tron-drive
  * website's Media Coverage page. Sits just before the closing verdict
  * section so the deck ends on proof, then the ask.

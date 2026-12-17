@@ -4,7 +4,7 @@
   "9": "Anna Incubator (SVG wordmark)",
   "10": "detail/page.tsx",
   "11": "Team Section",
-  "12": "puppeteer-core",
+  "12": "optimize-pdf.js",
   "14": "package.json",
   "15": "Feedback.tsx",
   "17": "compilerOptions",
@@ -23,7 +23,11 @@
   "31": "e-Pod Reveal Frame (dark/blank)",
   "32": "Needs Section",
   "33": "National Startup Mentorship Programme (MAARG)",
-  "34": "dependencies",
-  "35": "scripts",
-  "51": "tailwindcss"
+  "34": "ref_fs",
+  "35": "ref_path",
+  "51": "puppeteer-core",
+  "52": "diag-hero.js",
+  "53": "shot.js",
+  "54": "shot-section.js",
+  "55": "shots.js"
 }

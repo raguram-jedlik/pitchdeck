@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { tractionSignals, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 02 — Traction, as its own section, right after the cover.
+ * Section 04 — Traction, its own section, behind the vehicle.
  *
  * Traction used to sit at the bottom of the team section, which buried it:
  * the anchor deal (an LOI with Anna University) is one of the strongest

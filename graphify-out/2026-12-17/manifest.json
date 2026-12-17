@@ -1,0 +1,1070 @@
+{
+  "next.config.js": {
+    "mtime": 1796881571.7595994,
+    "seen": 1797432181.0454102,
+    "ast_hash": "95c2037e635eba44b75c1b02e525f71f",
+    "semantic_hash": ""
+  },
+  "next-env.d.ts": {
+    "mtime": 1786015399.9043489,
+    "seen": 1797432181.045409,
+    "ast_hash": "b5ed9dd8b4c5ba8e5ab8e6a379c15838",
+    "semantic_hash": ""
+  },
+  "tailwind.config.ts": {
+    "mtime": 1796881571.8054712,
+    "seen": 1797432181.045465,
+    "ast_hash": "c5b4b2504d4d582e5dbc26672dde2713",
+    "semantic_hash": ""
+  },
+  "postcss.config.js": {
+    "mtime": 1786015399.9065857,
+    "seen": 1797432181.045412,
+    "ast_hash": "8640f9b2e6475cc3f5b1ff4548925765",
+    "semantic_hash": ""
+  },
+  "app/layout.tsx": {
+    "mtime": 1797438207.6512818,
+    "seen": 1797438612.90293,
+    "ast_hash": "9edb5835cddfc34ce57ebeb3997db0d3",
+    "semantic_hash": ""
+  },
+  "app/page.tsx": {
+    "mtime": 1797439239.1455781,
+    "seen": 1797439394.12384,
+    "ast_hash": "00904ec05682932e3e405ab9fb365426",
+    "semantic_hash": ""
+  },
+  "src/components/Hero.tsx": {
+    "mtime": 1797438420.775438,
+    "seen": 1797438612.902949,
+    "ast_hash": "776f010ba7c2188e8fc396866dd65d1a",
+    "semantic_hash": ""
+  },
+  "src/components/Nav.tsx": {
+    "mtime": 1797435492.669748,
+    "seen": 1797436014.96822,
+    "ast_hash": "cdf33432dc030fdd9d6572a433a72ddd",
+    "semantic_hash": ""
+  },
+  "src/components/TeamForces.tsx": {
+    "mtime": 1797428275.220461,
+    "seen": 1797432181.045453,
+    "ast_hash": "8be63349a2a6e81a874077958d2a0ebc",
+    "semantic_hash": ""
+  },
+  "src/components/Personas.tsx": {
+    "mtime": 1797428275.2196715,
+    "seen": 1797432181.045433,
+    "ast_hash": "db9e7b8b33fa8bbe6dff82de53fcadef",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.tsx": {
+    "mtime": 1797428275.2187307,
+    "seen": 1797432181.045426,
+    "ast_hash": "a8f327df484965f8e2d18279e4ae220a",
+    "semantic_hash": ""
+  },
+  "src/components/QuadrantChart.tsx": {
+    "mtime": 1797428275.2199838,
+    "seen": 1797432181.045435,
+    "ast_hash": "70c0e8d12d99cd5c90f38a37a772437c",
+    "semantic_hash": ""
+  },
+  "src/components/ProductReveal.tsx": {
+    "mtime": 1797428275.2197764,
+    "seen": 1797432181.045434,
+    "ast_hash": "92f73b2d379c028220be7247a63e68aa",
+    "semantic_hash": ""
+  },
+  "src/components/MarketSize.tsx": {
+    "mtime": 1797433165.7937884,
+    "seen": 1797433798.1833441,
+    "ast_hash": "47e3268003e587656eeda83d8aa7be64",
+    "semantic_hash": ""
+  },
+  "src/components/RoadmapScrolly.tsx": {
+    "mtime": 1797428275.2201722,
+    "seen": 1797432181.045449,
+    "ast_hash": "5e10ca1a27a60b458211db34880d2add",
+    "semantic_hash": ""
+  },
+  "src/components/SteerByWire.tsx": {
+    "mtime": 1797428275.2203515,
+    "seen": 1797432181.045452,
+    "ast_hash": "e28eb41e436b561b86b42023d59ca2cf",
+    "semantic_hash": ""
+  },
+  "src/data/jedlikData.ts": {
+    "mtime": 1797440050.3751795,
+    "seen": 1797440609.2889202,
+    "ast_hash": "ab75e6eb5f870e5bfbb699cbf682977d",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797428275.1911995,
+    "seen": 1797432181.045467,
+    "ast_hash": "7b49240212739dee3cb73751c99496d7",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md": {
+    "mtime": 1796881571.759244,
+    "seen": 1797432181.045469,
+    "ast_hash": "fc5ce52acaf1d3504b97822210a5c72a",
+    "semantic_hash": ""
+  },
+  "public/apple-touch-icon.png": {
+    "mtime": 1785933903.0706873,
+    "seen": 1797432181.045474,
+    "ast_hash": "e292c4fd09dc6552dcac3a51021f4b70",
+    "semantic_hash": ""
+  },
+  "public/assets/build-3.jpg": {
+    "mtime": 1785933903.0278053,
+    "seen": 1797432181.045483,
+    "ast_hash": "31442bd5f671e9ba1a3e7c2b006e3f34",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-lit-motors-c1.webp": {
+    "mtime": 1786020041.715779,
+    "seen": 1797432181.045517,
+    "ast_hash": "6e5d69bfb90dcf0e1fe45dd633776dae",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-reveal.jpg": {
+    "mtime": 1785933888.7341893,
+    "seen": 1797432181.045494,
+    "ast_hash": "cfebb1025da19e6ade7f624280ed0cff",
+    "semantic_hash": ""
+  },
+  "public/assets/build-2.jpg": {
+    "mtime": 1785933903.0221086,
+    "seen": 1797432181.045482,
+    "ast_hash": "7adbe273152bcc8c0604246ccc9a79b1",
+    "semantic_hash": ""
+  },
+  "public/assets/team-nishanthraj.jpg": {
+    "mtime": 1785933888.847753,
+    "seen": 1797432181.0455308,
+    "ast_hash": "2f45d5237551772cc97dd44c60fabbad",
+    "semantic_hash": ""
+  },
+  "public/assets/anna-incubator-uploaded.png": {
+    "mtime": 1786020743.7664554,
+    "seen": 1797432181.0454762,
+    "ast_hash": "7df6b23d7b7bcc4af39ea2ba2de04738",
+    "semantic_hash": ""
+  },
+  "public/assets/build-1.jpg": {
+    "mtime": 1785933902.9970946,
+    "seen": 1797432181.0454772,
+    "ast_hash": "a58b79bdd1916695e6d3cbd0141f67cb",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-sina-version-e.png": {
+    "mtime": 1785933888.913236,
+    "seen": 1797432181.0455208,
+    "ast_hash": "9bcd8d75cf0463c3ea861f62fc681109",
+    "semantic_hash": ""
+  },
+  "public/assets/build-5.jpg": {
+    "mtime": 1785933903.039386,
+    "seen": 1797432181.045485,
+    "ast_hash": "5474013484298ba7ddb4f815b546be25",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-blur.jpg": {
+    "mtime": 1785933888.7441168,
+    "seen": 1797432181.0454888,
+    "ast_hash": "43617c022a4031f432c418624a1b6926",
+    "semantic_hash": ""
+  },
+  "public/assets/team-srikanthan.jpg": {
+    "mtime": 1785933888.855336,
+    "seen": 1797432181.045533,
+    "ast_hash": "cfad13cde26adc06b24eb1aa29cdbc42",
+    "semantic_hash": ""
+  },
+  "public/assets/build-4.jpg": {
+    "mtime": 1785933903.0351734,
+    "seen": 1797432181.045484,
+    "ast_hash": "d6f9f2dff004a998c2573f98529f2a92",
+    "semantic_hash": ""
+  },
+  "public/assets/team-muthuram.jpg": {
+    "mtime": 1796881571.788705,
+    "seen": 1797432181.04553,
+    "ast_hash": "b4df0cf1de32f3891b4ca174c1bb494e",
+    "semantic_hash": ""
+  },
+  "public/assets/build-6.jpg": {
+    "mtime": 1785933903.047239,
+    "seen": 1797432181.045486,
+    "ast_hash": "f1aeccc0f271240e91829a633db74903",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-tshell-badboy.png": {
+    "mtime": 1785933888.898187,
+    "seen": 1797432181.045522,
+    "ast_hash": "3c1bdff4f4731d9fdf3e518aff5b5b18",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-wings-robin.webp": {
+    "mtime": 1786020054.5245132,
+    "seen": 1797432181.045524,
+    "ast_hash": "229fc1568bd4b94c66295c4507588072",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-gensol-ezio.webp": {
+    "mtime": 1786020037.9700804,
+    "seen": 1797432181.045516,
+    "ast_hash": "54c45ca9d064b0a56a6c588a54e5f6af",
+    "semantic_hash": ""
+  },
+  "public/assets/build-7.jpg": {
+    "mtime": 1785933903.0524669,
+    "seen": 1797432181.045486,
+    "ast_hash": "ac57d97eab8dec5e19e429307b02c2b7",
+    "semantic_hash": ""
+  },
+  "public/assets/world-map.svg": {
+    "mtime": 1786018443.8292034,
+    "seen": 1797432181.0455449,
+    "ast_hash": "ecf31683c22ca1f5b63931a1c913b611",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-wings-robin.png": {
+    "mtime": 1785933888.8935573,
+    "seen": 1797432181.045523,
+    "ast_hash": "9d80357c5c22a19dd3b3fb6ddf4b6aab",
+    "semantic_hash": ""
+  },
+  "public/assets/anna-incubator.svg": {
+    "mtime": 1786018485.7675877,
+    "seen": 1797432181.0454772,
+    "ast_hash": "78c8442319242113662eaad0b0aef26c",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-dark.svg": {
+    "mtime": 1786018485.766844,
+    "seen": 1797432181.0454981,
+    "ast_hash": "3c723e4b34cf14e406aa8fe6485c6b92",
+    "semantic_hash": ""
+  },
+  "public/assets/team-swathi.jpg": {
+    "mtime": 1785933888.8590171,
+    "seen": 1797432181.045534,
+    "ast_hash": "729efe479eef114495f8ca9611c55925",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-sina-version-e.webp": {
+    "mtime": 1786020048.1995475,
+    "seen": 1797432181.0455208,
+    "ast_hash": "3f2d25268d57addd2d884a65cd41543b",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-mg-comet.png": {
+    "mtime": 1785933888.872637,
+    "seen": 1797432181.0455182,
+    "ast_hash": "704544cd61c40676dd0a8cbaa2f51726",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-mark-dark.svg": {
+    "mtime": 1786018485.76742,
+    "seen": 1797432181.0454988,
+    "ast_hash": "a71a2fe810a9a52ca4e4e85d43c9f343",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-mark.svg": {
+    "mtime": 1786018485.7672327,
+    "seen": 1797432181.0454998,
+    "ast_hash": "cdcca360e1464fb862b0ed66348bf921",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-lit-motors-c1.png": {
+    "mtime": 1785933888.9058158,
+    "seen": 1797432181.045517,
+    "ast_hash": "74d3a0658ee3d33da310f1077a4d6b31",
+    "semantic_hash": ""
+  },
+  "public/assets/logo.png": {
+    "mtime": 1785933903.067108,
+    "seen": 1797432181.045502,
+    "ast_hash": "1991f9aeba5dd5fc165dd96db829e027",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-tshell-badboy.webp": {
+    "mtime": 1786020051.8483858,
+    "seen": 1797432181.045523,
+    "ast_hash": "1844b167fcf3e2c0a848fd36a34127d6",
+    "semantic_hash": ""
+  },
+  "public/assets/steer-by-wire.png": {
+    "mtime": 1785933888.78268,
+    "seen": 1797432181.045525,
+    "ast_hash": "c67bbcd99c82e128acfabf98cdf6550d",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-lockup.svg": {
+    "mtime": 1786018485.7669556,
+    "seen": 1797432181.0454988,
+    "ast_hash": "de4ab7579beabee2d7fc0fe27171f6f3",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-mg-comet.webp": {
+    "mtime": 1786020056.7644286,
+    "seen": 1797432181.045519,
+    "ast_hash": "65690401e27c781f6780f49af995b0e2",
+    "semantic_hash": ""
+  },
+  "public/assets/ground.jpg": {
+    "mtime": 1785933888.7535806,
+    "seen": 1797432181.045495,
+    "ast_hash": "3d0c92f24b9e19b2e3750febfd17e238",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-gensol-ezio.png": {
+    "mtime": 1785933888.887166,
+    "seen": 1797432181.045515,
+    "ast_hash": "e8eea074aa37a6ef21bca15315b5881a",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-uploaded.png": {
+    "mtime": 1786019631.6066484,
+    "seen": 1797432181.045501,
+    "ast_hash": "f39e27c48eab3db4f361de0a92940247",
+    "semantic_hash": ""
+  },
+  "public/assets/street-sketch.png": {
+    "mtime": 1785933888.7002907,
+    "seen": 1797432181.045525,
+    "ast_hash": "3334e3612eccb486aa717ac2f3d70357",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-silhouette.png": {
+    "mtime": 1786020094.3225398,
+    "seen": 1797432181.045495,
+    "ast_hash": "5513503c64d6478e4afa7232de0022ca",
+    "semantic_hash": ""
+  },
+  "public/assets/team-shankar.jpg": {
+    "mtime": 1786425712.4133816,
+    "seen": 1797432181.045532,
+    "ast_hash": "1cf7d5411cd15c534cdaf9dd10f0c537",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-pmv-ease.png": {
+    "mtime": 1785933888.8809159,
+    "seen": 1797432181.045519,
+    "ast_hash": "61972268671810791c7b6a9a3cfa9a5b",
+    "semantic_hash": ""
+  },
+  "public/assets/logo.svg": {
+    "mtime": 1786018485.7666953,
+    "seen": 1797432181.045502,
+    "ast_hash": "6662abf4f95f8fec68836d8f12847783",
+    "semantic_hash": ""
+  },
+  "public/assets/rival-pmv-ease.webp": {
+    "mtime": 1786020045.3121743,
+    "seen": 1797432181.0455198,
+    "ast_hash": "41017995d92539c1bdd235189834ad72",
+    "semantic_hash": ""
+  },
+  "public/assets/team-raguram.jpg": {
+    "mtime": 1785933888.8411512,
+    "seen": 1797432181.0455308,
+    "ast_hash": "7dc185c35e07f5e1a8aa380bb4e14f03",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters.png": {
+    "mtime": 1785933888.8256888,
+    "seen": 1797432181.045526,
+    "ast_hash": "18235142274e281b0f8ac646a8e1f917",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/weather.svg": {
+    "mtime": 1786018461.6226516,
+    "seen": 1797432181.045515,
+    "ast_hash": "671923ec2dba92ac2d56f138a2a2ae8a",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/maneuver.svg": {
+    "mtime": 1786018461.6232307,
+    "seen": 1797432181.045511,
+    "ast_hash": "9fa05d9c2dacdde289e3dd6fcbc8aeef",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/speed.svg": {
+    "mtime": 1786018461.622024,
+    "seen": 1797432181.045513,
+    "ast_hash": "2d9677eee3cf498f68a25020b7225351",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/dashboard.svg": {
+    "mtime": 1786018461.6223767,
+    "seen": 1797432181.045509,
+    "ast_hash": "448ce6b97f1080ea861f18069a4707eb",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/pickup.svg": {
+    "mtime": 1786018461.6229548,
+    "seen": 1797432181.045513,
+    "ast_hash": "b0ddad300b0e7d552a17464086c9a6f2",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/comfort.svg": {
+    "mtime": 1786018461.622223,
+    "seen": 1797432181.0455081,
+    "ast_hash": "9327707bcf941b84aad88345b93b3399",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/efficiency.svg": {
+    "mtime": 1786018461.622788,
+    "seen": 1797432181.0455098,
+    "ast_hash": "113af69db84f917f35a59e86c63dfff5",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/helmet.svg": {
+    "mtime": 1786018461.623102,
+    "seen": 1797432181.0455098,
+    "ast_hash": "8fd1a11e2d6b5c8f0f4a127dd7df4c79",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/storage.svg": {
+    "mtime": 1786018461.6225116,
+    "seen": 1797432181.0455139,
+    "ast_hash": "768d8649d3cf2bb20ccb24b181374a36",
+    "semantic_hash": ""
+  },
+  "public/assets/needs/parking.svg": {
+    "mtime": 1786018461.6233487,
+    "seen": 1797432181.045512,
+    "ast_hash": "c29bc42781dfd01f445cf481e4c92035",
+    "semantic_hash": ""
+  },
+  ".claude/launch.json": {
+    "mtime": 1786425712.3759139,
+    "seen": 1797432181.0453959,
+    "ast_hash": "73ffc29ae8d24c712aa141a398dea605",
+    "semantic_hash": ""
+  },
+  "app/api/feedback/route.ts": {
+    "mtime": 1786430798.8837235,
+    "seen": 1797432181.0454001,
+    "ast_hash": "5020b976c186b7d9b0f33f47e911888d",
+    "semantic_hash": ""
+  },
+  "app/detail/page.tsx": {
+    "mtime": 1797440029.4869287,
+    "seen": 1797440609.2888808,
+    "ast_hash": "14f874a6641391b12eb023ddcc8179c0",
+    "semantic_hash": ""
+  },
+  "app/globals.css": {
+    "mtime": 1797438148.0362039,
+    "seen": 1797438612.9029288,
+    "ast_hash": "d3c29e44f2b36c0fa9ffb8e8f7d0a5cf",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1796881571.760137,
+    "seen": 1797432181.045411,
+    "ast_hash": "cafe350abc8912b67f5bcd9e4cec614e",
+    "semantic_hash": ""
+  },
+  "scripts/_bg.js": {
+    "mtime": 1797428275.2173321,
+    "seen": 1797432181.045413,
+    "ast_hash": "d4036057ef3d2274806d030453a83c25",
+    "semantic_hash": ""
+  },
+  "scripts/_video.js": {
+    "mtime": 1797428275.2173874,
+    "seen": 1797432181.045414,
+    "ast_hash": "bd638be4039ef5d686ed94ac8209565e",
+    "semantic_hash": ""
+  },
+  "scripts/compress-image.js": {
+    "mtime": 1797428275.2174592,
+    "seen": 1797432181.045415,
+    "ast_hash": "5896eb07057b96e8f0f296442a1f0ab5",
+    "semantic_hash": ""
+  },
+  "scripts/diag-hero.js": {
+    "mtime": 1797428275.217529,
+    "seen": 1797432181.0454159,
+    "ast_hash": "99e5a57c010120be327df623a5d7763f",
+    "semantic_hash": ""
+  },
+  "scripts/export-detail-pdf.js": {
+    "mtime": 1796881571.7984285,
+    "seen": 1797432181.045417,
+    "ast_hash": "2ccfd9ed4aa71822f374b1e2c9e32b1b",
+    "semantic_hash": ""
+  },
+  "scripts/export-pdf.js": {
+    "mtime": 1796881571.7986507,
+    "seen": 1797432181.045417,
+    "ast_hash": "ddfa57a1afafe2cdd57c3981d1b5f724",
+    "semantic_hash": ""
+  },
+  "scripts/measure-type.js": {
+    "mtime": 1797428275.2176027,
+    "seen": 1797432181.045418,
+    "ast_hash": "0a710d683bf34201d4f01fb573584d91",
+    "semantic_hash": ""
+  },
+  "scripts/optimize-pdf.js": {
+    "mtime": 1796881571.798751,
+    "seen": 1797432181.04542,
+    "ast_hash": "b67b5d9cb5a7d7803df9ab3f7f184875",
+    "semantic_hash": ""
+  },
+  "scripts/shot-hero.js": {
+    "mtime": 1797428275.217726,
+    "seen": 1797432181.04542,
+    "ast_hash": "1084934e3d47bb800a13322d5983d8bf",
+    "semantic_hash": ""
+  },
+  "scripts/shot-section.js": {
+    "mtime": 1797428275.2177927,
+    "seen": 1797432181.0454211,
+    "ast_hash": "e65e06b47e3838e33fff59c3a0e2dffc",
+    "semantic_hash": ""
+  },
+  "scripts/shot-traction.js": {
+    "mtime": 1797428275.217878,
+    "seen": 1797432181.045422,
+    "ast_hash": "48cb3d51fcaa0e6a7be41151f379c4b8",
+    "semantic_hash": ""
+  },
+  "scripts/shot.js": {
+    "mtime": 1796881571.7988222,
+    "seen": 1797432181.045422,
+    "ast_hash": "a510665960c4889c308258303dcc0978",
+    "semantic_hash": ""
+  },
+  "src/components/B2BFleet.tsx": {
+    "mtime": 1797431594.55312,
+    "seen": 1797432181.045423,
+    "ast_hash": "56d7da632eef454f3d7e626fb2a7f84e",
+    "semantic_hash": ""
+  },
+  "src/components/BuildingEPod.tsx": {
+    "mtime": 1797428275.2182784,
+    "seen": 1797432181.045423,
+    "ast_hash": "7a1701f645ac6d7070b0e133ecc09218",
+    "semantic_hash": ""
+  },
+  "src/components/DeckShell.tsx": {
+    "mtime": 1796881571.7992082,
+    "seen": 1797432181.0454242,
+    "ast_hash": "3e1393ceabb5d0c5546384790857063c",
+    "semantic_hash": ""
+  },
+  "src/components/DetailNav.tsx": {
+    "mtime": 1797439953.1726606,
+    "seen": 1797440609.2889001,
+    "ast_hash": "54a3a0e7f1e5a9df3d16afa4df4f5d07",
+    "semantic_hash": ""
+  },
+  "src/components/Feedback.tsx": {
+    "mtime": 1797428275.2185762,
+    "seen": 1797432181.045425,
+    "ast_hash": "47b9ef503949ef5bbcd05ef45959c47a",
+    "semantic_hash": ""
+  },
+  "src/components/InvestButton.tsx": {
+    "mtime": 1797428275.2191024,
+    "seen": 1797432181.045428,
+    "ast_hash": "dbba9bbb5aa7010378525ab9e6f12464",
+    "semantic_hash": ""
+  },
+  "src/components/KnowMoreCta.tsx": {
+    "mtime": 1797428275.2192032,
+    "seen": 1797432181.045429,
+    "ast_hash": "a2f21a6dc049f783d905dbd1dfd42fcd",
+    "semantic_hash": ""
+  },
+  "src/components/MediaCoverage.tsx": {
+    "mtime": 1797428275.2194726,
+    "seen": 1797432181.0454311,
+    "ast_hash": "c702bb4132a9f43c04346a1688c8a561",
+    "semantic_hash": ""
+  },
+  "src/components/RevealHeadline.tsx": {
+    "mtime": 1797428275.2200694,
+    "seen": 1797432181.045436,
+    "ast_hash": "11b7c2c3ea99ab01771e2e37af022261",
+    "semantic_hash": ""
+  },
+  "src/components/ScrollReveal.tsx": {
+    "mtime": 1786425712.4167538,
+    "seen": 1797432181.04545,
+    "ast_hash": "5654580326805419db7e26ff712374a2",
+    "semantic_hash": ""
+  },
+  "src/components/ScrollToTopOnMount.tsx": {
+    "mtime": 1796881571.8023489,
+    "seen": 1797432181.04545,
+    "ast_hash": "bb9d5cff1f712d0110516e08e707d10f",
+    "semantic_hash": ""
+  },
+  "src/components/SnapSection.tsx": {
+    "mtime": 1797428275.2202537,
+    "seen": 1797432181.045451,
+    "ast_hash": "62503e95fc62af0a0905256ed8c03465",
+    "semantic_hash": ""
+  },
+  "src/components/Traction.tsx": {
+    "mtime": 1797431634.712222,
+    "seen": 1797432181.045454,
+    "ast_hash": "8b38395fae8818bf5dbffa53f101621c",
+    "semantic_hash": ""
+  },
+  "src/components/Validation.tsx": {
+    "mtime": 1797433435.010045,
+    "seen": 1797433798.1833549,
+    "ast_hash": "a210e42d94dc1bfed11e547034b5ddfe",
+    "semantic_hash": ""
+  },
+  "src/components/charts/ChartParts.tsx": {
+    "mtime": 1797428275.2206998,
+    "seen": 1797432181.045456,
+    "ast_hash": "4b2f8af990dc1db2597ffb22c1cd0860",
+    "semantic_hash": ""
+  },
+  "src/components/charts/DiagramParts.tsx": {
+    "mtime": 1797428275.2208295,
+    "seen": 1797432181.045457,
+    "ast_hash": "eb29417c4d13630a9a271bc8e345eadf",
+    "semantic_hash": ""
+  },
+  "src/components/charts/IconStats.tsx": {
+    "mtime": 1797428275.2209744,
+    "seen": 1797432181.045457,
+    "ast_hash": "6b06067fba652b0cd5774d383e5500df",
+    "semantic_hash": ""
+  },
+  "src/components/charts/SpecVisuals.tsx": {
+    "mtime": 1796881571.8032029,
+    "seen": 1797432181.0454578,
+    "ast_hash": "e3fb5fe0b02d59c39f2b72a87e7fbee8",
+    "semantic_hash": ""
+  },
+  "src/components/charts/ValidationCollage.tsx": {
+    "mtime": 1797431648.0121813,
+    "seen": 1797432181.045459,
+    "ast_hash": "092ea26f8c685736599694d266028eeb",
+    "semantic_hash": ""
+  },
+  "src/data/detailData.ts": {
+    "mtime": 1797433153.5480716,
+    "seen": 1797433798.183359,
+    "ast_hash": "5ad73a02c1892b902ba31a3624ca5ce2",
+    "semantic_hash": ""
+  },
+  "src/hooks/useFitScale.ts": {
+    "mtime": 1796881571.804034,
+    "seen": 1797432181.0454621,
+    "ast_hash": "168b9e6343502af994cc6c08b0e8f33f",
+    "semantic_hash": ""
+  },
+  "src/lib/feedbackStore.ts": {
+    "mtime": 1796881571.804961,
+    "seen": 1797432181.045463,
+    "ast_hash": "3836513f94f60367b16063725d830f48",
+    "semantic_hash": ""
+  },
+  "src/lib/visitor.ts": {
+    "mtime": 1796881571.8053722,
+    "seen": 1797432181.045464,
+    "ast_hash": "425f7f733466f6b50d216cda2e3bd913",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1796881571.805804,
+    "seen": 1797432181.0454662,
+    "ast_hash": "c791699df7482350326b42455b71f0e6",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1786016877.1103008,
+    "seen": 1797432181.0454662,
+    "ast_hash": "61526699721d5ad6cb9063e7845ac481",
+    "semantic_hash": ""
+  },
+  "docs/FEEDBACK.md": {
+    "mtime": 1786431451.984234,
+    "seen": 1797432181.0454679,
+    "ast_hash": "5f5f813be3039bb2c8f5272a8d495721",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260807_124434_why_does_the_footer_close_component_bridge_five_se.md": {
+    "mtime": 1786107970.9149146,
+    "seen": 1797432181.04547,
+    "ast_hash": "0d7b3deb4fea371fde072f6548485ed9",
+    "semantic_hash": ""
+  },
+  "Jedlik-Pitch-Deck-Brief.pdf": {
+    "mtime": 1797428275.17585,
+    "seen": 1797432181.045471,
+    "ast_hash": "c2aab9c118fc206e8764476dd5f865b1",
+    "semantic_hash": ""
+  },
+  "Jedlik-Pitch-Deck-Detailed.pdf": {
+    "mtime": 1797428275.1906722,
+    "seen": 1797432181.045472,
+    "ast_hash": "b4fffd53e24c163edfbf771687f0cec0",
+    "semantic_hash": ""
+  },
+  "public/assets/documents/ip-patent.pdf": {
+    "mtime": 1796881571.7735736,
+    "seen": 1797432181.045473,
+    "ast_hash": "fd82358b1a23abff6f5c2693827b2c56",
+    "semantic_hash": ""
+  },
+  "public/assets/Question mark e-POD.png": {
+    "mtime": 1786425712.3772647,
+    "seen": 1797432181.045475,
+    "ast_hash": "3fb581a438c11ffe256758d94b5e90b2",
+    "semantic_hash": ""
+  },
+  "public/assets/build-10.jpg": {
+    "mtime": 1797428275.1997163,
+    "seen": 1797432181.0454779,
+    "ast_hash": "c3f2e8811ed2eb48c5263c3d0dd9f33f",
+    "semantic_hash": ""
+  },
+  "public/assets/build-11.jpg": {
+    "mtime": 1797428275.2042234,
+    "seen": 1797432181.0454788,
+    "ast_hash": "c148bea8c4ab720f98eea76dc06190dc",
+    "semantic_hash": ""
+  },
+  "public/assets/build-12.jpg": {
+    "mtime": 1797428275.2067976,
+    "seen": 1797432181.0454788,
+    "ast_hash": "82d650a6c7234a1ed69e808b5271a7b4",
+    "semantic_hash": ""
+  },
+  "public/assets/build-13.jpg": {
+    "mtime": 1797428275.2094715,
+    "seen": 1797432181.04548,
+    "ast_hash": "aa6114ea6a358097a888c3b399d43c7e",
+    "semantic_hash": ""
+  },
+  "public/assets/build-14.jpg": {
+    "mtime": 1797428275.2098734,
+    "seen": 1797432181.04548,
+    "ast_hash": "536afa36703064f2f640fe113a23aafe",
+    "semantic_hash": ""
+  },
+  "public/assets/build-15.jpg": {
+    "mtime": 1797428275.210176,
+    "seen": 1797432181.045481,
+    "ast_hash": "22803e669f3526d0bd3289e9deac6fb3",
+    "semantic_hash": ""
+  },
+  "public/assets/build-16.jpg": {
+    "mtime": 1797428275.2109163,
+    "seen": 1797432181.045482,
+    "ast_hash": "0a9a22a5c9ee51b11d22eb388d9c4269",
+    "semantic_hash": ""
+  },
+  "public/assets/build-8.jpg": {
+    "mtime": 1797428275.2156653,
+    "seen": 1797432181.0454872,
+    "ast_hash": "40cd18eb542de8ed18048bbeeb4a717a",
+    "semantic_hash": ""
+  },
+  "public/assets/build-9.jpg": {
+    "mtime": 1797428275.2172222,
+    "seen": 1797432181.045488,
+    "ast_hash": "b11913e560fb81b93db18c4cbe7a06f7",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-b2b-render.jpg": {
+    "mtime": 1796881571.7745135,
+    "seen": 1797432181.045488,
+    "ast_hash": "8d17b56c73b3d5a10703d854935c5138",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-desert-bg.jpg": {
+    "mtime": 1796881571.77493,
+    "seen": 1797432181.04549,
+    "ast_hash": "fbf885a05dd9c37f4252bf817980a208",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-fleet-config.jpg": {
+    "mtime": 1796881571.7754982,
+    "seen": 1797432181.04549,
+    "ast_hash": "b4ea345fcf7693f5fb21487e66fd3a12",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-misty-desert.jpg": {
+    "mtime": 1796881571.781517,
+    "seen": 1797432181.045491,
+    "ast_hash": "4d6e38aab6e517f9194cbc69915148b0",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-reveal-mobile.jpg": {
+    "mtime": 1786425712.411133,
+    "seen": 1797432181.045491,
+    "ast_hash": "56b395449dc3cebb661fa497341905c6",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-reveal-poster.jpg": {
+    "mtime": 1796881571.7840555,
+    "seen": 1797432181.045492,
+    "ast_hash": "70ebd6d9a9f4686bf0d73e8bfe1a58ae",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-reveal-uploaded.jpg": {
+    "mtime": 1786425712.4119158,
+    "seen": 1797432181.045493,
+    "ast_hash": "a21995e2094882eae7b48aece04a98aa",
+    "semantic_hash": ""
+  },
+  "public/assets/images/ip-patent-thumb.jpg": {
+    "mtime": 1796881571.7864196,
+    "seen": 1797432181.045496,
+    "ast_hash": "9d198b7a4d806c0d871d65254cfaf416",
+    "semantic_hash": ""
+  },
+  "public/assets/jedlik-thumbnail.jpg": {
+    "mtime": 1786425712.4120562,
+    "seen": 1797432181.0454972,
+    "ast_hash": "5ae63acc39d6987cf964fb86d482ff99",
+    "semantic_hash": ""
+  },
+  "public/assets/logo-cropped.png": {
+    "mtime": 1786107970.8591077,
+    "seen": 1797432181.0454972,
+    "ast_hash": "73bfbf31e29d9fcdc84c263d13885dce",
+    "semantic_hash": ""
+  },
+  "public/assets/media/anna-incubator.jpg": {
+    "mtime": 1796881571.7866282,
+    "seen": 1797432181.045503,
+    "ast_hash": "e6c01966f17cf1ea143ba7b0fa78e792",
+    "semantic_hash": ""
+  },
+  "public/assets/media/efu-article.jpg": {
+    "mtime": 1796881571.7868073,
+    "seen": 1797432181.045504,
+    "ast_hash": "ccf6a96665a695e2b7b74c1ec1056d5c",
+    "semantic_hash": ""
+  },
+  "public/assets/media/entrackr-article.jpg": {
+    "mtime": 1796881571.7870345,
+    "seen": 1797432181.045504,
+    "ast_hash": "d618ddadc6d2906b9944cedebc4f5425",
+    "semantic_hash": ""
+  },
+  "public/assets/media/ev-update.jpg": {
+    "mtime": 1796881571.7871795,
+    "seen": 1797432181.045505,
+    "ast_hash": "e28482a82b59f63696c786bf58fc9559",
+    "semantic_hash": ""
+  },
+  "public/assets/media/foundervox-article.webp": {
+    "mtime": 1796881571.7872689,
+    "seen": 1797432181.045505,
+    "ast_hash": "d77772366d55696f82b0a29045b129d6",
+    "semantic_hash": ""
+  },
+  "public/assets/media/skyful.jpg": {
+    "mtime": 1796881571.7874837,
+    "seen": 1797432181.045506,
+    "ast_hash": "0a2f55dec603c874b41811d469a3155d",
+    "semantic_hash": ""
+  },
+  "public/assets/media/startup-news-tamil.jpg": {
+    "mtime": 1796881571.787602,
+    "seen": 1797432181.045506,
+    "ast_hash": "b12e305d02eea28004b57427574e74f4",
+    "semantic_hash": ""
+  },
+  "public/assets/media/startuppedia-article.jpg": {
+    "mtime": 1796881571.7878597,
+    "seen": 1797432181.045507,
+    "ast_hash": "41bdea5aa1a34c125abd8d4ab85abe20",
+    "semantic_hash": ""
+  },
+  "public/assets/media/varun-tn-summit.jpg": {
+    "mtime": 1796881571.788061,
+    "seen": 1797432181.0455081,
+    "ast_hash": "e9eebd556f2c161b52a105e45e5da79c",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters/anna-incubator.jpg": {
+    "mtime": 1786107970.8591983,
+    "seen": 1797432181.045527,
+    "ast_hash": "732cbfb7bb8a80168df8eb13da7742d9",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters/maarg.webp": {
+    "mtime": 1786107970.8593383,
+    "seen": 1797432181.045527,
+    "ast_hash": "95289a7abe428759fd278b32f811afc9",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters/nidhi-prayas.png": {
+    "mtime": 1786107970.8596177,
+    "seen": 1797432181.0455282,
+    "ast_hash": "2c5224c6b81f9bc7557f4317e3afd51f",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters/startup-india-dpiit.jpg": {
+    "mtime": 1786107970.8597405,
+    "seen": 1797432181.0455291,
+    "ast_hash": "79369e6c44faea9c7aaf16da863690ff",
+    "semantic_hash": ""
+  },
+  "public/assets/supporters/startup-tn.png": {
+    "mtime": 1786107970.8598576,
+    "seen": 1797432181.0455291,
+    "ast_hash": "c03024868f183caa8efd656317b79124",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-1.png": {
+    "mtime": 1796881571.7892685,
+    "seen": 1797432181.045534,
+    "ast_hash": "6cde35578581c7c593965170c33dd4f5",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-10.png": {
+    "mtime": 1796881571.7902043,
+    "seen": 1797432181.045535,
+    "ast_hash": "2deb3f375fa32d64539c3592510d448c",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-12.png": {
+    "mtime": 1796881571.7905202,
+    "seen": 1797432181.045535,
+    "ast_hash": "60bedaeaa49e2f7c0986a4221d0acab3",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-13.png": {
+    "mtime": 1796881571.7915494,
+    "seen": 1797432181.045536,
+    "ast_hash": "66341344fde063c0ce60b28d6b62166a",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-14.png": {
+    "mtime": 1796881571.7918804,
+    "seen": 1797432181.045537,
+    "ast_hash": "bc098abb13ae8f3b3db130e4d95a68d6",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-15.png": {
+    "mtime": 1796881571.7922194,
+    "seen": 1797432181.045537,
+    "ast_hash": "75e5acb24023247e30a19f2018ac7f75",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-16.png": {
+    "mtime": 1796881571.7926385,
+    "seen": 1797432181.045538,
+    "ast_hash": "bbea47d59f9c7a46f4f8fa20db279c1e",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-2.png": {
+    "mtime": 1796881571.7930582,
+    "seen": 1797432181.045538,
+    "ast_hash": "7ba37708707f51899374f439b7497e14",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-3.png": {
+    "mtime": 1796881571.793854,
+    "seen": 1797432181.0455391,
+    "ast_hash": "760012d83bad4fa2b46d94d4a59911b7",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-4.png": {
+    "mtime": 1796881571.7946348,
+    "seen": 1797432181.04554,
+    "ast_hash": "8f846df955288ed82dabd3d9b793ea16",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-5.png": {
+    "mtime": 1796881571.7949064,
+    "seen": 1797432181.04554,
+    "ast_hash": "d83b352b783ffd77cd80ad5ab0f0fdb0",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-6.png": {
+    "mtime": 1796881571.795313,
+    "seen": 1797432181.045541,
+    "ast_hash": "9b12824b89e5b4da067fa3542203e553",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-7.png": {
+    "mtime": 1796881571.7956347,
+    "seen": 1797432181.045541,
+    "ast_hash": "fd724076e5e6f955015c177695427207",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/linkedin-8.png": {
+    "mtime": 1796881571.7966015,
+    "seen": 1797432181.045542,
+    "ast_hash": "36a8860740b6c4a53bba4383fab132a2",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/mail-10.png": {
+    "mtime": 1796881571.7973983,
+    "seen": 1797432181.045542,
+    "ast_hash": "86600c5296c3e1f8db359fb47246ffdc",
+    "semantic_hash": ""
+  },
+  "public/assets/validation/mail-9.png": {
+    "mtime": 1796881571.7981954,
+    "seen": 1797432181.045543,
+    "ast_hash": "93f26461d139221c1be9b186f6caf57c",
+    "semantic_hash": ""
+  },
+  "public/images/question-mark-epod.png": {
+    "mtime": 1786425712.413562,
+    "seen": 1797432181.0455449,
+    "ast_hash": "3fb581a438c11ffe256758d94b5e90b2",
+    "semantic_hash": ""
+  },
+  "team-shankar.jpg": {
+    "mtime": 1786425712.4175932,
+    "seen": 1797432181.045546,
+    "ast_hash": "1cf7d5411cd15c534cdaf9dd10f0c537",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-reveal-loop.mp4": {
+    "mtime": 1796881571.7837646,
+    "seen": 1797432181.045546,
+    "ast_hash": "fe3395e4b964980814b78635e2f0b5ad",
+    "semantic_hash": ""
+  },
+  "public/assets/hero-bg-desktop.mp4": {
+    "mtime": 1786107970.8442953,
+    "seen": 1797432181.045547,
+    "ast_hash": "faaea04579733755605aad71d564d54c",
+    "semantic_hash": ""
+  },
+  "public/assets/hero-bg-mobile.mp4": {
+    "mtime": 1786107970.8571947,
+    "seen": 1797432181.045548,
+    "ast_hash": "927577232a9af126f31c28257b535104",
+    "semantic_hash": ""
+  },
+  "public/assets/epod-hero-loop.mp4": {
+    "mtime": 1797438029.787486,
+    "seen": 1797438612.903062,
+    "ast_hash": "2e01cb2d41c6607371f2c3cfd18e49a4",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1797431122.892512,
+    "seen": 1797432181.045548,
+    "ast_hash": "0fee538994cf3762a71e6549dec89d3c",
+    "semantic_hash": ""
+  }
+}

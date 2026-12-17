@@ -1,17 +1,17 @@
-# Graph Report - pitchdeck  (2026-12-16)
+# Graph Report - pitchdeck  (2026-12-17)
 
 ## Corpus Check
-- 63 files · ~52,815 words
+- 67 files · ~54,956 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
 ## Summary
-- 614 nodes · 1047 edges · 52 communities (25 shown, 27 thin omitted)
+- 626 nodes · 1060 edges · 56 communities (29 shown, 27 thin omitted)
 - Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 180 edges (avg confidence: 0.84)
 - Token cost: 332,541 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `62c0d761`
+- Built from commit: `3162f6ed`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - Anna Incubator (SVG wordmark)
 - detail/page.tsx
 - Team Section
-- puppeteer-core
+- optimize-pdf.js
 - Supporters in Closing Section
 - package.json
 - Feedback.tsx
@@ -43,36 +43,40 @@
 - Q: Why does the Footer close component bridge five separate communities - product, brand, hero, institutional backing and supporters - more than any other node except the page root?
 - next.config.js
 - e-Pod Reveal Frame (dark/blank)
-- dependencies
-- scripts
+- ref_fs
+- ref_path
 - React Strict Mode Setting
 - Next.js Type References
 - Marquee Keyframe Animation
-- tailwindcss
+- puppeteer-core
+- diag-hero.js
+- shot.js
+- shot-section.js
+- shots.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `Home()` - 30 edges
+1. `Home()` - 31 edges
 2. `framer-motion` - 28 edges
-3. `DetailPage()` - 21 edges
+3. `DetailPage()` - 20 edges
 4. `react` - 20 edges
-5. `compilerOptions` - 16 edges
-6. `Svg()` - 15 edges
-7. `sectionCopy` - 14 edges
-8. `MarketSize()` - 14 edges
-9. `Svg()` - 14 edges
-10. `QuadrantChart component` - 14 edges
+5. `puppeteer-core` - 17 edges
+6. `compilerOptions` - 16 edges
+7. `Svg()` - 15 edges
+8. `sectionCopy` - 14 edges
+9. `MarketSize()` - 14 edges
+10. `Svg()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)` --references--> `RoadmapScrolly component`  [AMBIGUOUS]
-  public/assets/build-5.jpg → src/components/RoadmapScrolly.tsx
-- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
-  public/assets/world-map.svg → src/components/MarketSize.tsx
 - `Drivetrain Road Test (driver in bare chassis on public road)` --references--> `Hero()`  [INFERRED]
   public/assets/build-1.jpg → src/components/Hero.tsx
 - `Urban Street Pencil Sketch (SE Asian city)` --references--> `Hero()`  [INFERRED]
   public/assets/street-sketch.png → src/components/Hero.tsx
 - `Title Section` --implements--> `Hero()`  [INFERRED]
   docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/Hero.tsx
+- `Completed Prototype Road Validation (black enclosed body, windshield, road wheels)` --references--> `ProductReveal()`  [INFERRED]
+  public/assets/build-6.jpg → src/components/ProductReveal.tsx
+- `Reveal Section` --implements--> `ProductReveal()`  [INFERRED]
+  docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md → src/components/ProductReveal.tsx
 
 ## Import Cycles
 - None detected.
@@ -104,7 +108,7 @@
 - **Self-balancing enclosed two-wheeler competitive category** — public_assets_rival_lit_motors_c1, public_assets_rival_sina_version_e [INFERRED 0.90]
 - **Light / Dark Asset Pairings** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark, light_dark_theming [INFERRED 0.95]
 
-## Communities (52 total, 27 thin omitted)
+## Communities (56 total, 27 thin omitted)
 
 ### Community 0 - "Market Sizing & Funding Roadmap"
 Cohesion: 0.07
@@ -119,8 +123,8 @@ Cohesion: 0.06
 Nodes (12): 1. Create a database, 2. Local development, 3. Production, 4. Reading the responses, Feedback capture — setup, Notes, What is stored, Jedlik Motors Interactive Pitchdeck (+4 more)
 
 ### Community 3 - "Competitor Set & Positioning"
-Cohesion: 0.09
-Nodes (22): Gensol Ezio (micro 4-wheel EV hatchback), Gensol Ezio - WebP variant, Lit Motors C-1 (self-balancing enclosed 2-wheeler), Lit Motors C-1 - WebP variant, MG Comet EV (micro 4-wheel quadricycle), MG Comet EV - WebP variant, PMV EaS-E (micro 3-wheel quadricycle), PMV EaS-E - WebP variant (+14 more)
+Cohesion: 0.07
+Nodes (24): Gensol Ezio (micro 4-wheel EV hatchback), Gensol Ezio - WebP variant, Lit Motors C-1 (self-balancing enclosed 2-wheeler), Lit Motors C-1 - WebP variant, MG Comet EV (micro 4-wheel quadricycle), MG Comet EV - WebP variant, PMV EaS-E (micro 3-wheel quadricycle), PMV EaS-E - WebP variant (+16 more)
 
 ### Community 4 - "jedlikData.ts"
 Cohesion: 0.05
@@ -131,8 +135,8 @@ Cohesion: 0.25
 Nodes (10): Ride Comfort, Smart Dashboard, Energy Efficiency, No Helmet Burden, Easy Maneuverability, Easy Parking, Quick Pickup / Acceleration, Top Speed (+2 more)
 
 ### Community 6 - "Prototype Build & Fabrication"
-Cohesion: 0.25
-Nodes (7): Drivetrain Road Test (driver in bare chassis on public road), Small-Scale Drivetrain Component Test Rig (blue chassis, two motors, electronics), Front Suspension Sub-Assembly with Seat (workshop, chain hoist), Aluminum Body Panel Fabrication (sheet-metal shell formed over frame), Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton), Completed Prototype Road Validation (black enclosed body, windshield, road wheels), Team Assembly Workshop Session (three engineers on yellow/red chassis)
+Cohesion: 0.15
+Nodes (8): Drivetrain Road Test (driver in bare chassis on public road), Small-Scale Drivetrain Component Test Rig (blue chassis, two motors, electronics), Front Suspension Sub-Assembly with Seat (workshop, chain hoist), Aluminum Body Panel Fabrication (sheet-metal shell formed over frame), Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton), Completed Prototype Road Validation (black enclosed body, windshield, road wheels), Team Assembly Workshop Session (three engineers on yellow/red chassis), RoadmapScrolly component
 
 ### Community 7 - "Brand Identity & Navigation"
 Cohesion: 0.44
@@ -144,23 +148,23 @@ Nodes (8): bodyFont, displayFont, Font Setup (Space Grotesk + Inter), headlineFo
 
 ### Community 10 - "detail/page.tsx"
 Cohesion: 0.05
-Nodes (58): DetailPage(), isFounder(), metadata, Note(), Section(), SectionPages(), Stat(), next@^14.2.18 (+50 more)
+Nodes (60): DetailPage(), isFounder(), metadata, Note(), Section(), SectionPages(), Stat(), next@^14.2.18 (+52 more)
 
 ### Community 11 - "Team Section"
-Cohesion: 0.08
-Nodes (15): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+7 more)
+Cohesion: 0.12
+Nodes (12): Muthuram (Team Member Portrait), Nishanthraj (Team Member Portrait), Raguram (Team Member Portrait), Shankar (Team Member Portrait), Srikanthan (Team Member Portrait), Swathi (Team Member Portrait), Muthuram B, Nishanthraj GV (+4 more)
 
-### Community 12 - "puppeteer-core"
-Cohesion: 0.05
-Nodes (37): pdf-lib@^1.17.1, pdf-lib, puppeteer-core, fs, puppeteer, fs, path, puppeteer (+29 more)
+### Community 12 - "optimize-pdf.js"
+Cohesion: 0.15
+Nodes (12): pdf-lib, fs, path, path, { PDFDocument }, countPages(), { execFileSync }, findGhostscript() (+4 more)
 
 ### Community 13 - "Supporters in Closing Section"
 Cohesion: 0.29
 Nodes (6): Anna Incubator, DPIIT Startup India, DST NIDHI PRAYAS, EDII-TN, MAARG, Startup India Seed Fund Scheme
 
 ### Community 14 - "package.json"
-Cohesion: 0.13
-Nodes (21): devDependencies, autoprefixer@^10.4.20, eslint@^8.57.1, eslint-config-next@^14.2.18, postcss@^8.4.49, puppeteer-core@^25.16.0, @types/node@^22.9.0, @types/react@^18.3.12 (+13 more)
+Cohesion: 0.06
+Nodes (40): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, react@^18.3.1, react-dom@^18.3.1, devDependencies, autoprefixer@^10.4.20 (+32 more)
 
 ### Community 15 - "Feedback.tsx"
 Cohesion: 0.22
@@ -194,17 +198,33 @@ Nodes (4): buildCommand, framework, installCommand, outputDirectory
 Cohesion: 0.50
 Nodes (3): Answer, Q: Why does the Footer close component bridge five separate communities - product, brand, hero, institutional backing and supporters - more than any other node except the page root?, Source Nodes
 
-### Community 34 - "dependencies"
+### Community 34 - "ref_fs"
+Cohesion: 0.18
+Nodes (7): fs, puppeteer, fs, path, puppeteer, fs, puppeteer
+
+### Community 35 - "ref_path"
 Cohesion: 0.22
-Nodes (9): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, react@^18.3.1, react-dom@^18.3.1, lucide-react, @neondatabase/serverless (+1 more)
+Nodes (6): fs, path, puppeteer, fs, path, puppeteer
 
-### Community 35 - "scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, build:prod, dev, lint, start
+### Community 51 - "puppeteer-core"
+Cohesion: 0.22
+Nodes (5): puppeteer-core, puppeteer, puppeteer, puppeteer, puppeteer
 
-### Community 51 - "tailwindcss"
+### Community 52 - "diag-hero.js"
 Cohesion: 0.50
-Nodes (3): tailwindcss@^3.4.17, tailwindcss, config
+Nodes (3): fs, path, puppeteer
+
+### Community 53 - "shot.js"
+Cohesion: 0.50
+Nodes (3): fs, path, puppeteer
+
+### Community 54 - "shot-section.js"
+Cohesion: 0.50
+Nodes (3): height, puppeteer, width
+
+### Community 55 - "shots.js"
+Cohesion: 0.50
+Nodes (3): fs, path, puppeteer
 
 ## Ambiguous Edges - Review These
 - `RoadmapScrolly component` → `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)`  [AMBIGUOUS]
@@ -216,22 +236,22 @@ Nodes (3): tailwindcss@^3.4.17, tailwindcss, config
 
 ## Knowledge Gaps
 - **46 isolated node(s):** `RFC-5322`, `Muthuram B`, `Nishanthraj GV`, `Raguram SK`, `Shankar Subramanian` (+41 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 234 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 242 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **27 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `dependencies`, `layout.tsx`, `detail/page.tsx`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
-  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `jedlikData.ts` to `Market Sizing & Funding Roadmap`, `E-Pod Product & Steer-by-Wire`, `Competitor Set & Positioning`, `layout.tsx`, `detail/page.tsx`, `package.json`, `Feedback.tsx`, `IconStats.tsx`, `SpecVisuals.tsx`?**
+  _High betweenness centrality (0.172) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `Home()` (e.g. with `buildPhotos` and `close`) actually correct?**
   _`Home()` has 17 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-5322`, `Muthuram B`, `Nishanthraj GV` to the rest of the system?**
   _46 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Market Sizing & Funding Roadmap` be split into smaller, more focused modules?**
   _Cohesion score 0.07017543859649122 - nodes in this community are weakly interconnected._
-- **Why does `puppeteer-core` connect `puppeteer-core` to `package.json`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
+- **Why does `puppeteer-core` connect `puppeteer-core` to `ref_fs`, `ref_path`, `optimize-pdf.js`, `package.json`, `diag-hero.js`, `shot.js`, `shot-section.js`, `shots.js`?**
+  _High betweenness centrality (0.131) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

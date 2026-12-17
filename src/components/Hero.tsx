@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 01 — The Unveil.
+ * Section 01 — the cover.
  *
  * The opening is a film, not a layout: the e-POD drives on the bridge at
  * sunset, the camera goes inside to the cockpit, and the doors open. The

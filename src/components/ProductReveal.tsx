@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { productSpecs, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 04 — What the e-POD Comes With.
+ * Section 06 — What the e-POD Comes With.
  *
  * The feature list only. The unveil stage (the driving loop) now lives in
  * the hero at the top of the deck, and the tease block that used to
