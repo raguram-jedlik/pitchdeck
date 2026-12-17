@@ -34,9 +34,12 @@ export default function TeamForces() {
     <section className="relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck overflow-hidden">
         <p className="eyebrow">{sectionCopy.team.eyebrow}</p>
-        <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
+        <h2 className="display-lg mt-3 max-w-[22ch] text-ink">
           {sectionCopy.team.headline}
         </h2>
+        <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
+          {sectionCopy.team.sub}
+        </p>
 
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">
           {/* Founders — scroll container isolated from vertical page scroll */}
@@ -71,6 +74,11 @@ export default function TeamForces() {
                       {f.name}
                     </span>
                     <span className="mt-1 text-sm text-muted md:text-base">{f.role}</span>
+                    {f.detail && (
+                      <span className="mt-1 text-sm leading-relaxed text-muted md:text-base">
+                        {f.detail}
+                      </span>
+                    )}
                   </figcaption>
                 </motion.figure>
               ))}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { buildPhotos, sectionCopy } from "@/data/jedlikData";
+import { buildPhotos, buildProofChips, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Target scroll speed for the marquee, in pixels per second.
@@ -94,6 +94,19 @@ export default function BuildingEPod() {
           <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
             {sectionCopy.build.sub}
           </p>
+
+          {/* The proof chips — what the workshop has actually produced. */}
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {buildProofChips.map((chip) => (
+              <li
+                key={chip}
+                className="border border-ink px-3 py-1.5 font-display text-[13px] font-semibold uppercase tracking-[0.16em] text-ink"
+              >
+                {chip}
+              </li>
+            ))}
+          </ul>
+
           <div className="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
             <div
               ref={trackRef}

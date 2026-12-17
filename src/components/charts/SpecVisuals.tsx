@@ -156,6 +156,47 @@ export function StandIcon({ className }: IconProps) {
 }
 
 /**
+ * WidthIcon — a narrow corridor with the measurement across it. The
+ * 800 mm width is the whole product claim, so it gets its own mark.
+ */
+export function WidthIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 4v16M20 4v16" />
+      <path d="M4 12h16" stroke={RED} strokeWidth="1.6" />
+      <path d="M7 9.5 4 12l3 2.5M17 9.5l3 2.5-3 2.5" />
+    </Svg>
+  );
+}
+
+/**
+ * LandingGearIcon — the two legs dropping below the body, and the body
+ * standing on them.
+ */
+export function LandingGearIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <rect x="4" y="4" width="16" height="8" rx="2" />
+      <path d="M8 12v5M16 12v5" stroke={RED} strokeWidth="1.6" />
+      <path d="M6 20h4M14 20h4" />
+    </Svg>
+  );
+}
+
+/**
+ * CabinIcon — a closed roof over a seat: the climate-protected cabin.
+ */
+export function CabinIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 17V11l4-5h8l4 5v6" />
+      <path d="M4 17h16" />
+      <path d="M9 17v-3h6v3" stroke={RED} strokeWidth="1.6" />
+    </Svg>
+  );
+}
+
+/**
  * AutonomousIcon — a vehicle that drives itself: a closed pod body with a
  * sensor arc above it. The arc reads as the sensing that makes the
  * vehicle autonomous, and the red stroke keeps it in line with the
@@ -181,11 +222,15 @@ export const specIcons: Record<string, (p: IconProps) => React.ReactNode> = {
   "Vehicle category": CategoryIcon,
   "Charging time": BoltIcon,
   "Steer-by-wire": SteerIcon,
+  Steering: SteerIcon,
   "Autonomous standing": StandIcon,
   "Autonomous vehicle": AutonomousIcon,
   Localisation: GlobeIcon,
   "Subsidy scheme": SubsidyIcon,
   IP: PatentIcon,
+  Width: WidthIcon,
+  "Landing gear": LandingGearIcon,
+  Cabin: CabinIcon,
 };
 
 /**

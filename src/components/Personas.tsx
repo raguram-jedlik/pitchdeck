@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, animate } from "framer-motion";
-import { personas, sectionCopy } from "@/data/jedlikData";
+import { institutionalWedge, personas, sectionCopy } from "@/data/jedlikData";
 
 /**
  * Inline TAM donut for a persona. SVG-only, no chart library.
@@ -98,7 +98,32 @@ export default function Personas() {
           {sectionCopy.customers.headline}
         </h2>
 
-        <div className="mt-4 grid grid-cols-1 gap-px bg-rule sm:grid-cols-3">
+        {/* The Years 1–2 wedge — the buyers who come first. */}
+        <div className="mt-4 border-l-2 border-red bg-paper-2/70 px-4 py-3">
+          <h3 className="font-display text-[14px] font-semibold uppercase tracking-[0.16em] text-ink md:text-[15px]">
+            {institutionalWedge.title}
+          </h3>
+          <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
+            {institutionalWedge.body}
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            {institutionalWedge.segments.map((s) => (
+              <li
+                key={s}
+                className="flex items-center gap-2 text-sm font-medium text-ink"
+              >
+                <span className="dot" aria-hidden="true" />
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <h3 className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
+          Year 3+ — B2C Segments
+        </h3>
+
+        <div className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-3">
           {personas.map((p, i) => (
             <motion.article
               key={p.title}

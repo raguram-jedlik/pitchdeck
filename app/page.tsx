@@ -2,16 +2,21 @@ import Nav from "@/components/Nav";
 import ScrollReveal from "@/components/ScrollReveal";
 import DeckShell from "@/components/DeckShell";
 import Hero from "@/components/Hero";
-import Traction from "@/components/Traction";
-import Validation from "@/components/Validation";
-import QuadrantChart from "@/components/QuadrantChart";
+import Problem from "@/components/Problem";
+import WhyNow from "@/components/WhyNow";
+import Wedge from "@/components/Wedge";
 import SteerByWire from "@/components/SteerByWire";
 import ProductReveal from "@/components/ProductReveal";
+import PhysicalAI from "@/components/PhysicalAI";
+import PostMortem from "@/components/PostMortem";
 import BuildingEPod from "@/components/BuildingEPod";
+import Traction from "@/components/Traction";
+import Validation from "@/components/Validation";
+import MediaCoverage from "@/components/MediaCoverage";
 import B2BFleet from "@/components/B2BFleet";
 import MarketSize from "@/components/MarketSize";
 import Personas from "@/components/Personas";
-import MediaCoverage from "@/components/MediaCoverage";
+import EconomicsOps from "@/components/EconomicsOps";
 import TeamForces from "@/components/TeamForces";
 import RoadmapScrolly from "@/components/RoadmapScrolly";
 import Feedback from "@/components/Feedback";
@@ -28,22 +33,25 @@ export default function Home() {
           is exactly one screen tall and its content is scaled to fit, so
           the whole deck is read one page at a time.
 
-          Narrative order (01-11):
-            01 Hero                       Hero
-            02 The Map                    QuadrantChart
-            03 The Trick                  SteerByWire
-            04 Traction                   Traction
-            05 Validation                 Validation
-            06 What the E-POD Comes With  ProductReveal
-            07 Building the E-POD         BuildingEPod
-            08 B2B Fleet Solutions        B2BFleet
-            09 Market + Target Customers  MarketSize, Personas
-            10 In The News + The Forces   MediaCoverage, TeamForces
-            11 The Fuel + Your Verdict    RoadmapScrolly, Feedback
+          Narrative order (01-14):
+            01 Hero                        Hero
+            02 The Problem                 Problem
+            03 Why Now                     WhyNow
+            04 The Wedge                   Wedge
+            05 The Tech                    SteerByWire, ProductReveal
+            06 Physical AI                 PhysicalAI
+            07 The Map                     PostMortem
+            08 Building the E-POD          BuildingEPod
+            09 Traction & Validation       Traction, Validation, MediaCoverage
+            10 Modular Platform            B2BFleet
+            11 The Market                  MarketSize, Personas
+            12 Economics & Ops             EconomicsOps
+            13 The Forces                  TeamForces
+            14 The Fuel + Your Verdict    RoadmapScrolly, Feedback
 
-          The deck now opens with the vehicle and what makes it work —
-          the map and the trick — and brings the proof in behind them:
-          traction, then validation. */}
+          A numbered section may run over more than one screen; the
+          second and third carry the same eyebrow with a "· continued"
+          marker, so the deck's numbering stays gapless. */}
       <DeckShell
         title="Jedlik Motors — Brief"
         sectionSelector=".deck-shell > section"
@@ -51,16 +59,21 @@ export default function Home() {
         extraFitSelector="#site-footer"
       >
         <Hero />
-        <QuadrantChart />
+        <Problem />
+        <WhyNow />
+        <Wedge />
         <SteerByWire />
+        <ProductReveal />
+        <PhysicalAI />
+        <PostMortem />
+        <BuildingEPod />
         <Traction />
         <Validation />
-        <ProductReveal />
-        <BuildingEPod />
+        <MediaCoverage />
         <B2BFleet />
         <MarketSize />
         <Personas />
-        <MediaCoverage />
+        <EconomicsOps />
         <TeamForces />
         <RoadmapScrolly />
         <Feedback />

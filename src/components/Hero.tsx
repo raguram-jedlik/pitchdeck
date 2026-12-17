@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
@@ -67,36 +68,65 @@ export default function Hero() {
     >
       {/* The type — over the film on a desktop, above it on a phone */}
       <div className="hero-copy relative z-10 mx-auto w-full max-w-deck pb-5 pt-0">
-        <div className="max-w-[30rem] px-6 md:max-w-[34rem]">
+        <div className="max-w-[34rem] px-6 md:max-w-[40rem]">
+          {/* The eyebrow names the company and the category in one line —
+              the cover's own label, above the wordmark. */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-display text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-paper/70"
+          >
+            {copy.eyebrow}
+          </motion.p>
+
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-red"
+            className="mt-2 font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold uppercase leading-none tracking-[-0.02em] text-red"
           >
             {brand.name}
           </motion.h1>
-
-          {/* The promise the whole deck makes. The hero used to carry a
-              second marketing line underneath it, which said the same
-              thing as the map section two screens later. */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-3 max-w-[38ch] font-display text-xs font-semibold uppercase tracking-[0.18em] text-paper/85 md:text-sm"
-          >
-            {brand.sectionTitle}
-          </motion.p>
 
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-4 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold uppercase leading-none tracking-tight text-paper"
+            className="mt-4 font-display text-[clamp(1.5rem,3vw,2.25rem)] font-bold uppercase leading-[1.05] tracking-tight text-paper"
           >
             {copy.headline}
           </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-paper/85 md:text-base"
+          >
+            {copy.sub}
+          </motion.p>
+
+          {/* The two calls to action: the ask, and the appendix. */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+            className="mt-5 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href="#the-fuel"
+              className="inline-flex min-h-[44px] items-center bg-red px-5 py-3 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep md:text-[13px]"
+            >
+              {copy.ctaPrimary}
+            </a>
+            <Link
+              href="/detail"
+              className="inline-flex min-h-[44px] items-center border border-paper/40 px-5 py-3 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-paper md:text-[13px]"
+            >
+              {copy.ctaSecondary}
+            </Link>
+          </motion.div>
         </div>
 
       </div>

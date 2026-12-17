@@ -394,48 +394,6 @@ export function CanvasBlockGrid({
 }
 
 /**
- * StageTimeline — the go-to-market path shown as a set of stage cards.
- * The rising staircase graphic was removed; the cards carry the story.
- */
-export function StageTimeline({
-  stages,
-}: {
-  stages: { stage: string; scale: string; detail: string }[];
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    // `items-start` stops the short stage cards from stretching to the
-    // height of the tallest sibling, which left a blank panel beside the
-    // break-even card. The container keeps `bg-paper-2` rather than
-    // `bg-rule` so the area below the shorter cards reads as paper, not as
-    // a grey stripe; the `gap-px` hairlines still separate the cards.
-    <div
-      ref={ref}
-      className="grid items-start gap-px border border-rule bg-paper-2 md:grid-cols-2 lg:grid-cols-4"
-    >
-      {stages.map((s, i) => (
-        <motion.div
-          key={s.stage}
-          className="bg-paper-2 p-6"
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.5, delay: i * 0.1 }}
-        >
-          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-red">
-            Stage {i + 1}
-          </p>
-          <p className="mt-2 font-display text-lg font-bold tracking-tight text-ink">{s.stage}</p>
-          <p className="mt-3 font-display text-[15px] font-semibold text-ink">{s.scale}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.detail}</p>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
-/**
  * CompareBars — two-bar comparison (ours vs manual / now vs later).
  * Animates both bars and shows the delta between them.
  */

@@ -172,11 +172,27 @@ export function IncidentIcon({ className }: { className?: string }) {
   );
 }
 
+/**
+ * RoadmapIcon — a two-track path: the commercial line and the
+ * regulatory line, running in parallel.
+ */
+export function RoadmapIcon({ className }: { className?: string }) {
+  return (
+    <Svg className={className}>
+      <path d="M4 20 10 12l4 3 6-9" />
+      <circle cx="10" cy="12" r="1.6" fill={RED} stroke="none" />
+      <circle cx="20" cy="6" r="1.6" fill={RED} stroke="none" />
+      <path d="M3 21h18" />
+    </Svg>
+  );
+}
+
 export const generalIcons: Record<string, IconFn> = {
   Stage: StageIcon,
   "Prototypes built": PrototypeIcon,
   Burn: BurnIcon,
   Runway: RunwayIcon,
+  Roadmap: RoadmapIcon,
   "Granted IP": PatentIcon,
   "Accessible premium commute": ComfortIcon,
   "Ultra-low cost of ownership": CostIcon,
@@ -264,60 +280,5 @@ export function PrototypeCard({
         <p className="relative mt-4 text-[15px] leading-relaxed text-muted">{detail}</p>
       ) : null}
     </motion.div>
-  );
-}
-
-/**
- * ValuePropStrip — the product promises as an icon strip rather than a
- * plain bulleted list.
- *
- * The grid is 2 columns on small screens and 3 from `lg` up. When the
- * item count leaves a hole in the final row, the last item spans the
- * remaining columns so no empty bordered cell is rendered.
- */
-export function ValuePropStrip({ items }: { items: string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-
-  const last = items.length - 1;
-
-  // Columns left over in the final row, per breakpoint.
-  const lgRemainder = items.length % 3;
-  const smRemainder = items.length % 2;
-
-  return (
-    <div ref={ref} className="grid items-start gap-px border border-rule bg-paper-2 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item, i) => {
-        const Icon = generalIcons[item] ?? ComfortIcon;
-        // Only the final item can complete a short last row.
-        const isLast = i === last;
-        // Literal class names so Tailwind's scanner picks them up.
-        const lgSpanClass =
-          isLast && lgRemainder === 1
-            ? "lg:col-span-3"
-            : isLast && lgRemainder === 2
-              ? "lg:col-span-2"
-              : "";
-        const smSpanClass =
-          isLast && smRemainder === 1 ? "sm:col-span-2" : "";
-        const spanClass = `${smSpanClass} ${lgSpanClass}`.trim();
-        return (
-          <motion.div
-            key={item}
-            className={`group flex items-start gap-4 bg-paper-2 p-5 ${spanClass}`.trim()}
-            initial={{ opacity: 0, x: -12 }}
-            animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
-            transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-rule text-ink transition-colors group-hover:border-red group-hover:text-red">
-              <Icon className="h-4 w-4" />
-            </div>
-            {item && item.trim() ? (
-              <p className="text-[15px] font-medium leading-snug text-ink">{item}</p>
-            ) : null}
-          </motion.div>
-        );
-      })}
-    </div>
   );
 }

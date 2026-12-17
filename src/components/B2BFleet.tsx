@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 import {
   b2bFleet,
   b2bFeatures,
-  b2bSpecs,
+  platformSpecs,
+  rearModules,
   sectionCopy,
 } from "@/data/jedlikData";
 
 /**
- * Section 08 — the B2B fleet cut.
+ * Section 10 — the modular B2B architecture.
  *
  * The brief deck is written for investors. This section is the product
  * story only: the vehicle picture from the B2B Deck and the features a
@@ -21,8 +22,8 @@ import {
  * Split into two blocks, each its own full-viewport section so the
  * fit-to-viewport shell never crushes the picture or the feature lists:
  *
- *   Block A: the vehicle picture + the feature callouts it carries
- *   Block B: the vehicle specifications
+ *   Block A: the vehicle picture + the three rear modules + the spec strip
+ *   Block B: the cabin and cargo feature bands + the vehicle specifications
  */
 
 function Block({
@@ -91,17 +92,16 @@ export default function B2BFleet() {
 
   return (
     <>
-      {/* ---------------- Block A — the picture + the cabin features ---------------- */}
+      {/* ------------- Block A — the picture, the modules, the spec strip ------------- */}
       <Block>
         <p className="eyebrow">{sectionCopy.fleet.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
           {sectionCopy.fleet.headline}
         </h2>
-        <p className="mt-3 max-w-[52ch] text-[17px] text-muted md:text-[19px]">
+        <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
           {sectionCopy.fleet.sub}
         </p>
 
-        {/* The uploaded picture, with the cabin features it carries */}
         <div className="mt-5 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.32fr_1fr] lg:gap-8">
           <motion.figure
             initial={{ opacity: 0, y: 16 }}
@@ -136,11 +136,40 @@ export default function B2BFleet() {
             </figcaption>
           </motion.figure>
 
-          {/* The cabin features */}
-          <div className="space-y-4">
-            <FeatureBand title="Cabin" items={cabin} />
-          </div>
+          {/* The three bolt-on rear modules */}
+          <ul className="grid gap-px self-stretch bg-rule">
+            {rearModules.map((m, i) => (
+              <motion.li
+                key={m.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: i * 0.07 }}
+                className="bg-paper-2 p-3.5 md:p-4"
+              >
+                <span className="dot" aria-hidden="true" />
+                <h3 className="mt-2 font-display text-[15px] font-semibold uppercase leading-snug tracking-tight text-ink md:text-[16px]">
+                  {m.name}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted md:text-[15px]">
+                  {m.body}
+                </p>
+              </motion.li>
+            ))}
+          </ul>
         </div>
+
+        {/* The platform spec strip — the 80% every module shares. */}
+        <ul className="mt-5 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-6">
+          {platformSpecs.map((s) => (
+            <li key={s.label} className="bg-paper-2 p-3">
+              <p className="eyebrow">{s.label}</p>
+              <p className="mt-1 font-display text-[14px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
+                {s.value}
+              </p>
+            </li>
+          ))}
+        </ul>
       </Block>
 
       {/* ---------------- Block B — the vehicle specifications ---------------- */}
@@ -186,24 +215,26 @@ export default function B2BFleet() {
             </div>
           </div>
 
-          {/* Right: the specification table */}
+          {/* Right: the cabin band and the platform specifications */}
           <div>
-            <h3 className="font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-ink">
-              Vehicle specifications
+            <FeatureBand title="Cabin" items={cabin} />
+
+            <h3 className="mt-5 font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-ink">
+              Platform specifications
             </h3>
             {/* Two columns even on a phone: the cards are short, and a
                 single column would stretch the slide to six stacked rows. */}
             <div className="mt-2 grid items-start grid-cols-2 gap-px border border-rule bg-paper-2">
-              {b2bSpecs.map((s, i) => (
+              {platformSpecs.map((s, i) => (
                 <motion.div
-                  key={s.spec}
+                  key={s.label}
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="bg-paper p-3 md:p-4"
                 >
-                  <p className="eyebrow">{s.spec}</p>
+                  <p className="eyebrow">{s.label}</p>
                   <p className="mt-1.5 font-display text-[15px] font-bold leading-snug tracking-tight text-ink md:text-[16px]">
                     {s.value}
                   </p>

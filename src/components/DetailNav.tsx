@@ -17,18 +17,15 @@ import { brand } from "@/data/jedlikData";
 const SECTIONS = [
   { id: "snapshot", label: "Snapshot" },
   { id: "prototypes", label: "Prototypes" },
-  { id: "product", label: "Product" },
-  { id: "specifications", label: "Vehicle specifications" },
+  { id: "specifications", label: "Technical specifications" },
   { id: "model", label: "Business model" },
   { id: "revenue", label: "Revenue mix" },
-  { id: "economics", label: "Unit economics" },
-  { id: "manufacturing", label: "Dark factory" },
-  { id: "gtm", label: "Go to market" },
-  { id: "round", label: "The round" },
-  { id: "captable", label: "Cap table" },
-  { id: "operations", label: "Operations" },
+  { id: "economics", label: "Unit economics & pricing" },
+  { id: "manufacturing", label: "Manufacturing & service" },
+  { id: "regulatory", label: "Regulatory" },
   { id: "ip", label: "IP" },
-  { id: "projection", label: "Projection" },
+  { id: "risk", label: "Risk & mitigation" },
+  { id: "round", label: "Use of funds & cap table" },
 ];
 
 export default function DetailNav() {

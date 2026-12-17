@@ -1,7 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { steerByWire, crabWalk, sectionCopy, type CrabMode } from "@/data/jedlikData";
+import {
+  steerByWire,
+  crabWalk,
+  engineeringPillars,
+  sectionCopy,
+  type CrabMode,
+} from "@/data/jedlikData";
 
 /**
  * Crab-walk SVG diagram with mode-correct wheel animation.
@@ -150,6 +156,29 @@ export default function SteerByWire() {
             </ul>
           </motion.div>
         </div>
+
+        {/* The four engineering pillars — what the two diagrams above are
+            built on. */}
+        <ul className="mt-4 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {engineeringPillars.map((p, i) => (
+            <motion.li
+              key={p.title}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+              className="bg-paper-2 p-3.5 md:p-4"
+            >
+              <span className="dot" aria-hidden="true" />
+              <h3 className="mt-2.5 font-display text-[14px] font-semibold uppercase leading-snug tracking-tight text-ink md:text-[15px]">
+                {p.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-[15px]">
+                {p.body}
+              </p>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

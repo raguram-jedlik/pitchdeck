@@ -1,7 +1,10 @@
 # Jedlik Motors — Interactive Pitchdeck Website
 
 **Date:** 2026-08-05
-**Status:** Approved design, ready for implementation planning
+**Status:** Superseded — historical design record. The live deck was
+restructured to 14 sections in December 2026; see `pitch-jedlik-update-spec.md`
+for the current copy, the Year 1–5 roadmap and the current funding figures.
+Figures below are updated to match the live deck.
 
 ## Purpose
 
@@ -136,13 +139,11 @@ and return multiples count up as each card enters.
 
 | Stage | Figures | Milestones |
 |---|---|---|
-| FY2025 | Grants ₹26L | Prototype completed |
-| FY2026 Angel | ₹47L, valuation ₹4.67 Cr | MVP in progress |
-| **FY2026 Pre-seed — NOW** | **Ask ₹7 Cr · Valuation ₹75 Cr** | MVP completion · Testing & ARAI approval · Pilot production ready · Road-legal homologation |
-| FY2027 Seed Launch | Valuation ₹114.6 Cr · 24.5× | Own dark factory · Single city launch · OTA, stack + subsidy |
-| FY2028 Series-A | Valuation ₹286.5 Cr · 61.4× | 3× plant capacity · 3 metro expansion · In-house battery assembly |
-| FY2029 Series-A2 | Valuation ₹716.3 Cr · 153.4× | Full automation · BLDC motor line · 8 city expansion |
-| FY2030 Series-B | Valuation ₹1671.3 Cr · 357.9× | Own battery cell sourcing · 16 city hub · Long range variant |
+| Year 1 — Pre-Seed — NOW | **Ask ₹7 Cr · Valuation TBD (open to a priced round or iSAFE)** | MVP (DVT) completion · Initial tooling · ARAI L2 + Amendment testing (₹50L) · Paid Phase 1 campus pilots |
+| Year 2 — Seed | Ask ₹25 Cr | Hard tooling & body/canopy moulds · Assembly-Only Dark Factory (1,000+ units/yr) · Phase 2 B2B fleet launch |
+| Year 3 — Series A | 3× assembly capacity | Multi-city Phase 3 B2C launch (₹3.0L + BaaS, 120 km/hr) · OTA & progressive ADAS |
+| Year 4 — Series A2 | 8-city expansion | Localized powertrain & battery sourcing optimisation · Expanded urban autonomy stack |
+| Year 5 — Series B | 16-city hub — 25,000 units/yr | Long-range variant · Global GCC/SEA/EU high-speed road-legal homologation |
 
 Mobile: a scroll-snapped horizontal carousel opening on the NOW card, rather
 than a pinned timeline — pinning is unreliable on iOS Safari.

@@ -5,6 +5,7 @@ import { motion, animate } from "framer-motion";
 import {
   marketMetrics,
   geoExpansion,
+  geoExpansionSource,
   sectionCopy,
 } from "@/data/jedlikData";
 
@@ -130,6 +131,9 @@ export default function MarketSize() {
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">
           {sectionCopy.market.headline}
         </h2>
+        <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
+          {sectionCopy.market.sub}
+        </p>
 
         {/* Funnel — icon + count + description, aligned like the India stats below.
             Mobile: 2 cards in a row, the 3rd centered below at the same
@@ -189,6 +193,15 @@ export default function MarketSize() {
               </li>
             ))}
           </ul>
+
+          {/* The GCC is not a volume market — it is a heat market, and the
+              first two institutional conversations are already there. */}
+          <p className="mt-3 border-l-2 border-red pl-4 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
+            Plus GCC high-heat last-mile delivery fleets — where an enclosed,
+            climate-controlled vehicle is not a preference but a requirement.
+          </p>
+
+          <p className="mt-3 text-sm text-muted md:text-base">{geoExpansionSource}</p>
         </div>
       </div>
     </section>

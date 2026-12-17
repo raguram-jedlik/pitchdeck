@@ -4,35 +4,29 @@ import { brand } from "@/data/jedlikData";
 import {
   snapshot,
   prototypeBuilds,
-  vehicleSpecs,
-  valueProposition,
+  platformCore,
+  speedTiers,
+  autonomyLadder,
   canvasBlocks,
   revenueStreams,
   unitEconomics,
-  darkFactory,
-  goToMarket,
-  fundUse,
-  capTable,
-  operations,
+  manufacturing,
+  regulatory,
   patents,
-  milestones,
+  riskRegister,
+  fundUse,
+  roundSummary,
+  capTable,
 } from "@/data/detailData";
 import DetailNav from "@/components/DetailNav";
 import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
-import {
-  AnimatedBar,
-  ColumnChart,
-  CountUpNumber,
-  DonutChart,
-  LineChart,
-} from "@/components/charts/ChartParts";
+import { AnimatedBar, DonutChart } from "@/components/charts/ChartParts";
 import { SpecTile } from "@/components/charts/SpecVisuals";
 import {
   CanvasWheel,
   CanvasBlockGrid,
-  StageTimeline,
 } from "@/components/charts/DiagramParts";
-import { IconStat, PrototypeCard, ValuePropStrip } from "@/components/charts/IconStats";
+import { IconStat, PrototypeCard } from "@/components/charts/IconStats";
 import InvestButton from "@/components/InvestButton";
 import DeckShell from "@/components/DeckShell";
 
@@ -48,7 +42,7 @@ function isFounder(kind: string): boolean {
 export const metadata: Metadata = {
   title: `${brand.name} — Detailed Information`,
   description:
-    "The full investor detail for the e-POD: business model, unit economics, manufacturing plan, go-to-market, use of funds, cap table, operations, IP and the 14-year projection.",
+    "The full investor detail for the e-POD: technical specifications, business model, unit economics, manufacturing and service plan, homologation, IP, risk register, use of funds and cap table.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -153,33 +147,6 @@ function SectionPages({
   );
 }
 
-function Stat({
-  label,
-  value,
-  accent,
-  span = 1,
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-  span?: 1 | 2;
-}) {
-  return (
-    <div
-      className={`bg-paper-2 px-4 py-5 ${span === 2 ? "md:col-span-2" : ""}`}
-    >
-      <p className="eyebrow">{label}</p>
-      <p
-        className={`mt-2 font-display text-xl font-bold leading-tight tracking-tight md:text-2xl ${
-          accent ? "text-red" : "text-ink"
-        }`}
-      >
-        {value}
-      </p>
-    </div>
-  );
-}
-
 function Note({ children }: { children: React.ReactNode }) {
   // An empty note still paints a red-bordered panel — a visible empty box.
   // Skip it when there is nothing to say.
@@ -197,6 +164,14 @@ function Note({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * A two-column register.
+ *
+ * On a desktop it is a table. On a phone a 640px-wide table would have to
+ * scroll sideways inside the page, so below `md` each row becomes a
+ * stacked block with its own heading — the reader scrolls down, not
+ * sideways.
+ */
 function DataTable({
   head,
   rows,
@@ -205,38 +180,53 @@ function DataTable({
   rows: (string | number)[][];
 }) {
   return (
-    <div className="-mx-6 overflow-x-auto px-6 md:mx-0 md:px-0">
-      <table className="w-full min-w-[640px] border-collapse bg-paper-2 text-left">
-        <thead>
-          <tr>
-            {head.map((h) => (
-              <th
-                key={h}
-                className="border-b-2 border-ink pb-3 pr-6 font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b border-rule align-top">
-              {r.map((c, j) => (
-                <td
-                  key={j}
-                  className={`py-3.5 pr-6 text-[15px] leading-relaxed ${
-                    j === 0 ? "font-display font-semibold text-ink" : "text-muted"
-                  }`}
+    <>
+      {/* Phone — stacked. */}
+      <ul className="grid gap-px bg-rule md:hidden">
+        {rows.map((r, i) => (
+          <li key={i} className="bg-paper-2 p-4">
+            <p className="font-display text-[15px] font-bold leading-snug tracking-tight text-ink">
+              {r[0]}
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-muted">{r[1]}</p>
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop — the table. */}
+      <div className="-mx-6 hidden overflow-x-auto px-6 md:mx-0 md:block md:px-0">
+        <table className="w-full min-w-[640px] border-collapse bg-paper-2 text-left">
+          <thead>
+            <tr>
+              {head.map((h) => (
+                <th
+                  key={h}
+                  className="border-b-2 border-ink pb-3 pr-6 font-display text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink"
                 >
-                  {c}
-                </td>
+                  {h}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-b border-rule align-top">
+                {r.map((c, j) => (
+                  <td
+                    key={j}
+                    className={`py-3.5 pr-6 text-[15px] leading-relaxed ${
+                      j === 0 ? "font-display font-semibold text-ink" : "text-muted"
+                    }`}
+                  >
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -260,10 +250,11 @@ export default function DetailPage() {
             picture
           </h1>
           <p className="mt-6 max-w-[60ch] text-sm leading-relaxed text-muted md:text-base">
-            Everything behind the brief deck: the business model, the cost curve, how the
-            factory is built, where the money goes, who owns what, and the fourteen-year
-            projection. Every figure here comes from the company&rsquo;s own records and
-            founder-confirmed numbers.
+            Everything behind the brief deck: the technical specifications, the
+            business model, the cost curve, how the factory is built, where the
+            money goes, who owns what, and what could go wrong. Every figure
+            here comes from the company&rsquo;s own records and founder-confirmed
+            numbers.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
@@ -315,44 +306,76 @@ export default function DetailPage() {
             <PrototypeCard key={b.name} name={b.name} detail={b.detail} index={i} />
           ))}
         </div>
-
       </Section>
 
-      {/* ---------- 03 Product ---------- */}
-      <Section
-        id="product"
-        index="03"
-        eyebrow="Product"
-        title="What the e-POD is"
-        lede="A fully enclosed two-wheeled electric vehicle. Weather protection at two-wheeler scale."
-      >
-        <div>
-          <p className="eyebrow">What it promises</p>
-          <div className="mt-5">
-            <ValuePropStrip items={valueProposition} />
-          </div>
-        </div>
-      </Section>
-
-      {/* ---------- 04 Vehicle specifications ---------- */}
-      <Section
+      {/* ---------- 03 Technical specifications (phased) ---------- */}
+      <SectionPages
         id="specifications"
-        index="04"
-        eyebrow="Vehicle specifications"
-        title="Technical specifications"
-        lede="The measured and targeted specifications of the e-POD."
-      >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {vehicleSpecs.map((s, i) => (
-            <SpecTile key={s.spec} spec={s.spec} value={s.value} index={i} />
-          ))}
-        </div>
-      </Section>
+        index="03"
+        eyebrow="Technical specifications"
+        title="One platform, phased in"
+        lede="The platform core is fixed; the speed tier and the autonomy level are software-governed and phased."
+        blocks={[
+          {
+            key: "core",
+            label: "Platform core",
+            node: (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {platformCore.map((s, i) => (
+                  <SpecTile key={s.spec} spec={s.spec} value={s.value} index={i} />
+                ))}
+              </div>
+            ),
+          },
+          {
+            key: "tiers",
+            label: "Software-governed speed tiers",
+            node: (
+              <div className="grid gap-px border border-rule bg-rule md:grid-cols-3">
+                {speedTiers.map((t) => (
+                  <div key={t.tier} className="bg-paper-2 p-6">
+                    <p className="font-display text-3xl font-bold tracking-tight text-red">
+                      {t.tier}
+                    </p>
+                    <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink">
+                      {t.label}
+                    </p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                      {t.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          {
+            key: "autonomy",
+            label: "The autonomy ladder",
+            node: (
+              <div className="grid gap-px border border-rule bg-rule md:grid-cols-3">
+                {autonomyLadder.map((a) => (
+                  <div key={a.stage} className="bg-paper-2 p-6">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-red">
+                      {a.stage}
+                    </p>
+                    <p className="mt-2 font-display text-lg font-bold leading-snug tracking-tight text-ink">
+                      {a.title}
+                    </p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                      {a.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+        ]}
+      />
 
-      {/* ---------- 05 Business model ---------- */}
+      {/* ---------- 04 Business model ---------- */}
       <SectionPages
         id="model"
-        index="05"
+        index="04"
         eyebrow="Business model"
         title="How the business is put together"
         lede="The nine blocks of the business model canvas, as the founders have framed them."
@@ -385,13 +408,13 @@ export default function DetailPage() {
         ]}
       />
 
-      {/* ---------- 06 Revenue mix ---------- */}
+      {/* ---------- 05 Revenue mix ---------- */}
       <Section
         id="revenue"
-        index="06"
+        index="05"
         eyebrow="Revenue mix"
         title="Where the money comes from"
-        lede="Vehicle sales carry the business. The rest is the recurring layer that builds on top of a growing fleet."
+        lede="Vehicle and fleet sales carry the business. The rest is the recurring layer that builds on top of a growing fleet."
       >
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
           <DonutChart
@@ -400,7 +423,7 @@ export default function DetailPage() {
               value: r.share,
               color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
             }))}
-            centreLabel="Vehicle sales"
+            centreLabel="Vehicle & fleet sales"
             centreValue={`${revenueStreams[0].share}%`}
           />
 
@@ -423,73 +446,136 @@ export default function DetailPage() {
         </div>
       </Section>
 
-      {/* ---------- 07 Unit economics ---------- */}
-      {/*
-        * One screen, three numbers and the note that explains them. The
-        * production plan that used to follow on a second screen is gone,
-        * and so is the line that repeated the three numbers back at the
-        * reader — the tiles are the statement.
-        */}
+      {/* ---------- 06 Unit economics & pricing ---------- */}
       <Section
         id="economics"
-        index="07"
-        eyebrow="Unit economics"
+        index="06"
+        eyebrow="Unit economics & pricing"
         title="What one vehicle costs, and what it earns"
+        lede="One battery-included BOM, three pricing models — one per phase."
       >
         <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-3">
-          <Stat label="BOM cost" value={unitEconomics.bomTotal} accent />
-          <Stat label="Gross margin" value={unitEconomics.grossMargin} accent />
-          <Stat label="Final cost" value={unitEconomics.sellPrice} />
+          {unitEconomics.phases.map((p) => (
+            <div key={p.phase} className="bg-paper-2 px-4 py-5">
+              <p className="eyebrow">{p.phase}</p>
+              <p className="mt-2 font-display text-xl font-bold leading-tight tracking-tight text-ink md:text-2xl">
+                {p.price}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-base">
+                {p.model}
+              </p>
+              <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.12em] text-red">
+                {p.margin}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 border border-rule bg-paper-2 px-4 py-3">
+          <span className="eyebrow">BOM, including the 10 kWh battery</span>
+          <span className="font-display text-2xl font-bold tracking-tight text-red">
+            {unitEconomics.bom}
+          </span>
+          <span className="text-sm text-muted md:text-base">{unitEconomics.bomNote}</span>
         </div>
 
         <Note>{unitEconomics.note}</Note>
       </Section>
 
-      {/* ---------- 08 Manufacturing ---------- */}
-      <SectionPages
-        id="manufacturing"
-        index="08"
-        eyebrow="Manufacturing"
-        title="The dark factory"
-        blocks={[
-          {
-            key: "headline",
-            label: "The dark factory at a glance",
-            node: (
-              <>
-                <p className="font-display text-2xl font-bold uppercase tracking-tight text-ink md:text-3xl">
-                  {darkFactory.headline}
-                </p>
-
-                <div className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-3">
-                  <Stat label="Staff" value={darkFactory.staff} accent />
-                  <Stat label="CapEx (whole factory)" value={darkFactory.capex} accent />
-                  <Stat label="Output" value={darkFactory.output} />
-                </div>
-
-                <p className="mt-6 text-[15px] leading-relaxed text-muted">{darkFactory.roi}</p>
-              </>
-            ),
-          },
-        ]}
-      />
-
-      {/* ---------- 09 Go to market ---------- */}
+      {/* ---------- 07 Manufacturing & service ---------- */}
       <Section
-        id="gtm"
-        index="09"
-        eyebrow="Go to market"
-        title="The path from pilot to break-even"
-        lede="Four stages, each with a different scale and a different commercial model."
+        id="manufacturing"
+        index="07"
+        eyebrow="Manufacturing & service"
+        title="Asset-light by design"
+        lede="No stamping, no paint shop, no owned service network on the balance sheet."
       >
-        <StageTimeline stages={goToMarket} />
+        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
+          {[
+            manufacturing.parts,
+            manufacturing.factory,
+            manufacturing.service,
+            manufacturing.tyres,
+            manufacturing.redundancy,
+          ].map((o) => (
+            <div key={o.title} className="bg-paper-2 p-6">
+              <h3 className="font-display text-base font-bold tracking-tight text-ink">
+                {o.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{o.body}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
-      {/* ---------- 10 The round ---------- */}
+      {/* ---------- 08 Regulatory & homologation ---------- */}
+      <Section
+        id="regulatory"
+        index="08"
+        eyebrow="Regulatory & homologation"
+        title={regulatory.category}
+        lede={regulatory.body}
+      >
+        <div className="grid gap-px border border-rule bg-rule md:grid-cols-3">
+          {regulatory.items.map((o) => (
+            <div key={o.title} className="bg-paper-2 p-6">
+              <h3 className="font-display text-base font-bold leading-snug tracking-tight text-ink">
+                {o.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{o.body}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ---------- 09 Intellectual property ---------- */}
+      <Section
+        id="ip"
+        index="09"
+        eyebrow="Intellectual property"
+        title="Two patents"
+        lede="One granted, one published and under examination. International filings are funded by this round."
+      >
+        <div className="grid gap-6 md:grid-cols-2">
+          {patents.map((p) => (
+            <div key={p.title} className="border border-rule bg-paper-2 p-6">
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <h3 className="min-w-0 font-display text-base font-bold leading-snug tracking-tight text-ink">
+                  {p.title}
+                </h3>
+                <span
+                  className={`shrink-0 whitespace-normal px-2.5 py-1 text-left font-display text-[0.75rem] font-bold uppercase leading-tight tracking-[0.16em] ${
+                    p.status === "Granted" ? "bg-red text-paper" : "border border-rule text-muted"
+                  }`}
+                >
+                  {p.status}
+                </span>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{p.detail}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ---------- 10 Risk & mitigation ---------- */}
+      <Section
+        id="risk"
+        index="10"
+        eyebrow="Risk & mitigation"
+        title="The four risks, and what we have already done about them"
+        lede="Each risk is named, and each has a mitigation that is funded or built — not a intention."
+      >
+        <DataTable
+          head={["Key Risk", "Concrete Mitigation"]}
+          rows={riskRegister.map((r) => [r.risk, r.mitigation])}
+        />
+      </Section>
+
+      {/* ---------- 11 Use of funds & cap table ---------- */}
       <SectionPages
         id="round"
-        index="10"
-        eyebrow="The round"
+        index="11"
+        eyebrow="Use of funds & cap table"
         title="₹7 crore, and exactly what it buys"
         lede="Every rupee is assigned to a named use. This is the plan, not the intention."
         blocks={[
@@ -506,17 +592,18 @@ export default function DetailPage() {
                       value: f.percent,
                       color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
                     }))}
-                    centreLabel="Headcount only"
-                    centreValue="₹7 Cr"
+                    centreLabel={roundSummary.window}
+                    centreValue={roundSummary.ask}
                     showLegend={false}
                     bare
                   />
                   <p className="mt-5 text-sm leading-relaxed text-muted">
                     <span className="font-display font-bold uppercase tracking-[0.16em] text-ink">
-                      Headcount and salaries only.
+                      {roundSummary.valuation}.
                     </span>{" "}
-                    This split covers people — engineering, product, sales and operations.
-                    The rest of the round goes to the factory, tooling and working capital.
+                    The split covers the production-intent MVP and initial tooling,
+                    the engineering and autonomy team, the ARAI/GARC testing and IP
+                    budget, and the Year 1 campus pilot operations and buffer.
                   </p>
                 </div>
 
@@ -547,155 +634,50 @@ export default function DetailPage() {
               </div>
             ),
           },
-        ]}
-      />
-
-      {/* ---------- 11 Cap table ---------- */}
-      <Section
-        id="captable"
-        index="11"
-        eyebrow="Cap table"
-        title="Who owns the company"
-        lede="Founders hold 87%. The incubator and the three angels hold the balance."
-      >
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-          <DonutChart
-            size={280}
-            slices={capTable.map((h) => ({
-              label: h.name,
-              value: h.percent,
-              color: isFounder(h.kind) ? "red" : "ink",
-            }))}
-            centreLabel="Founders hold"
-            centreValue="87%"
-            showLegend={false}
-            bare
-          />
-
-          <div className="space-y-4">
-            {capTable.map((h) => (
-              <div key={h.name}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <div>
-                    <span
-                      className={`text-sm font-medium ${
-                        isFounder(h.kind) ? "text-red" : "text-ink"
-                      }`}
-                    >
-                      {h.name}
-                    </span>
-                    <span className="ml-2 text-xs text-muted">{h.kind}</span>
-                  </div>
-                  <span className="font-display text-sm font-bold text-ink">{h.percent}%</span>
-                </div>
-                <AnimatedBar
-                  percent={h.percent}
-                  color={isFounder(h.kind) ? "red" : "ink"}
-                  height="h-2"
-                  className="mt-1.5"
+          {
+            key: "captable",
+            label: "Who owns the company",
+            node: (
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+                <DonutChart
+                  size={280}
+                  slices={capTable.map((h) => ({
+                    label: h.name,
+                    value: h.percent,
+                    color: isFounder(h.kind) ? "red" : "ink",
+                  }))}
+                  centreLabel="Founders hold"
+                  centreValue="87%"
+                  showLegend={false}
+                  bare
                 />
-              </div>
-            ))}
-          </div>
-        </div>
-      </Section>
 
-      {/* ---------- 12 Operations and supply chain ---------- */}
-      <Section
-        id="operations"
-        index="12"
-        eyebrow="Operations and supply chain"
-        title="How the company operates"
-        lede="Deliberately asset-light where it does not need to be, and rigorous where safety demands it."
-      >
-        <div className="grid gap-px border border-rule bg-rule md:grid-cols-2">
-          {operations.map((o) => (
-            <div key={o.title} className="bg-paper-2 p-6">
-              <h3 className="font-display text-base font-bold tracking-tight text-ink">
-                {o.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{o.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ---------- 13 IP ---------- */}
-      <Section
-        id="ip"
-        index="13"
-        eyebrow="Intellectual property"
-        title="Two patents"
-        lede="One granted, one published and under examination. International filings are funded by this round."
-      >
-        <div className="grid gap-6 md:grid-cols-2">
-          {patents.map((p) => (
-            <div key={p.title} className="border border-rule bg-paper-2 p-6">
-              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                <h3 className="min-w-0 font-display text-base font-bold leading-snug tracking-tight text-ink">
-                  {p.title}
-                </h3>
-                <span
-                  className={`shrink-0 whitespace-normal px-2.5 py-1 text-left font-display text-[0.75rem] font-bold uppercase leading-tight tracking-[0.16em] ${
-                    p.status === "Granted" ? "bg-red text-paper" : "border border-rule text-muted"
-                  }`}
-                >
-                  {p.status}
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted">{p.detail}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ---------- 14 Projection ---------- */}
-      <SectionPages
-        id="projection"
-        index="14"
-        eyebrow="Financial projection"
-        title="The projection"
-        lede="Revenue and valuation against years counted from Year 1, the start of the plan. Figures in USD at ₹83 to the dollar."
-        blocks={[
-          {
-            key: "chart",
-            label: "Revenue and valuation, on a log scale",
-            node: (
-              <div className="mt-10">
-                <p className="eyebrow">Revenue and valuation, on a log scale</p>
-                <div className="mt-5">
-                  <LineChart
-                    labels={milestones.map((_, i) => `Year ${i + 1}`)}
-                    series={[
-                      {
-                        name: "Revenue",
-                        color: "red",
-                        points: milestones.map((m) => ({ y: Number(m.revenueValue) })),
-                      },
-                      {
-                        name: "Valuation",
-                        color: "ink",
-                        points: milestones.map((m) => ({ y: Number(m.valuationValue) })),
-                      },
-                    ]}
-                    format="usdM"
-                    height={280}
-                  />
+                <div className="space-y-4">
+                  {capTable.map((h) => (
+                    <div key={h.name}>
+                      <div className="flex items-baseline justify-between gap-4">
+                        <div>
+                          <span
+                            className={`text-sm font-medium ${
+                              isFounder(h.kind) ? "text-red" : "text-ink"
+                            }`}
+                          >
+                            {h.name}
+                          </span>
+                          <span className="ml-2 text-xs text-muted">{h.kind}</span>
+                        </div>
+                        <span className="font-display text-sm font-bold text-ink">{h.percent}%</span>
+                      </div>
+                      <AnimatedBar
+                        percent={h.percent}
+                        color={isFounder(h.kind) ? "red" : "ink"}
+                        height="h-2"
+                        className="mt-1.5"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
-            ),
-          },
-          {
-            key: "note",
-            label: "What the forecast depends on",
-            node: (
-              <Note>
-                Breakeven lands in Year 8–10. Gross margin starts at 52% on a ₹1.2 L
-                BOM and widens further as tooling and sub-assembly costs come down.
-                Across the same period, capital raised grows steadily while valuation
-                compounds far faster — that multiple expansion is what the plan
-                depends on.
-              </Note>
             ),
           },
         ]}

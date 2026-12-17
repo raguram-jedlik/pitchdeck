@@ -42,7 +42,7 @@ export default function KnowMoreCta() {
           </span>
         </Link>
         <p className="mt-3 text-sm text-muted md:text-base">
-          The full picture — model, economics, factory, round, projection.
+          The full picture — specifications, model, economics, factory, round and risk.
         </p>
       </motion.div>
     </div>
