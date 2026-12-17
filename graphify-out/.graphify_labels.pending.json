@@ -1,4 +1,5 @@
 {
+  "1": "SteerByWire",
   "4": "jedlikData.ts",
   "8": "layout.tsx",
   "9": "Anna Incubator (SVG wordmark)",
@@ -7,6 +8,7 @@
   "12": "optimize-pdf.js",
   "14": "package.json",
   "15": "Feedback.tsx",
+  "16": "app/page.tsx",
   "17": "compilerOptions",
   "18": "IconStats.tsx",
   "19": "SpecVisuals.tsx",
@@ -27,7 +29,17 @@
   "35": "ref_path",
   "51": "puppeteer-core",
   "52": "diag-hero.js",
-  "53": "shot.js",
+  "53": "Part 1: Main Deck (`/`) — 14-Section Structure & Exact Copy",
   "54": "shot-section.js",
-  "55": "shots.js"
+  "55": "shots.js",
+  "56": "Home",
+  "57": "Footer (close) component",
+  "58": "framer-motion",
+  "59": "Positioning Section",
+  "60": "B2BFleet.tsx",
+  "61": "e-Pod Silhouette (transparent PNG)",
+  "62": "Crab-Walk Steering",
+  "63": "MediaCoverage.tsx",
+  "64": "check-overflow.js",
+  "65": "shot-hero.js"
 }

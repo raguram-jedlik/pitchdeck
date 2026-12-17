@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1797439239.1455781,
-    "seen": 1797439394.12384,
-    "ast_hash": "00904ec05682932e3e405ab9fb365426",
+    "mtime": 1797441316.4833245,
+    "seen": 1797481605.153048,
+    "ast_hash": "0e8aa5b149419ccadd6ffe107efb8379",
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797438420.775438,
-    "seen": 1797438612.902949,
-    "ast_hash": "776f010ba7c2188e8fc396866dd65d1a",
+    "mtime": 1797441334.0752807,
+    "seen": 1797481605.153069,
+    "ast_hash": "781246495d83e84bb159f3368f9baf8c",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/components/ProductReveal.tsx": {
-    "mtime": 1797428275.2197764,
-    "seen": 1797432181.045434,
-    "ast_hash": "92f73b2d379c028220be7247a63e68aa",
+    "mtime": 1797441334.0758872,
+    "seen": 1797481605.153075,
+    "ast_hash": "00a9642062bf64cc2311fe112c958f50",
     "semantic_hash": ""
   },
   "src/components/MarketSize.tsx": {
@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "src/data/jedlikData.ts": {
-    "mtime": 1797440050.3751795,
-    "seen": 1797440609.2889202,
-    "ast_hash": "ab75e6eb5f870e5bfbb699cbf682977d",
+    "mtime": 1797441334.0771055,
+    "seen": 1797481605.153087,
+    "ast_hash": "1d231e87f57a9ea8901160673ff72aa9",
     "semantic_hash": ""
   },
   "README.md": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1797438148.0362039,
-    "seen": 1797438612.9029288,
-    "ast_hash": "d3c29e44f2b36c0fa9ffb8e8f7d0a5cf",
+    "mtime": 1797481137.6878252,
+    "seen": 1797481605.1530461,
+    "ast_hash": "b701cf69bc3fed1c31bcb77f6b731391",
     "semantic_hash": ""
   },
   "package.json": {
@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "src/components/B2BFleet.tsx": {
-    "mtime": 1797431594.55312,
-    "seen": 1797432181.045423,
-    "ast_hash": "56d7da632eef454f3d7e626fb2a7f84e",
+    "mtime": 1797441334.076111,
+    "seen": 1797481605.153065,
+    "ast_hash": "c9ff14d26a5250c5d774bbb583f26082",
     "semantic_hash": ""
   },
   "src/components/BuildingEPod.tsx": {
@@ -570,27 +570,27 @@
     "semantic_hash": ""
   },
   "src/components/Feedback.tsx": {
-    "mtime": 1797428275.2185762,
-    "seen": 1797432181.045425,
-    "ast_hash": "47b9ef503949ef5bbcd05ef45959c47a",
+    "mtime": 1797441334.0766187,
+    "seen": 1797481605.153068,
+    "ast_hash": "ebba3d15de17716eac5b26abeb01963c",
     "semantic_hash": ""
   },
   "src/components/InvestButton.tsx": {
-    "mtime": 1797428275.2191024,
-    "seen": 1797432181.045428,
+    "mtime": 1797441334.0768843,
+    "seen": 1797481605.15307,
     "ast_hash": "dbba9bbb5aa7010378525ab9e6f12464",
     "semantic_hash": ""
   },
   "src/components/KnowMoreCta.tsx": {
-    "mtime": 1797428275.2192032,
-    "seen": 1797432181.045429,
-    "ast_hash": "a2f21a6dc049f783d905dbd1dfd42fcd",
+    "mtime": 1797441334.076785,
+    "seen": 1797481605.1530712,
+    "ast_hash": "d5a88f2b8582f7f51027c59c3891ba5d",
     "semantic_hash": ""
   },
   "src/components/MediaCoverage.tsx": {
-    "mtime": 1797428275.2194726,
-    "seen": 1797432181.0454311,
-    "ast_hash": "c702bb4132a9f43c04346a1688c8a561",
+    "mtime": 1797441334.0763187,
+    "seen": 1797481605.153072,
+    "ast_hash": "e433d7cd9e0fa229ceede17eae70fc6e",
     "semantic_hash": ""
   },
   "src/components/RevealHeadline.tsx": {
@@ -618,15 +618,15 @@
     "semantic_hash": ""
   },
   "src/components/Traction.tsx": {
-    "mtime": 1797431634.712222,
-    "seen": 1797432181.045454,
-    "ast_hash": "8b38395fae8818bf5dbffa53f101621c",
+    "mtime": 1797441334.0755599,
+    "seen": 1797481605.1530812,
+    "ast_hash": "e6d18a387ee54ec9db2102686587778b",
     "semantic_hash": ""
   },
   "src/components/Validation.tsx": {
-    "mtime": 1797433435.010045,
-    "seen": 1797433798.1833549,
-    "ast_hash": "a210e42d94dc1bfed11e547034b5ddfe",
+    "mtime": 1797441340.288102,
+    "seen": 1797481605.1530821,
+    "ast_hash": "5b5ff88836f22b3f6aa8a11396bedee8",
     "semantic_hash": ""
   },
   "src/components/charts/ChartParts.tsx": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "src/components/charts/DiagramParts.tsx": {
-    "mtime": 1797428275.2208295,
-    "seen": 1797432181.045457,
-    "ast_hash": "eb29417c4d13630a9a271bc8e345eadf",
+    "mtime": 1797480863.821001,
+    "seen": 1797481605.1530828,
+    "ast_hash": "601ef18136ec69e4093fd91eb9be7b8c",
     "semantic_hash": ""
   },
   "src/components/charts/IconStats.tsx": {
@@ -654,15 +654,15 @@
     "semantic_hash": ""
   },
   "src/components/charts/ValidationCollage.tsx": {
-    "mtime": 1797431648.0121813,
-    "seen": 1797432181.045459,
-    "ast_hash": "092ea26f8c685736599694d266028eeb",
+    "mtime": 1797441345.4241145,
+    "seen": 1797481605.153086,
+    "ast_hash": "06d21a8746dd07c5a1481cbc6ac4b81b",
     "semantic_hash": ""
   },
   "src/data/detailData.ts": {
-    "mtime": 1797433153.5480716,
-    "seen": 1797433798.183359,
-    "ast_hash": "5ad73a02c1892b902ba31a3624ca5ce2",
+    "mtime": 1797441348.7833602,
+    "seen": 1797481605.153086,
+    "ast_hash": "4143c3fef1f550121a43ec43edae674d",
     "semantic_hash": ""
   },
   "src/hooks/useFitScale.ts": {
@@ -1059,6 +1059,30 @@
     "mtime": 1797438029.787486,
     "seen": 1797438612.903062,
     "ast_hash": "2e01cb2d41c6607371f2c3cfd18e49a4",
+    "semantic_hash": ""
+  },
+  "scripts/audit-detail.js": {
+    "mtime": 1797479467.4584758,
+    "seen": 1797481605.153054,
+    "ast_hash": "def59cc302d8fb8c771a2a6673cbd278",
+    "semantic_hash": ""
+  },
+  "scripts/measure-glyphs.js": {
+    "mtime": 1797479868.9416978,
+    "seen": 1797481605.153058,
+    "ast_hash": "f22bd5d93385595ce32f9ccd65d70d2e",
+    "semantic_hash": ""
+  },
+  "scripts/probe-width.js": {
+    "mtime": 1797479701.75968,
+    "seen": 1797481605.1530602,
+    "ast_hash": "9adb488f012f72f817d557ecc023f953",
+    "semantic_hash": ""
+  },
+  "scripts/shots.js": {
+    "mtime": 1797481246.5314677,
+    "seen": 1797481605.153064,
+    "ast_hash": "f93a24ecf9f61d11c961f2d287d31f2d",
     "semantic_hash": ""
   },
   "package-lock.json": {
