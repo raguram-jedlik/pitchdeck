@@ -136,7 +136,7 @@ export default function BuildingEPod() {
                      marquee scrolled past blank frames. Every photo in the
                      track is needed, so they are all fetched up front; the
                      set is ~1.8MB in total, compressed for exactly this. */
-                  className="h-52 w-80 shrink-0 object-cover sm:h-64 sm:w-96 md:h-[22rem] md:w-[30rem] lg:h-[28rem] lg:w-[38rem]"
+                  className="h-52 w-80 shrink-0 object-cover sm:h-64 sm:w-96 md:h-[22rem] md:w-[30rem] lg:h-[25rem] lg:w-[38rem]"
                 />
               ))}
             </div>

@@ -11,7 +11,7 @@ function PersonaDonut({ share, accent }: { share: number; accent: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [draw, setDraw] = useState(0);
-  const size = 120;
+  const size = 88;
   const radius = size / 2 - 10;
   const circumference = 2 * Math.PI * radius;
   const pct = share / 100;
@@ -80,7 +80,7 @@ function LtvBar({ ltv }: { ltv: string }) {
   };
   const fill = range[ltv] ?? 0.5;
   return (
-    <div className="mt-1.5 h-1.5 w-full bg-rule">
+    <div className="mt-1 h-1.5 w-full bg-rule">
       <div
         className="h-full bg-ink"
         style={{ width: `${fill * 100}%` }}
@@ -99,14 +99,14 @@ export default function Personas() {
         </h2>
 
         {/* The Years 1–2 wedge — the buyers who come first. */}
-        <div className="mt-4 border-l-2 border-red bg-paper-2/70 px-4 py-3">
+        <div className="mt-2 border-l-2 border-red bg-paper-2/70 px-4 py-1.5">
           <h3 className="font-display text-[14px] font-semibold uppercase tracking-[0.16em] text-ink md:text-[15px]">
             {institutionalWedge.title}
           </h3>
-          <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
+          <p className="mt-0.5 max-w-[70ch] text-sm leading-relaxed text-muted md:text-base">
             {institutionalWedge.body}
           </p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
             {institutionalWedge.segments.map((s) => (
               <li
                 key={s}
@@ -119,11 +119,11 @@ export default function Personas() {
           </ul>
         </div>
 
-        <h3 className="mt-5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
+        <h3 className="mt-2.5 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
           Year 3+ — B2C Segments
         </h3>
 
-        <div className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-3">
+        <div className="mt-1 grid grid-cols-1 gap-px bg-rule sm:grid-cols-3">
           {personas.map((p, i) => (
             <motion.article
               key={p.title}
@@ -131,7 +131,7 @@ export default function Personas() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="bg-paper-2 p-3.5 md:p-5"
+              className="bg-paper-2 p-3 md:p-3"
             >
               <div className="flex items-baseline justify-between">
                 <span className="font-display text-[15px] font-bold text-red">
@@ -143,7 +143,7 @@ export default function Personas() {
               </div>
 
               {/* Infographic: donut for TAM share */}
-              <div className="mt-2.5 flex items-center gap-3 md:mt-3 md:gap-4">
+              <div className="mt-2 flex items-center gap-3 md:mt-2.5 md:gap-4">
                 <PersonaDonut share={p.share} accent={p.accent} />
                 <div className="flex-1">
                   <h3 className="font-display text-[17px] font-semibold uppercase leading-tight tracking-tight text-ink md:text-[19px]">
@@ -153,7 +153,7 @@ export default function Personas() {
                 </div>
               </div>
 
-              <dl className="mt-3 space-y-1.5 text-[15px] md:space-y-2 md:text-[17px]">
+              <dl className="mt-2 space-y-1 text-[15px] md:space-y-0.5 md:text-[17px]">
                 {[
                   ["Age", p.age],
                   ["Income", p.income],
@@ -169,7 +169,7 @@ export default function Personas() {
                 ))}
               </dl>
 
-              <div className="mt-2.5 border-t border-rule pt-2.5 md:mt-3 md:pt-3">
+              <div className="mt-1.5 border-t border-rule pt-1.5 md:mt-1.5 md:pt-1.5">
                 <div className="flex items-baseline justify-between">
                   <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
                     LTV
@@ -182,11 +182,11 @@ export default function Personas() {
               </div>
 
               {/* The problem this persona lives with, and why the e-POD answers it. */}
-              <div className="mt-3 border-t border-rule pt-3 md:mt-4 md:pt-4">
+              <div className="mt-1.5 border-t border-rule pt-1.5 md:mt-2 md:pt-2">
                 <p className="text-sm leading-relaxed text-muted md:text-base">
                   {p.pain}
                 </p>
-                <p className="mt-2.5 border-l-2 border-red pl-3 text-sm font-medium leading-relaxed text-ink md:text-base">
+                <p className="mt-2 border-l-2 border-red pl-3 text-sm font-medium leading-relaxed text-ink md:text-base">
                   {p.fit}
                 </p>
               </div>

@@ -95,14 +95,14 @@ export default function B2BFleet() {
       {/* ------------- Block A — the picture, the modules, the spec strip ------------- */}
       <Block>
         <p className="eyebrow">{sectionCopy.fleet.eyebrow}</p>
-        <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
+        <h2 className="display-lg mt-1 max-w-[30ch] text-ink">
           {sectionCopy.fleet.headline}
         </h2>
-        <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
+        <p className="mt-1 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
           {sectionCopy.fleet.sub}
         </p>
 
-        <div className="mt-5 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.32fr_1fr] lg:gap-8">
+        <div className="mt-3 grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.85fr_1fr] lg:gap-8">
           <motion.figure
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -126,7 +126,7 @@ export default function B2BFleet() {
                 priority
               />
             </div>
-            <figcaption className="mt-2.5 text-sm leading-relaxed text-muted md:text-base">
+            <figcaption className="mt-0.5 text-sm leading-relaxed text-muted md:text-base">
               <span className="font-display font-semibold uppercase tracking-[0.14em] text-ink">
                 {b2bFleet.config}
               </span>
@@ -145,13 +145,13 @@ export default function B2BFleet() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: i * 0.07 }}
-                className="bg-paper-2 p-3.5 md:p-4"
+                className="bg-paper-2 p-1 md:p-1.5"
               >
                 <span className="dot" aria-hidden="true" />
-                <h3 className="mt-2 font-display text-[15px] font-semibold uppercase leading-snug tracking-tight text-ink md:text-[16px]">
+                <h3 className="mt-0.5 font-display text-[15px] font-semibold uppercase leading-snug tracking-tight text-ink md:text-[16px]">
                   {m.name}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted md:text-[15px]">
+                <p className="mt-0.5 text-sm leading-relaxed text-muted md:text-[15px]">
                   {m.body}
                 </p>
               </motion.li>
@@ -160,11 +160,11 @@ export default function B2BFleet() {
         </div>
 
         {/* The platform spec strip — the 80% every module shares. */}
-        <ul className="mt-5 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-3 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-6">
           {platformSpecs.map((s) => (
-            <li key={s.label} className="bg-paper-2 p-3">
+            <li key={s.label} className="bg-paper-2 p-1">
               <p className="eyebrow">{s.label}</p>
-              <p className="mt-1 font-display text-[14px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
+              <p className="mt-0.5 font-display text-[14px] font-bold leading-snug tracking-tight text-ink md:text-[15px]">
                 {s.value}
               </p>
             </li>

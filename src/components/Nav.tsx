@@ -72,22 +72,39 @@ export default function Nav() {
           overFooter ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        {/* The header's contents sit in the deck's own measure, so the
-            logo lines up with the wordmark below it and the CTA with the
-            right edge of the content. The header is fixed and spans the
-            viewport, while the deck's column is centred and 1180px wide
-            — on a wide screen the two used to sit at different edges. */}
-        <div className="mx-auto flex w-full max-w-deck items-start justify-between gap-3">
-          <a
-            href="#title"
-            aria-label={`${brand.name} — home`}
-            className={`flex min-h-[44px] items-center transition-opacity duration-300 ${
-              overHero ? "pointer-events-none opacity-0" : "opacity-100"
-            }`}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logo-cropped.png" alt={brand.name} className="h-9 w-auto md:h-16" />
-          </a>
+        {/* The logo sits at the viewport's left edge, the way the detail
+            deck's header does, and NOT in the deck's own measure.
+
+            Inside the measure it landed exactly on top of every
+            section's eyebrow: the logo's wordmark and its "Redefine the
+            class." line sat over "SECTION 09 — TRACTION & VALIDATION",
+            because the section's first line starts directly under the
+            fixed header and passes under it as the deck scrolls.
+
+            Out here at the edge it has the gutter to itself — and small
+            enough (48px) to clear the content column's left edge (130px
+            on a 1440px screen), so no section's first line can ever run
+            into it, however far the reader has scrolled.
+
+            On a phone the deck is an ordinary scrolling page, not a deck
+            of fixed slides: everything scrolls under the header, so a
+            logo pinned up there would sit permanently on top of the text
+            going past. The phone's header keeps the CTA alone; the cover
+            carries the wordmark. */}
+        <a
+          href="#title"
+          aria-label={`${brand.name} — home`}
+          className={`absolute left-6 top-2 hidden min-h-[44px] items-center transition-opacity duration-300 md:flex ${
+            overHero ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/logo-cropped.png" alt={brand.name} className="h-12 w-auto" />
+        </a>
+
+        {/* The CTA keeps the deck's measure: it lines up with the right
+            edge of the content below it. */}
+        <div className="mx-auto flex w-full max-w-deck items-start justify-end gap-3">
           <InvestButton />
         </div>
       </header>

@@ -140,64 +140,86 @@ export default function RoadmapScrolly() {
             </ol>
           </div>
 
-          {/* Desktop: vertical timeline */}
-          <div className="relative mt-6 hidden md:block">
-            {/* base rule */}
-            <div className="absolute top-0 bottom-0 left-2 w-px bg-rule md:left-3" />
-            {/* red fill */}
-            <motion.div
-              style={{ height: fillHeight }}
-              className="absolute top-0 left-2 w-px bg-red md:left-3"
-            />
+          {/* Desktop: the roadmap in two columns of milestones, each with
+              its own rule.
 
-            <ol className="flex flex-col gap-6">
-              {roadmap.map((m, i) => (
-                <motion.li
-                  key={`${m.year}-${m.label}-${i}`}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: i * 0.04 }}
-                  className="relative pl-10 md:pl-14"
-                >
-                  {/* Marker on the rule — big red disc for NOW, small black for others */}
-                  <span
-                    className={`absolute top-2 left-2 -translate-x-1/2 rounded-full md:left-3 ${
-                      m.isNow
-                        ? "h-3 w-3 bg-red shadow-[0_0_0_4px_rgba(229,9,30,0.2)]"
-                        : "h-2 w-2 bg-ink"
-                    }`}
-                  />
+              A single vertical column of five milestones is taller than
+              one screen, and the shell's answer to that is to scale the
+              whole section down — which shrinks the type in it, so the
+              Fuel's headline ends up smaller than every other section's.
+              Two columns hold the same five milestones, at the same type
+              size, in one screen. */}
+          <div className="relative mt-4 hidden md:block">
+            <div className="grid grid-cols-2 gap-x-8">
+              {[0, 1].map((col) => {
+                const items = roadmap.slice(col * 3, col * 3 + 3);
+                return (
+                  <div key={col} className="relative pl-9">
+                    {/* base rule */}
+                    <div className="absolute top-1 bottom-0 left-2 w-px bg-rule" />
+                    {/* red fill */}
+                    <motion.div
+                      style={{ height: fillHeight }}
+                      className="absolute top-1 left-2 w-px bg-red"
+                    />
 
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-                    <span
-                      className={`font-display text-[26px] font-bold tracking-tight md:text-[30px] ${
-                        m.isNow ? "text-red" : "text-ink"
-                      }`}
-                    >
-                      {m.year}
-                    </span>
-                    <span
-                      className={`font-display text-sm font-semibold uppercase tracking-[0.16em] md:text-base ${
-                        m.isNow ? "text-red" : "text-muted"
-                      }`}
-                    >
-                      {m.label}
-                    </span>
-                    {m.isNow && (
-                      <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-[0.18em] text-paper">
-                        Now
-                      </span>
-                    )}
+                    <ol className="flex flex-col gap-4">
+                      {items.map((m, i) => (
+                        <motion.li
+                          key={`${m.year}-${m.label}-${i}`}
+                          initial={{ opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, margin: "-60px" }}
+                          transition={{ duration: 0.5, delay: i * 0.04 }}
+                          className="relative"
+                        >
+                          {/* Marker on the rule — big red disc for NOW, small
+                              black for others. It sits on the column's rule,
+                              28px to the left of the milestone's text. */}
+                          <span
+                            className={`absolute top-2 left-[-28px] -translate-x-1/2 rounded-full ${
+                              m.isNow
+                                ? "h-3 w-3 bg-red shadow-[0_0_0_4px_rgba(229,9,30,0.2)]"
+                                : "h-2 w-2 bg-ink"
+                            }`}
+                          />
+
+                          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-5">
+                            <span
+                              className={`font-display text-[24px] font-bold tracking-tight md:text-[28px] ${
+                                m.isNow ? "text-red" : "text-ink"
+                              }`}
+                            >
+                              {m.year}
+                            </span>
+                            <span
+                              className={`font-display text-sm font-semibold uppercase tracking-[0.16em] md:text-base ${
+                                m.isNow ? "text-red" : "text-muted"
+                              }`}
+                            >
+                              {m.label}
+                            </span>
+                            {m.isNow && (
+                              <span className="inline-flex w-fit items-center bg-red px-2.5 py-1 font-display text-[13px] font-bold uppercase tracking-[0.18em] text-paper">
+                                Now
+                              </span>
+                            )}
+                          </div>
+                          {/* The milestones' points sit in two columns, so a
+                              milestone's four lines of detail take two
+                              rows instead of four. */}
+                          <ul className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-0.5 text-[14px] leading-snug text-ink md:text-[15px]">
+                            {m.points.map((p) => (
+                              <li key={p}>— {p}</li>
+                            ))}
+                          </ul>
+                        </motion.li>
+                      ))}
+                    </ol>
                   </div>
-                  <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-ink md:text-[17px]">
-                    {m.points.map((p) => (
-                      <li key={p}>— {p}</li>
-                    ))}
-                  </ul>
-                </motion.li>
-              ))}
-            </ol>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

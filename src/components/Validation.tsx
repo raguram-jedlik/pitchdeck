@@ -56,7 +56,7 @@ export default function Validation() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5 }}
-          className="mt-3"
+          className="mx-auto mt-3 max-w-[880px]"
         >
           <ValidationCollage
             tiles={validationHighlights}

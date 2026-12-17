@@ -1216,7 +1216,6 @@ export const sectionCopy = {
     headline: "TWO-WHEELER FOOTPRINT. CAR COMFORT. AUTONOMOUS READY.",
     sub: "Meet the e-POD — an 800 mm enclosed, climate-controlled electric two-wheeler with automatic landing gear, patented crab-walk steer-by-wire, and working campus autonomy.",
     ctaPrimary: "Invest in us",
-    ctaSecondary: "View appendix →",
   },
   problem: {
     eyebrow: "Section 02 — The Problem",

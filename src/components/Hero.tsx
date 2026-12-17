@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
@@ -107,7 +106,9 @@ export default function Hero() {
             {copy.sub}
           </motion.p>
 
-          {/* The two calls to action: the ask, and the appendix. */}
+          {/* The one call to action: the ask. The appendix is no longer
+              offered from the cover — the data room is one click away in
+              the header, and the cover carries a single, clear ask. */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -120,12 +121,6 @@ export default function Hero() {
             >
               {copy.ctaPrimary}
             </a>
-            <Link
-              href="/detail"
-              className="inline-flex min-h-[44px] items-center border border-paper/40 px-5 py-3 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:border-paper md:text-[13px]"
-            >
-              {copy.ctaSecondary}
-            </Link>
           </motion.div>
         </div>
 

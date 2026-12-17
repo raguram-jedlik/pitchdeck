@@ -37,9 +37,9 @@ function Tile({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className={`group flex flex-col bg-paper-2 p-3 ${span ?? ""}`}
+      className={`group flex flex-col bg-paper-2 p-2 ${span ?? ""}`}
     >
-      <div className="flex h-20 w-full items-center justify-center overflow-hidden bg-paper">
+      <div className="flex h-[58px] w-full items-center justify-center overflow-hidden bg-paper">
         {item.image ? (
           <img
             src={item.image}
@@ -57,7 +57,7 @@ function Tile({
         )}
       </div>
 
-      <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:text-base">
+      <p className="mt-1 font-display text-sm font-semibold uppercase tracking-[0.16em] text-red md:text-base">
         {item.outlet}
       </p>
       <p
@@ -75,7 +75,7 @@ function Tile({
         {item.title}
       </p>
 
-      <div className="mt-auto flex items-center justify-between pt-2">
+      <div className="mt-auto flex items-center justify-between pt-1">
         <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
           {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
         </span>
@@ -97,7 +97,7 @@ export default function MediaCoverage() {
           {sectionCopy.press.sub}
         </p>
 
-        <div className="mt-4 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-2 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-5">
           {mediaCoverage.map((item, i) => (
             <Tile
               key={item.url}

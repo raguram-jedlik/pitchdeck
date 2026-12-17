@@ -749,8 +749,16 @@ html:has(.deck-shell):has(.deck-detail) .deck-snap-target {
    * punishing. The top padding still clears the fixed header (the header
    * is 72px on mobile / 88px from md up), the bottom padding is a small
    * breathing space. `clamp()` keeps it honest on short viewports.
+   *
+   * The brief deck's header is shorter than `--deck-header-h`: it is
+   * 52px on a phone and 80px on a desktop (the logo plus the header's
+   * own padding). The clearance is therefore measured from the header's
+   * real height rather than the shared variable, which leaves every
+   * section ~16px more room — room the busiest sections need, because a
+   * section that overflows gets scaled down and its type shrinks with
+   * it.
    */
-  padding-top: calc(var(--deck-header-h) + 0.75rem);
+  padding-top: calc(var(--deck-header-h) - 0.25rem);
   padding-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 

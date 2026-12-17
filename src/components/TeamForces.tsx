@@ -34,10 +34,10 @@ export default function TeamForces() {
     <section className="relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck overflow-hidden">
         <p className="eyebrow">{sectionCopy.team.eyebrow}</p>
-        <h2 className="display-lg mt-3 max-w-[22ch] text-ink">
+        <h2 className="display-lg mt-2 max-w-[22ch] text-ink">
           {sectionCopy.team.headline}
         </h2>
-        <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
+        <p className="mt-2 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
           {sectionCopy.team.sub}
         </p>
 
@@ -47,7 +47,7 @@ export default function TeamForces() {
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
               Founders
             </h3>
-            <div className="mt-1 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]">
+            <div className="mt-0.5 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]">
               <div className="flex w-max gap-4 pr-6 md:grid md:w-full md:grid-cols-3 md:gap-4 md:pr-0">
               {founders.map((f, i) => (
                 <motion.figure
@@ -69,7 +69,7 @@ export default function TeamForces() {
                       />
                     </div>
                   )}
-                  <figcaption className="mt-2 flex flex-col">
+                  <figcaption className="mt-1 flex flex-col">
                     <span className="font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
                       {f.name}
                     </span>
@@ -113,7 +113,7 @@ export default function TeamForces() {
             </div>
             <div
               ref={mentorsScrollRef}
-              className="mt-2 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]"
+              className="mt-1.5 overflow-x-auto overflow-y-hidden pb-2 [touch-action:pan-y_pan-x]"
             >
               <div className="flex w-max gap-4 pr-6 md:grid md:w-full md:grid-cols-3 md:gap-4 md:pr-0">
                 {mentors.map((m, i) => (
