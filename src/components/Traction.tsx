@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 import { tractionSignals, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 04 — Traction, its own section, behind the vehicle.
+ * Section 09A — Institutional Pull, behind the vehicle.
  *
- * Traction used to sit at the bottom of the team section, which buried it:
- * the anchor deal (an LOI with Anna University) is one of the strongest
- * proof points in the deck and it was reading as a footnote under the
- * portraits. It is now the second thing the reader sees.
+ * The anchor institutions are one of the strongest proof points in the
+ * deck, and they used to sit at the bottom of the team section, reading
+ * as a footnote under the portraits.
  *
- * Each item states the counterparty, the status and what it unlocks. Nothing
- * here is a customer order or a revenue commitment.
+ * Each item states the counterparty, the status and what it unlocks.
+ * Nothing here is a customer order or a revenue commitment — both
+ * counterparties are at the commercial-pilot intent and evaluation stage.
  */
 export default function Traction() {
   const copy = sectionCopy.traction;
@@ -41,6 +41,9 @@ export default function Traction() {
           </span>
           <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink md:text-base">
             {copy.statLabel}
+          </span>
+          <span className="w-full text-sm leading-relaxed text-muted md:text-base">
+            {copy.statNote}
           </span>
         </motion.div>
 

@@ -9,8 +9,8 @@ import { brand } from "@/data/jedlikData";
  * DetailNav — the header for the /detail page.
  *
  * Mirrors the deck's Nav (fixed logo top-left, red scroll-progress hairline)
- * but adds a quiet section index on the right so a reader deep in a
- * fifteen-section document can jump back to the structure. The index
+ * but adds a quiet section index on the right so a reader deep in an
+ * eleven-section document can jump back to the structure. The index
  * collapses to a single "Contents" toggle on narrow screens.
  */
 

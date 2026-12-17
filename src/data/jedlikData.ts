@@ -591,8 +591,8 @@ export const problemCards: ProofCard[] = [
       "Four-wheelers and electric campus buggies deliver shelter and A/C — but cost ₹7–15L+, move 1.2 people in a 1,200 kg steel box, and sit gridlocked in traffic they cannot filter through.",
   },
   {
-    stat: "800 mm",
-    title: "The Unsolved Gap",
+    stat: "₹10L+",
+    title: "The Unsolved 800 mm Gap",
     body:
       "Campuses overpay for slow ₹10L+ buggies, delivery fleets lose peak-hour uptime to extreme heat and rain, and millions of daily commuters have no safe, weatherproof bridge between a scooter and a car.",
   },
@@ -609,7 +609,7 @@ export const whyNowCards: ShiftCard[] = [
   {
     title: "Battery Cost Collapse (>60% since 2018)",
     body:
-      "An enclosed, air-conditioned two-wheeler with a 10 kWh pack now fits inside a ₹2.46L BOM — battery included.",
+      "An enclosed, air-conditioned two-wheeler with a 10 kWh pack now fits inside a ₹2.46L BOM (battery included).",
   },
   {
     title: "Sub-₹20K Edge AI Compute",
@@ -635,21 +635,21 @@ export interface WedgePhase {
 
 export const wedgePhases: WedgePhase[] = [
   {
-    phase: "Phase 1 · Year 1",
+    phase: "Phase 1 (Year 1)",
     market: "Closed Campuses (Universities, IT Parks, Airports, Resorts)",
     speed: "25 km/hr",
     pricing: "₹4.0L outright CapEx sale (battery included)",
     regulatory: "Non-road-legal premises — zero CMVR wait",
   },
   {
-    phase: "Phase 2 · Year 2",
+    phase: "Phase 2 (Year 2)",
     market: "Modular B2B Fleets (High-Heat Delivery, Patrol, Utility)",
     speed: "60 km/hr",
     pricing: "Modular client pricing (35–45% target GM)",
     regulatory: "Post ARAI L2 + Amendment",
   },
   {
-    phase: "Phase 3 · Year 3+",
+    phase: "Phase 3 (Year 3+)",
     market: "Urban B2C Commuters",
     speed: "120 km/hr",
     pricing: "₹3.0L + BaaS (ex-battery vehicle)",
@@ -683,7 +683,7 @@ export const engineeringPillars: EngineeringPillar[] = [
   {
     title: "Aerodynamic Efficiency",
     body:
-      "A narrow 800 mm enclosed profile minimises frontal drag (Cd·A), enabling 120 km/hr B2C highway cruise without an oversized, high-cost motor.",
+      "A narrow 800 mm enclosed profile minimizes frontal drag (Cd·A), enabling 120 km/hr B2C highway cruise without an oversized, high-cost motor.",
   },
 ];
 
@@ -733,7 +733,7 @@ export const postMortemRows: PostMortemRow[] = [
     stalled:
       "High consumer CAC, weak service networks, and premature B2C launch.",
     wins:
-      "Campus & B2B-first revenue, plus pre-launch certified 3P service and 20-minute LRU swaps.",
+      "Campus & B2B-first revenue + pre-launch certified 3P service & 20-min LRU swaps.",
   },
   {
     precedent: "Narrow 3W & Micro-Cars — MG Comet, Quadricycles",
@@ -769,7 +769,7 @@ export const rearModules: RearModule[] = [
 
 export const platformSpecs: { label: string; value: string }[] = [
   { label: "Width", value: "800 mm" },
-  { label: "Battery", value: "10 kWh — 200 km range" },
+  { label: "Battery (200 km range)", value: "10 kWh" },
   { label: "Payload", value: "200 kg" },
   { label: "Cargo", value: "600 L" },
   { label: "Charging", value: "1.5 hr DC fast charge" },
@@ -839,7 +839,7 @@ export const marketMetrics: MarketMetric[] = [
     prefix: "$",
     suffix: "B/yr",
     description:
-      "The electric slice of it — 1.47M units a year at 6.6% of sales, valued at a blended $1,200–1,450 per unit (Vahan, FY2025-26)",
+      "The electric slice of it — 1.47M units a year at 6.6% of sales, valued at a blended $1,200–$1,450 per unit (Vahan, FY2025-26)",
   },
   {
     label: "SOM",
@@ -866,37 +866,37 @@ export const geoExpansion: GeoExpansion[] = [
   {
     region: "Vietnam",
     value: 740000,
-    display: "740K e-2W/3W a year",
+    display: "740K/yr",
     note: "",
   },
   {
     region: "Indonesia",
     value: 87000,
-    display: "87K e-2W/3W a year",
+    display: "87K/yr",
     note: "",
   },
   {
     region: "EU-5",
     value: 65300,
-    display: "65K e-2W/3W a year",
+    display: "65K/yr",
     note: "",
   },
   {
     region: "Thailand",
     value: 24000,
-    display: "24K e-2W/3W a year",
-    note: "",
-  },
-  {
-    region: "USA",
-    value: 8300,
-    display: "8.3K e-2W/3W a year",
+    display: "24K/yr",
     note: "",
   },
   {
     region: "Brazil",
     value: 8900,
-    display: "8.9K e-2W/3W a year",
+    display: "8.9K/yr",
+    note: "",
+  },
+  {
+    region: "USA",
+    value: 8300,
+    display: "8.3K/yr",
     note: "",
   },
 ];
@@ -1267,6 +1267,8 @@ export const sectionCopy = {
     sub: "Campuses and global last-mile operators are actively evaluating the e-POD for enclosed, climate-controlled deployment.",
     stat: "60+",
     statLabel: "pre-trial & pre-booking registrations",
+    statNote:
+      "Organic inbound registrations from early commuters and fleet operators.",
   },
   validation: {
     eyebrow: "Section 09 — Traction & Validation · continued",

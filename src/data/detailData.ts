@@ -55,7 +55,7 @@ export const platformCore = [
   { spec: "Range", value: "200 km" },
   { spec: "Charging time", value: "1.5 hr DC fast charge" },
   { spec: "Landing gear", value: "Automatic deployable — zero rider input" },
-  { spec: "Steering", value: "Dual-wheel steer-by-wire — granted patent" },
+  { spec: "Steering", value: "Dual-wheel steer-by-wire — granted patent, redundant dual motor" },
   { spec: "Cabin", value: "Dedicated air conditioning" },
 ];
 
@@ -256,7 +256,7 @@ export const manufacturing = {
   },
   tyres: {
     title: "Tyres — BKT",
-    body: "Manufactured in house at BKT. Direct control of quality, specification and supply on a high-wear consumable.",
+    body: "Sourced from BKT, which manufactures in house. A supply agreement gives direct control of quality, specification and supply on a high-wear consumable — without a plant of our own.",
   },
   redundancy: {
     title: "Redundancy",

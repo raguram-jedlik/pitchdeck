@@ -90,7 +90,7 @@ export default function TeamForces() {
           <div>
             <div className="flex items-center justify-between">
               <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-                Mentors &amp; Advisors
+                Mentors &amp; Lab Access
               </h3>
               <div className="flex gap-1 md:hidden">
                 <button

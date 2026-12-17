@@ -241,7 +241,7 @@ export default function DetailPage() {
       <DetailNav />
 
       {/* ---------- Hero ---------- */}
-      <section className="px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36">
+      <section id="detail-top" className="px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36">
         <div className="mx-auto max-w-deck">
           <p className="eyebrow">Detailed information — e-POD</p>
           <h1 className="display-lg mt-4 text-ink">
@@ -563,7 +563,7 @@ export default function DetailPage() {
         index="10"
         eyebrow="Risk & mitigation"
         title="The four risks, and what we have already done about them"
-        lede="Each risk is named, and each has a mitigation that is funded or built — not a intention."
+        lede="Each risk is named, and each has a mitigation that is funded or built — not an intention."
       >
         <DataTable
           head={["Key Risk", "Concrete Mitigation"]}
@@ -710,7 +710,7 @@ export default function DetailPage() {
 
           <div className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-paper/15 pt-8">
             <a
-              href="#snapshot"
+              href="#detail-top"
               className="-mx-1 inline-flex min-h-[44px] items-center px-1 py-2 font-display text-sm font-bold uppercase tracking-[0.16em] text-paper/70 transition-colors hover:text-paper"
             >
               Top of this page
