@@ -2,6 +2,7 @@
 /Users/raguram/Documents/GitHub/pitchdeck/docs/FEEDBACK.md
 /Users/raguram/Documents/GitHub/pitchdeck/docs/superpowers/specs/2026-08-05-jedlik-pitchdeck-design.md
 /Users/raguram/Documents/GitHub/pitchdeck/graphify-out/memory/query_20260807_124434_why_does_the_footer_close_component_bridge_five_se.md
+/Users/raguram/Documents/GitHub/pitchdeck/pitch-jedlik-update-spec.md
 /Users/raguram/Documents/GitHub/pitchdeck/Jedlik-Pitch-Deck-Brief.pdf
 /Users/raguram/Documents/GitHub/pitchdeck/Jedlik-Pitch-Deck-Detailed.pdf
 /Users/raguram/Documents/GitHub/pitchdeck/public/assets/documents/ip-patent.pdf
