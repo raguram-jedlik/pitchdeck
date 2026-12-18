@@ -31,7 +31,7 @@ export default function TeamForces() {
   };
 
   return (
-    <section className="relative px-6 py-5 md:px-10 md:py-7">
+    <section className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck overflow-hidden">
         <p className="eyebrow">{sectionCopy.team.eyebrow}</p>
         <h2 className="display-lg mt-2 max-w-[22ch] text-ink">
@@ -42,7 +42,7 @@ export default function TeamForces() {
         </p>
 
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">
-          {/* Founders — scroll container isolated from vertical page scroll */}
+          {/* Founders: scroll container isolated from vertical page scroll */}
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
               Founders
@@ -70,7 +70,7 @@ export default function TeamForces() {
                     </div>
                   )}
                   <figcaption className="mt-1 flex flex-col">
-                    <span className="font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
+                    <span className="block min-h-[2.5rem] font-display text-[13px] font-semibold uppercase leading-snug tracking-tight text-ink md:min-h-[2.75rem] md:text-[17px]">
                       {f.name}
                     </span>
                     <span className="mt-1 text-sm text-muted md:text-base">{f.role}</span>
@@ -132,12 +132,12 @@ export default function TeamForces() {
                           src={m.image}
                           alt={m.name}
                           loading="lazy"
-                          className={`h-full w-full object-cover ${m.imageZoom ? "scale-150" : ""}`}
+                          className={`h-full w-full object-cover ${m.imageZoom ? "scale-150": ""}`}
                         />
                       </div>
                     )}
                     <div className="mt-2 flex flex-col">
-                      <span className="font-display text-[13px] font-semibold uppercase tracking-tight text-ink md:text-[17px]">
+                      <span className="block min-h-[2.5rem] font-display text-[13px] font-semibold uppercase leading-snug tracking-tight text-ink md:min-h-[2.75rem] md:text-[17px]">
                         {m.name}
                       </span>
                       <span className="mt-1 text-sm text-ink md:text-base">{m.role}</span>

@@ -52,7 +52,23 @@ const fs = require("fs");
   for (const s of sections) {
     if (s.h < 40) continue;
     await page.evaluate((t) => window.scrollTo(0, t), s.top);
-    await new Promise((r) => setTimeout(r, 800));
+    /*
+     * Wait for the reveal transition to finish, then re-read the
+     * section's position and scroll again. The sections animate in with
+     * a translateY, so a section that has not settled yet is measured
+     * at the wrong offset and the screenshot catches it mid-slide, with
+     * a strip of the page behind it at one edge.
+     */
+    await new Promise((r) => setTimeout(r, 1200));
+    const settled = await page.evaluate((i) => {
+      const node = document.querySelectorAll(".deck-shell > section, main > section")[i];
+      if (!node) return null;
+      const top = node.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top);
+      return top;
+    }, s.i);
+    if (settled === null) continue;
+    await new Promise((r) => setTimeout(r, 500));
     const file = path.join(
       outDir,
       `${prefix}-${String(s.i).padStart(2, "0")}.png`

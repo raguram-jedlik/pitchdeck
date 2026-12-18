@@ -6,7 +6,7 @@ import { investCopy } from "@/data/jedlikData";
 import { getSessionId, getState, updateState, postCapture, EMAIL_RE } from "@/lib/visitor";
 
 /**
- * The one persistent call to action — a red button pinned beside the logo,
+ * The one persistent call to action: a red button pinned beside the logo,
  * visible on every screen of the deck rather than waiting for the end.
  *
  * Opens a small dialog asking only for an email. Recorded with intent
@@ -88,7 +88,7 @@ export default function InvestButton({
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setStep(alreadyInvested ? "done" : "form")}
+        onClick={() => setStep(alreadyInvested ? "done": "form")}
         className={`inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap border border-red bg-red px-3 py-3 font-display text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-ink hover:border-ink md:px-5 md:text-[13px] ${className}`}
       >
         {label ?? investCopy.button}
@@ -126,7 +126,7 @@ export default function InvestButton({
                   <p className="mt-3 text-[17px] text-muted">{investCopy.sub}</p>
 
                   <form onSubmit={handleSubmit} className="mt-6">
-                    {/* Honeypot — hidden from humans and assistive tech. */}
+                    {/* Honeypot: hidden from humans and assistive tech. */}
                     <input
                       type="text"
                       name="website"
@@ -150,8 +150,8 @@ export default function InvestButton({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={investCopy.placeholder}
-                      aria-invalid={error ? "true" : undefined}
-                      aria-describedby={error ? "invest-email-error" : undefined}
+                      aria-invalid={error ? "true": undefined}
+                      aria-describedby={error ? "invest-email-error": undefined}
                       className="w-full border border-rule bg-paper px-4 py-4 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
                     />
 
@@ -185,7 +185,7 @@ export default function InvestButton({
 
                   <p className="mt-6 text-[14px] text-muted/70">{investCopy.privacy}</p>
                 </>
-              ) : (
+              ): (
                 <div aria-live="polite">
                   <h2 id="invest-heading" className="display-md text-ink">
                     {investCopy.thanks}

@@ -40,7 +40,7 @@ function isFounder(kind: string): boolean {
 }
 
 export const metadata: Metadata = {
-  title: `${brand.name} — Detailed Information`,
+  title: `${brand.name}: Detailed Information`,
   description:
     "The full investor detail for the e-POD: technical specifications, business model, unit economics, manufacturing and service plan, homologation, IP, risk register, use of funds and cap table.",
 };
@@ -68,12 +68,12 @@ function Section({
     <section id={id} className="scroll-mt-24 border-t border-rule px-6 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">
-          {index} — {eyebrow}
+          {index}: {eyebrow}
         </p>
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">{title}</h2>
         {lede ? (
           <p className="mt-5 max-w-[62ch] text-sm leading-relaxed text-muted md:text-base">{lede}</p>
-        ) : null}
+        ): null}
         <div className="mt-10">{children}</div>
       </div>
     </section>
@@ -112,26 +112,26 @@ function SectionPages({
       {blocks.map((b, i) => (
         <section
           key={b.key}
-          id={i === 0 ? id : `${id}-part-${i + 1}`}
+          id={i === 0 ? id: `${id}-part-${i + 1}`}
           className="scroll-mt-24 border-t border-rule px-6 py-14 md:px-10 md:py-20"
         >
           <div className="mx-auto max-w-deck">
             {i === 0 ? (
               <>
                 <p className="eyebrow">
-                  {index} — {eyebrow}
+                  {index}: {eyebrow}
                 </p>
                 <h2 className="display-lg mt-4 max-w-[20ch] text-ink">{title}</h2>
                 {lede ? (
                   <p className="mt-5 max-w-[62ch] text-sm leading-relaxed text-muted md:text-base">
                     {lede}
                   </p>
-                ) : null}
+                ): null}
               </>
-            ) : (
+            ): (
               <>
                 <p className="eyebrow">
-                  {index} — {eyebrow}
+                  {index}: {eyebrow}
                   <span className="text-muted"> · continued</span>
                 </p>
                 <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
@@ -148,7 +148,7 @@ function SectionPages({
 }
 
 function Note({ children }: { children: React.ReactNode }) {
-  // An empty note still paints a red-bordered panel — a visible empty box.
+  // An empty note still paints a red-bordered panel: a visible empty box.
   // Skip it when there is nothing to say.
   const hasContent =
     children !== null &&
@@ -169,7 +169,7 @@ function Note({ children }: { children: React.ReactNode }) {
  *
  * On a desktop it is a table. On a phone a 640px-wide table would have to
  * scroll sideways inside the page, so below `md` each row becomes a
- * stacked block with its own heading — the reader scrolls down, not
+ * stacked block with its own heading: the reader scrolls down, not
  * sideways.
  */
 function DataTable({
@@ -181,7 +181,7 @@ function DataTable({
 }) {
   return (
     <>
-      {/* Phone — stacked. */}
+      {/* Phone: stacked. */}
       <ul className="grid gap-px bg-rule md:hidden">
         {rows.map((r, i) => (
           <li key={i} className="bg-paper-2 p-4">
@@ -193,7 +193,7 @@ function DataTable({
         ))}
       </ul>
 
-      {/* Desktop — the table. */}
+      {/* Desktop: the table. */}
       <div className="-mx-6 hidden overflow-x-auto px-6 md:mx-0 md:block md:px-0">
         <table className="w-full min-w-[640px] border-collapse bg-paper-2 text-left">
           <thead>
@@ -215,7 +215,7 @@ function DataTable({
                   <td
                     key={j}
                     className={`py-3.5 pr-6 text-[15px] leading-relaxed ${
-                      j === 0 ? "font-display font-semibold text-ink" : "text-muted"
+                      j === 0 ? "font-display font-semibold text-ink": "text-muted"
                     }`}
                   >
                     {c}
@@ -243,7 +243,7 @@ export default function DetailPage() {
       {/* ---------- Hero ---------- */}
       <section id="detail-top" className="px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-36">
         <div className="mx-auto max-w-deck">
-          <p className="eyebrow">Detailed information — e-POD</p>
+          <p className="eyebrow">Detailed information: e-POD</p>
           <h1 className="display-lg mt-4 text-ink">
             The full
             <br />
@@ -275,7 +275,7 @@ export default function DetailPage() {
 
       {/* ---------- 01 Snapshot ---------- */}
       <DeckShell
-        title="Jedlik Motors — Detailed"
+        title="Jedlik Motors: Detailed"
         sectionSelector=".deck-shell > section"
         fitToViewport
       >
@@ -421,7 +421,7 @@ export default function DetailPage() {
             slices={revenueStreams.map((r, i) => ({
               label: r.label,
               value: r.share,
-              color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
+              color: i === 0 ? "red": i === 1 ? "ink": "muted",
             }))}
             centreLabel="Vehicle & fleet sales"
             centreValue={`${revenueStreams[0].share}%`}
@@ -436,7 +436,7 @@ export default function DetailPage() {
                 </div>
                 <AnimatedBar
                   percent={r.share}
-                  color={i === 0 ? "red" : "ink"}
+                  color={i === 0 ? "red": "ink"}
                   delay={i * 0.1}
                   className="mt-2"
                 />
@@ -452,7 +452,7 @@ export default function DetailPage() {
         index="06"
         eyebrow="Unit economics & pricing"
         title="What one vehicle costs, and what it earns"
-        lede="One battery-included BOM, three pricing models — one per phase."
+        lede="One battery-included BOM, three pricing models, one per phase."
       >
         <div className="grid gap-px border-y-2 border-ink bg-rule md:grid-cols-3">
           {unitEconomics.phases.map((p) => (
@@ -545,7 +545,7 @@ export default function DetailPage() {
                 </h3>
                 <span
                   className={`shrink-0 whitespace-normal px-2.5 py-1 text-left font-display text-[0.75rem] font-bold uppercase leading-tight tracking-[0.16em] ${
-                    p.status === "Granted" ? "bg-red text-paper" : "border border-rule text-muted"
+                    p.status === "Granted" ? "bg-red text-paper": "border border-rule text-muted"
                   }`}
                 >
                   {p.status}
@@ -563,7 +563,7 @@ export default function DetailPage() {
         index="10"
         eyebrow="Risk & mitigation"
         title="The four risks, and what we have already done about them"
-        lede="Each risk is named, and each has a mitigation that is funded or built — not an intention."
+        lede="Each risk is named, and each has a mitigation that is funded or built, not an intention."
       >
         <DataTable
           head={["Key Risk", "Concrete Mitigation"]}
@@ -590,7 +590,7 @@ export default function DetailPage() {
                     slices={fundUse.map((f, i) => ({
                       label: f.bucket,
                       value: f.percent,
-                      color: i === 0 ? "red" : i === 1 ? "ink" : "muted",
+                      color: i === 0 ? "red": i === 1 ? "ink": "muted",
                     }))}
                     centreLabel={roundSummary.window}
                     centreValue={roundSummary.ask}
@@ -644,7 +644,7 @@ export default function DetailPage() {
                   slices={capTable.map((h) => ({
                     label: h.name,
                     value: h.percent,
-                    color: isFounder(h.kind) ? "red" : "ink",
+                    color: isFounder(h.kind) ? "red": "ink",
                   }))}
                   centreLabel="Founders hold"
                   centreValue="87%"
@@ -659,7 +659,7 @@ export default function DetailPage() {
                         <div>
                           <span
                             className={`text-sm font-medium ${
-                              isFounder(h.kind) ? "text-red" : "text-ink"
+                              isFounder(h.kind) ? "text-red": "text-ink"
                             }`}
                           >
                             {h.name}
@@ -670,7 +670,7 @@ export default function DetailPage() {
                       </div>
                       <AnimatedBar
                         percent={h.percent}
-                        color={isFounder(h.kind) ? "red" : "ink"}
+                        color={isFounder(h.kind) ? "red": "ink"}
                         height="h-2"
                         className="mt-1.5"
                       />
@@ -683,7 +683,7 @@ export default function DetailPage() {
         ]}
       />
 
-      {/* ---------- Closing — the ask ---------- */}
+      {/* ---------- Closing: the ask ---------- */}
       <section
         id="invest"
         className="scroll-mt-24 border-t border-rule bg-ink px-6 py-20 md:px-10 md:py-28"
@@ -722,7 +722,7 @@ export default function DetailPage() {
               Back to the short deck
             </Link>
             <p className="w-full text-sm text-paper/40 md:w-auto md:ml-auto">
-              Raguram S K · Muthuram · Nishanthraj — Jedlik Motors
+              Raguram SK · Muthuram B · Nishanthraj GV: Jedlik Motors
             </p>
           </div>
         </div>

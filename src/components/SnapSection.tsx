@@ -3,7 +3,7 @@
 import useFitScale from "@/hooks/useFitScale";
 
 /**
- * SnapSection — a section that is exactly one viewport tall and never
+ * SnapSection: a section that is exactly one viewport tall and never
  * overflows it.
  *
  * The section itself is `height: 100dvh` with `overflow: hidden`. Inside

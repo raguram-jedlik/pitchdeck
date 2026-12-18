@@ -40,7 +40,7 @@ const SHORT_LABELS: Record<string, string> = {
  * These are MEASURED, not estimated. The wheel used to assume a flat
  * 0.62em per character, which is far wider than the real face: it
  * over-estimated "activities" by about 60%, so the wrapper believed the
- * word could not fit inside its circle and broke it mid-word —
+ * word could not fit inside its circle and broke it mid-word:
  * "activitie" / "s", and "propositi" / "on" for "proposition". A
  * hyphen-free word split across two lines reads as a typo.
  *
@@ -114,7 +114,7 @@ function splitWord(word: string, budget: number): string[] {
 }
 
 /**
- * CanvasWheel — the nine-block business model canvas drawn as a radial
+ * CanvasWheel: the nine-block business model canvas drawn as a radial
  * diagram rather than a flat grid. Blocks sit around a circle with a
  * central hub. Hovering a block highlights it and its spokes.
  *
@@ -181,7 +181,7 @@ export function CanvasWheel({
    *
    * Words are never broken across lines. A title that cannot be laid
    * out on word boundaries at a readable size uses the short form in
-   * `SHORT_LABELS` instead — splitting "relationships" into "relations
+   * `SHORT_LABELS` instead: splitting "relationships" into "relations
    * hips" reads as a mistake.
    */
   const wrap = (title: string): string[] => {
@@ -218,13 +218,13 @@ export function CanvasWheel({
     }
 
     /*
-     * Nothing fits on word boundaries — a single word is wider than
+     * Nothing fits on word boundaries: a single word is wider than
      * the circle. Breaking the characters is a last resort, but a
      * smeared label is worse than a broken one.
      */
     const tightest = Math.min(...lineBudgets(MAX_LINES));
     return words.flatMap((w) =>
-      measureText(w) > tightest ? splitWord(w, tightest) : [w]
+      measureText(w) > tightest ? splitWord(w, tightest): [w]
     );
   };
 
@@ -241,8 +241,8 @@ export function CanvasWheel({
                 y1={cy}
                 x2={p.x}
                 y2={p.y}
-                stroke={active === i ? RED : "#E5E5E5"}
-                strokeWidth={active === i ? 1.6 : 1}
+                stroke={active === i ? RED: "#E5E5E5"}
+                strokeWidth={active === i ? 1.6: 1}
                 initial={{ opacity: 0 }}
                 animate={inView ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 + i * 0.05 }}
@@ -305,9 +305,9 @@ export function CanvasWheel({
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r={isActive ? 32 : BLOCK_R}
-                  fill={isActive ? RED : "#FFFFFF"}
-                  stroke={isActive ? RED : INK}
+                  r={isActive ? 32: BLOCK_R}
+                  fill={isActive ? RED: "#FFFFFF"}
+                  stroke={isActive ? RED: INK}
                   strokeWidth="1.5"
                 />
                 {lines.map((line, li) => (
@@ -320,7 +320,7 @@ export function CanvasWheel({
                     className="font-display"
                     fontSize={LABEL_FONT_SIZE}
                     fontWeight="700"
-                    fill={isActive ? "#FFFFFF" : INK}
+                    fill={isActive ? "#FFFFFF": INK}
                   >
                     {line}
                   </text>
@@ -334,7 +334,7 @@ export function CanvasWheel({
 }
 
 /**
- * CanvasBlockGrid — the nine business-model blocks written out in full.
+ * CanvasBlockGrid: the nine business-model blocks written out in full.
  *
  * Split out of `CanvasWheel` so the detail cards can be paginated
  * independently of the radial diagram. The cards keep the hover link to
@@ -353,7 +353,7 @@ export function CanvasBlockGrid({
   return (
     <div
       className={`grid items-start gap-px border border-rule bg-paper-2 ${
-        columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
+        columns === 3 ? "sm:grid-cols-2 lg:grid-cols-3": "sm:grid-cols-2"
       }`}
     >
       {blocks.map((b) => {
@@ -369,14 +369,14 @@ export function CanvasBlockGrid({
           onMouseEnter={() => setActive(b.title)}
           onMouseLeave={() => setActive(null)}
           className={`bg-paper-2 p-5 transition-colors ${
-            active === b.title ? "outline outline-1 outline-red" : ""
+            active === b.title ? "outline outline-1 outline-red": ""
           }`}
         >
           {hasTitle ? (
             <p className="font-display text-[15px] font-bold uppercase tracking-[0.16em] text-red">
               {b.title}
             </p>
-          ) : null}
+          ): null}
           {hasItems ? (
             <ul className="mt-3 space-y-1.5">
               {b.items.map((it) => (
@@ -385,7 +385,7 @@ export function CanvasBlockGrid({
                 </li>
               ))}
             </ul>
-          ) : null}
+          ): null}
         </div>
         );
       })}
@@ -394,7 +394,7 @@ export function CanvasBlockGrid({
 }
 
 /**
- * CompareBars — two-bar comparison (ours vs manual / now vs later).
+ * CompareBars: two-bar comparison (ours vs manual / now vs later).
  * Animates both bars and shows the delta between them.
  */
 export function CompareBars({

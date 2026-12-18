@@ -6,7 +6,7 @@ import { neon } from "@neondatabase/serverless";
  * The deck must never depend on this working. If DATABASE_URL is absent (local
  * dev, a preview deploy, a misconfigured env) every function here degrades to a
  * no-op that reports `stored: false` instead of throwing. The widget thanks the
- * investor either way — a dead database is our problem, not something an
+ * investor either way: a dead database is our problem, not something an
  * investor should ever see on screen.
  *
  * Schema is created lazily on first write so there is no migration step to run
@@ -23,7 +23,7 @@ export type Vote = "up" | "down";
 export type Intent = "verdict" | "invest";
 
 export interface FeedbackRecord {
-  /** Null for an invest submission — there is no thumbs up/down involved. */
+  /** Null for an invest submission: there is no thumbs up/down involved. */
   vote: Vote | null;
   intent: Intent;
   email: string | null;
@@ -83,7 +83,7 @@ async function ensureSchema(sql: NonNullable<ReturnType<typeof db>>) {
 
 /**
  * Persist one response. Returns whether it actually landed in a database so the
- * route can log honestly, but never throws — callers treat failure as success
+ * route can log honestly, but never throws: callers treat failure as success
  * from the investor's point of view.
  */
 export async function saveFeedback(
@@ -107,14 +107,14 @@ export async function saveFeedback(
     schemaReady = false;
     return {
       stored: false,
-      reason: err instanceof Error ? err.message : "unknown database error",
+      reason: err instanceof Error ? err.message: "unknown database error",
     };
   }
 }
 
 /**
  * One row per session *per intent*. Someone can both rate the deck and ask to
- * invest, and those are two separate facts — so the key is (session_id, intent)
+ * invest, and those are two separate facts: so the key is (session_id, intent)
  * rather than session_id alone. Repeating the same intent updates in place, so
  * voting and then adding an email yields one complete row, not two partial ones.
  */
@@ -148,7 +148,7 @@ export async function upsertFeedback(
     schemaReady = false;
     return {
       stored: false,
-      reason: err instanceof Error ? err.message : "unknown database error",
+      reason: err instanceof Error ? err.message: "unknown database error",
     };
   }
 }

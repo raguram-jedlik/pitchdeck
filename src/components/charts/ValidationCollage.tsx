@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import type { ValidationTile } from "@/data/jedlikData";
 
 /**
- * ValidationCollage — the wall of real reactions under "Validation".
+ * ValidationCollage: the wall of real reactions under "Validation".
  *
  * Every tile is a screenshot, so the collage is built from actual captured
  * evidence rather than written copy.
@@ -14,8 +14,8 @@ import type { ValidationTile } from "@/data/jedlikData";
  * very tall one-per-row stack. Each screenshot keeps its own aspect ratio:
  * the box is reserved from that ratio before the image loads, so the
  * collage never reflows and nothing is cropped. Because the tiles vary in
- * height, the columns pack tightly and land at roughly the same height —
- * the collage look — while every screenshot stays at a readable size.
+ * height, the columns pack tightly and land at roughly the same height:
+ * the collage look: while every screenshot stays at a readable size.
  *
  * The column count steps up with the viewport (2 → 3 → 4) so the wall stays
  * dense on a laptop but never turns the comment text into a thin strip.

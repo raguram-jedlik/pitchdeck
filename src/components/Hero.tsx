@@ -5,14 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 01 — the cover.
+ * Section 01: the cover.
  *
  * The opening is a film, not a layout: the e-POD drives on the bridge at
  * sunset, the camera goes inside to the cockpit, and the doors open. The
  * type sits over the film.
  *
  * The composition is set by where the vehicle actually is. The camera
- * tracks the e-POD, so it holds the middle of the frame in every shot —
+ * tracks the e-POD, so it holds the middle of the frame in every shot:
  * which means the copy cannot sit over the middle. It lives in the top
  * band instead, over the sky in the bridge shot, the glass roof in the
  * cockpit and the black of the studio in the doors: three different
@@ -25,7 +25,7 @@ import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
  * behind it.
  *
  * On a phone the deck is a scrolling page rather than a slide deck, so
- * the film flows under the type instead of sitting behind it — a 16:9
+ * the film flows under the type instead of sitting behind it: a 16:9
  * film on a phone is too short to carry a headline over the car.
  *
  * The film stops when the reader is not looking at it, and it never
@@ -65,10 +65,10 @@ export default function Hero() {
       id="title"
       className="relative flex w-full flex-col overflow-hidden bg-ink"
     >
-      {/* The type — over the film on a desktop, above it on a phone */}
+      {/* The type: over the film on a desktop, above it on a phone */}
       <div className="hero-copy relative z-10 mx-auto w-full max-w-deck pb-5 pt-0">
         <div className="max-w-[34rem] px-6 md:max-w-[40rem]">
-          {/* The eyebrow names the company and the category in one line —
+          {/* The eyebrow names the company and the category in one line:
               the cover's own label, above the wordmark. */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -97,17 +97,27 @@ export default function Hero() {
             {copy.headline}
           </motion.h2>
 
-          <motion.p
+          {/* The class in three pills. Each pill is one verified claim,
+              so the cover carries the argument rather than a paragraph
+              about it. */}
+          <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-paper/85 md:text-base"
+            className="mt-3 flex flex-wrap gap-2"
           >
-            {copy.sub}
-          </motion.p>
+            {copy.pills.map((pill) => (
+              <span
+                key={pill}
+                className="inline-flex items-center border border-paper/35 px-3 py-1.5 font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-paper/90 md:text-[13px]"
+              >
+                {pill}
+              </span>
+            ))}
+          </motion.div>
 
           {/* The one call to action: the ask. The appendix is no longer
-              offered from the cover — the data room is one click away in
+              offered from the cover: the data room is one click away in
               the header, and the cover carries a single, clear ask. */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -149,12 +159,12 @@ export default function Hero() {
         />
       </div>
 
-      {/* The scrims — the top one carries the type, the bottom one the
+      {/* The scrims: the top one carries the type, the bottom one the
           heritage line. */}
       <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
 
       {/* The heritage line. It sits at the foot of the frame on a
-          desktop, and under the film on a phone — it is a line of
+          desktop, and under the film on a phone: it is a line of
           provenance, not part of the lockup. */}
       <motion.p
         initial={{ opacity: 0 }}

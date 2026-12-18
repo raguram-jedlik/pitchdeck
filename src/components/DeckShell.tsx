@@ -8,12 +8,12 @@ import {
 } from "react";
 
 /**
- * DeckShell — wraps a deck's content and enforces one-section-at-a-time
+ * DeckShell: wraps a deck's content and enforces one-section-at-a-time
  * scrolling.
  *
  * Two modes, driven by `fitToViewport`.
  *
- * Fit mode — used by the brief deck ("/") only
+ * Fit mode: used by the brief deck ("/") only
  * ------------------------------------------------
  * In fit mode every top-level section becomes exactly one viewport tall
  * (`100dvh`) and its content is scaled down until the whole of it fits on
@@ -40,7 +40,7 @@ import {
  * affect layout: the section still occupies exactly one viewport, so the
  * scroll maths stays simple.
  *
- * Normal mode — the detailed deck ("/detail")
+ * Normal mode: the detailed deck ("/detail")
  * --------------------------------------------
  * The detailed deck is a long-form document. Its sections are not forced
  * to one screen each; instead a section only becomes a snap target while
@@ -49,7 +49,7 @@ import {
  * on the screen.
  */
 interface DeckShellProps {
-  /** The deck's content — sections and everything between them. */
+  /** The deck's content: sections and everything between them. */
   children: React.ReactNode;
   /** Deck title. */
   title: string;
@@ -61,7 +61,7 @@ interface DeckShellProps {
   fitToViewport?: boolean;
   /**
    * Selector for elements outside the section list that should also be
-   * fitted to one viewport — the brief deck's footer, which sits after
+   * fitted to one viewport: the brief deck's footer, which sits after
    * the deck and would otherwise be unreachable under the document's
    * mandatory document-level snapping.
    */
@@ -74,7 +74,7 @@ interface DeckShellProps {
  * This floor has been raised twice:
  *
  * - 0.55 was far too aggressive. On the laptop viewport it shrank the
- *   team grid and the market numbers until the type was visibly small —
+ *   team grid and the market numbers until the type was visibly small:
  *   the "letters are too small" complaint.
  * - 0.72 was still not enough. The deck's smallest type is 8-12px
  *   (section eyebrows, chart labels, stat captions), and at 0.72 a
@@ -82,13 +82,13 @@ interface DeckShellProps {
  *   size even on a phone.
  *
  * 0.85 keeps the deck's body copy (14-16px) comfortably readable at
- * every viewport. Labels smaller than that are handled at the source —
+ * every viewport. Labels smaller than that are handled at the source:
  * the eyebrow and caption classes were raised so the smallest type in
  * the deck is 12px, which at the 0.85 floor still renders at 10.2px.
  *
  * The consequence of hitting the floor is handled by tightening the
  * section's vertical rhythm, NOT by letting the reader scroll inside a
- * section — see `fitSection` for why an inner scroller is a trap.
+ * section: see `fitSection` for why an inner scroller is a trap.
  */
 const MIN_SCALE = 0.85;
 
@@ -104,14 +104,14 @@ const FRAME_CLASS = "snap-fit-frame";
 const INNER_CLASS = "snap-fit-inner";
 
 /**
- * Find the elements that hold a section's content — its in-flow children.
+ * Find the elements that hold a section's content: its in-flow children.
  *
  * Absolutely positioned children (the hero's background videos and its
  * gradient overlay) fill the section on their own and must not be
  * scaled, so they are skipped.
  *
  * A section can have SEVERAL in-flow children. `ProductReveal`, for
- * example, renders its tease slide as two sibling divs — a heading block
+ * example, renders its tease slide as two sibling divs: a heading block
  * and a text block. Only the first one used to be picked up as the
  * content, and the other was left behind in the section, outside the
  * frame. The section then reported a scroll height larger than its
@@ -139,6 +139,38 @@ function findContentChildren(section: HTMLElement): HTMLElement[] {
     const position = window.getComputedStyle(child).position;
     return position !== "absolute" && position !== "fixed";
   });
+}
+
+/**
+ * The height the content really takes, with the reveal animations
+ * discounted.
+ *
+ * Every animated block starts a few pixels below its layout position
+ * and slides up when it enters the viewport. A transformed child
+ * extends its parent's scrollable overflow, so a raw scrollHeight
+ * reads those few pixels as extra height, the section is scaled down
+ * to fit them, and the bottom of the slide is clipped.
+ *
+ * The transforms are cleared for the measurement and restored straight
+ * after it, so nothing is left changed on screen.
+ */
+function measureNaturalHeight(inner: HTMLElement): number {
+  const moved: { el: HTMLElement; transform: string }[] = [];
+
+  inner.querySelectorAll<HTMLElement>("[style*='transform']").forEach((el) => {
+    const transform = el.style.transform;
+    if (!transform || transform === "none") return;
+    moved.push({ el, transform });
+    el.style.transform = "none";
+  });
+
+  const height = inner.scrollHeight;
+
+  moved.forEach(({ el, transform }) => {
+    el.style.transform = transform;
+  });
+
+  return height;
 }
 
 /**
@@ -193,7 +225,7 @@ function fitSection(section: HTMLElement): () => void {
    * Both the section's own children and the frame's children are
    * collected. The section's extras matter: a slide whose content is
    * spread over two sibling divs used to leave the second one outside
-   * the frame, where it was neither scaled nor counted in the fit — the
+   * the frame, where it was neither scaled nor counted in the fit: the
    * text simply ran off the bottom of the screen.
    *
    * `contents` already holds every in-flow child of the section in
@@ -207,7 +239,7 @@ function fitSection(section: HTMLElement): () => void {
   ];
   extraChildren.forEach((child) => {
     if (child === frame) return;
-    // Never move a node into its own descendant — that is a cycle.
+    // Never move a node into its own descendant: that is a cycle.
     if (child.contains(inner)) return;
     if (child === inner) return;
     inner.appendChild(child);
@@ -228,11 +260,22 @@ function fitSection(section: HTMLElement): () => void {
     /*
      * The content's natural height. `scale` is a paint-time transform
      * and does not change layout, so scrollHeight stays the unscaled
-     * height — but we reset the scale to 1 first so a stale scale can
+     * height: but we reset the scale to 1 first so a stale scale can
      * never leak into the measurement.
+     *
+     * The reveal animations are the other leak. Every card and panel
+     * starts a dozen pixels lower than its layout position and slides
+     * up when it comes into view, and a transformed child extends its
+     * parent's scrollable overflow. The raw scrollHeight counted those
+     * offsets, so a section was scaled down to make room for them and
+     * the tail of the slide was clipped away.
+     *
+     * The transforms are therefore switched off for the duration of the
+     * measurement and put straight back afterwards. What is measured is
+     * then the height the content really takes once it has settled.
      */
     inner.style.scale = "1";
-    const natural = inner.scrollHeight;
+    const natural = measureNaturalHeight(inner);
     if (!natural) return;
 
     let next = 1;
@@ -245,7 +288,7 @@ function fitSection(section: HTMLElement): () => void {
        * of the slide outside the frame, go smaller.
        *
        * The frame clips, so a section that is too tall does not look
-       * wrong at first glance — its tail is simply gone. On a short
+       * wrong at first glance: its tail is simply gone. On a short
        * phone (a 320x568 screen gives each section ~470px) the floor
        * leaves roughly forty percent of six sections invisible, with no
        * way for the reader to reach it. Undersized type is a flaw;
@@ -257,7 +300,7 @@ function fitSection(section: HTMLElement): () => void {
     }
 
     /*
-     * On a phone the brief deck is not a slide deck at all — it is a
+     * On a phone the brief deck is not a slide deck at all: it is a
      * normal scrolling page. Fitting each section into one screen is
      * what cropped the photos and made the text overlap on mobile, so
      * below `sm` we opt out entirely: no scaling, no compressed rhythm.
@@ -277,7 +320,7 @@ function fitSection(section: HTMLElement): () => void {
      * to release the clip on the section and let it scroll internally
      * (`overflow-y: auto`). That was a trap: once the pointer was over
      * such a section, the wheel scrolled INSIDE it instead of moving to
-     * the next section, so the deck appeared to freeze — "it gets stucked
+     * the next section, so the deck appeared to freeze: "it gets stucked
      * after section 2". The reader had to hunt with the mouse to escape.
      *
      * So the section keeps its clip and we compress instead. First the
@@ -296,7 +339,7 @@ function fitSection(section: HTMLElement): () => void {
      * content did not fit. Turning it back off is the trap. The scale
      * for this pass was computed from the *compacted* height, so if the
      * class comes off, the content springs back to its full height and
-     * the scale is suddenly wrong — the section overflows again, the
+     * the scale is suddenly wrong: the section overflows again, the
      * class comes back on, and the two states flip-flop on every
      * measurement.
      *
@@ -305,10 +348,10 @@ function fitSection(section: HTMLElement): () => void {
      * nothing about the layout had changed.
      *
      * So: once a section has needed the compressed rhythm, it keeps it.
-     * The compressed rhythm is visually almost identical — it just
-     * closes up the gaps between blocks — and it keeps the fit stable.
+     * The compressed rhythm is visually almost identical: it just
+     * closes up the gaps between blocks: and it keeps the fit stable.
      */
-    const needsDense = narrow ? false : stillOverflows || wasDense;
+    const needsDense = narrow ? false: stillOverflows || wasDense;
     section.classList.toggle("snap-fit-dense", needsDense);
 
     /*

@@ -1,34 +1,34 @@
 // ---------- Brand ----------
+/*
+ * The new editorial visuals (Pitch_Deck_Visuals/), converted to WebP and
+ * served from /assets/pitch/. Every visual is 1304x736, so it holds a 16:9
+ * frame at any width without cropping.
+ */
+export const pitchVisuals = {
+  problemTriptych: "/assets/pitch/slide-02-problem-triptych.webp",
+  edgeAiPov: "/assets/pitch/slide-03-edge-ai-pov.webp",
+  dubaiHeatwave: "/assets/pitch/slide-03-dubai-heatwave-fleet.webp",
+  phase1Campus: "/assets/pitch/slide-04-phase1-campus-pod.webp",
+  phase2B2B: "/assets/pitch/slide-04-phase2-b2b-fleet.webp",
+  phase3B2C: "/assets/pitch/slide-04-phase3-b2c-highway.webp",
+  crabWalkTop: "/assets/pitch/slide-05-crab-walk-top-view.webp",
+  cabinHero: "/assets/pitch/slide-06-cabin-features-hero.webp",
+  autonomyHud: "/assets/pitch/slide-07-campus-autonomy-hud.webp",
+  footprint: "/assets/pitch/slide-08-footprint-comparison.webp",
+  modularLineup: "/assets/pitch/slide-13-modular-platform-lineup.webp",
+  landingGearVideo: "/assets/pitch/landing-gear-loop.mp4",
+  landingGearPoster: "/assets/pitch/landing-gear-poster.jpg",
+} as const;
+
 export const brand = {
   name: "Jedlik Motors",
   year: "2026",
   note: "Jedlik is named after Ányos Jedlik, who built the world's first electric motor in 1828. We are continuing that legacy on the world's roads.",
-  sectionTitle:
-    "We are redefining the way the world commutes in cities.",
   logo: "/assets/logo-uploaded.png",
   silhouette: "/assets/epod-silhouette.png",
 };
 
 // ---------- Section 2: Commuter Needs ----------
-export interface CommuterNeed {
-  id: number;
-  title: string;
-  icon: string;
-}
-
-export const commuterNeeds: CommuterNeed[] = [
-  { id: 1, title: "Higher Speed & Status", icon: "/assets/needs/speed.svg" },
-  { id: 2, title: "Comfort & Air Conditioning", icon: "/assets/needs/comfort.svg" },
-  { id: 3, title: "Android Dashboard", icon: "/assets/needs/dashboard.svg" },
-  { id: 4, title: "Boot Storage", icon: "/assets/needs/storage.svg" },
-  { id: 5, title: "Weather Protection", icon: "/assets/needs/weather.svg" },
-  { id: 6, title: "Fuel Efficiency", icon: "/assets/needs/efficiency.svg" },
-  { id: 7, title: "Quick Pickup", icon: "/assets/needs/pickup.svg" },
-  { id: 8, title: "Helmet-Free Driving", icon: "/assets/needs/helmet.svg" },
-  { id: 9, title: "Highly Maneuverable", icon: "/assets/needs/maneuver.svg" },
-  { id: 10, title: "Easy Parking", icon: "/assets/needs/parking.svg" },
-];
-
 // ---------- Section 4: Team & Advisors ----------
 export interface TeamMember {
   name: string;
@@ -36,7 +36,7 @@ export interface TeamMember {
   image?: string;
   detail?: string;
   /** True when the source photo is a circular avatar crop with a solid
-   * background fill outside the circle — the image needs to be zoomed
+   * background fill outside the circle: the image needs to be zoomed
    * in so that fill never shows inside the rectangular crop frame. */
   imageZoom?: boolean;
 }
@@ -53,21 +53,19 @@ export const founders: TeamMember[] = [
     role: "Founder & CEO",
     image: "/assets/team-raguram.jpg",
     detail:
-      "Hands-on hybrid and electric vehicle builder; previously founded and operated an EV two-wheeler dealership, with deep ground-level Indian EV sales and service insight.",
+      "EV builder; previously founded and ran an EV 2W dealership.",
   },
   {
     name: "Muthuram B",
     role: "Co-Founder & CTO",
     image: "/assets/team-muthuram.jpg",
-    detail:
-      "Mechanical, techno-commercial engineering and automotive programme execution.",
+    detail: "Mechanical engineering & automotive programme execution.",
   },
   {
     name: "Nishanthraj GV",
     role: "Co-Founder & COO",
     image: "/assets/team-nishanthraj.jpg",
-    detail:
-      "Automotive OEM and Tier-1 industry experience across TVS, Daimler and ZF.",
+    detail: "Automotive OEM & Tier-1 experience across TVS, Daimler & ZF.",
   },
 ];
 
@@ -75,11 +73,11 @@ export const teamHighlight =
   "Combined 15+ years experience in automotive design across leading two-wheeler, commercial-vehicle and consumer-electronics programmes.";
 
 /**
- * Traction signals — institutions actively evaluating the e-POD.
+ * Traction signals: institutions actively evaluating the e-POD.
  *
  * These are placed as a data row, not prose: each item states the
  * counterparty, the status, and what it unlocks. Nothing here is a
- * customer order or a revenue commitment — both counterparties are at
+ * customer order or a revenue commitment: both counterparties are at
  * the commercial-pilot intent and evaluation stage.
  */
 export interface TractionSignal {
@@ -94,15 +92,13 @@ export interface TractionSignal {
 export const tractionSignals: TractionSignal[] = [
   {
     party: "Anna University",
-    status: "Commercial pilot intent & evaluation",
-    unlocks:
-      "Campus shuttle evaluation for closed-premise, non-road-legal Year 1 deployment.",
+    status: "Commercial pilot intent",
+    unlocks: "Year 1 closed-campus shuttle",
   },
   {
     party: "Keeta Qatar (Meituan)",
-    status: "Commercial pilot intent & evaluation",
-    unlocks:
-      "Evaluation for high-ambient-temperature last-mile delivery across Qatar operations.",
+    status: "Commercial pilot intent",
+    unlocks: "High-heat last-mile delivery",
   },
 ];
 
@@ -111,7 +107,7 @@ export const tractionSignals: TractionSignal[] = [
 // Real reactions to the public launch, captured as screenshots. The two
 // inbound-email screenshots are published with the sender's address blurred;
 // the recipient line and message body are left intact so the message reads
-// as a genuine enquiry. Nothing here is written copy — each tile is a
+// as a genuine enquiry. Nothing here is written copy: each tile is a
 // screenshot of a real post or a real email.
 //
 // The wall lives on both decks now: the data room shows all of it, the
@@ -143,7 +139,7 @@ export interface ValidationTile {
    * When true the tile leads the brief deck's validation screen.
    *
    * The deck fits one section to one screen, so the wall it carries is
-   * the set of tiles that are actually readable in a narrow column —
+   * the set of tiles that are actually readable in a narrow column:
    * a screenshot with a ratio of 4.5 or more renders as a strip of text
    * a few dozen pixels high, which is not a proof point, it is a smear.
    */
@@ -275,19 +271,19 @@ export const mentors: TeamMember[] = [
     name: "Srikanthan Sridharan",
     role: "Electrical Mentor",
     detail:
-      "Assistant Professor, Dept. of Engineering Design, IIT Madras — providing IIT-M lab access and technical mentorship",
+      "Asst. Prof., IIT Madras: lab access & electrical mentorship.",
     image: "/assets/team-srikanthan.jpg",
   },
   {
     name: "Swathi Thombarappu",
     role: "Mechanical Mentor",
-    detail: "EV EE System Integration",
+    detail: "EV EE System Integration.",
     image: "/assets/team-swathi.jpg",
   },
   {
     name: "Shankar Subramanian",
     role: "Business Mentor",
-    detail: "Governance, Growth & Strategic Advisory",
+    detail: "Governance, Growth & Strategic Advisory.",
     image: "/assets/team-shankar.jpg",
   },
 ];
@@ -298,7 +294,8 @@ export const mentors: TeamMember[] = [
 export interface Milestone {
   year: string;
   label: string;
-  points: string[];
+  /** Three crisp tags per step. */
+  tags: string[];
   isNow?: boolean;
 }
 
@@ -306,50 +303,31 @@ export const roadmap: Milestone[] = [
   {
     year: "Year 1",
     label: "Pre-Seed",
-    points: [
-      "Ask: ₹7 Cr · Valuation: TBD (open to a priced round or iSAFE)",
-      "Production-intent MVP (DVT) and initial tooling kickoff",
-      "ARAI L2 + Amendment testing (₹50L)",
-      "Paid Phase 1 closed-campus pilots — 25 km/hr, ₹4.0L",
-    ],
+    tags: ["₹7 Cr", "DVT + ARAI (₹50L)", "Paid ₹4.0L campus pilots"],
     isNow: true,
   },
   {
     year: "Year 2",
     label: "Seed",
-    points: [
-      "Ask: ₹25 Cr",
-      "Continued hard tooling and body/canopy moulds",
-      "Assembly-Only Dark Factory — 1,000+ units/yr, 100% contract-manufactured parts",
-      "Phase 2 modular B2B fleet launch (60 km/hr) with shadow-mode autonomy",
-    ],
+    tags: ["₹25 Cr", "1,000+/yr Dark Factory", "Ph 2 B2B (60 km/hr) + shadow mode"],
   },
   {
     year: "Year 3",
     label: "Series A",
-    points: [
-      "3× assembly capacity",
-      "Multi-city Phase 3 B2C launch — ₹3.0L + BaaS, 120 km/hr",
-      "OTA and progressive ADAS rollout",
-      "Pre-launch 3P service expansion",
-    ],
+    tags: ["3× capacity", "Multi-city B2C (₹3.0L + BaaS)", "OTA ADAS + 3P service"],
   },
   {
     year: "Year 4",
     label: "Series A2",
-    points: [
-      "8-city expansion",
-      "Localized powertrain and battery sourcing optimisation",
-      "Expanded urban autonomy stack",
-    ],
+    tags: ["8 cities", "Localized powertrain/battery", "Expanded urban autonomy"],
   },
   {
     year: "Year 5",
     label: "Series B",
-    points: [
-      "16-city hub — 25,000 units/yr SOM",
+    tags: [
+      "16 cities · 25K units/yr",
       "Long-range variant",
-      "Global GCC / SEA / EU high-speed road-legal homologation",
+      "GCC / SEA / EU homologation",
     ],
   },
 ];
@@ -363,182 +341,48 @@ export const fundingAsk = {
     {
       percent: 40,
       amount: "₹2.80 Cr",
-      label: "Production-intent MVP (DVT) completion + initial pilot & hard tooling kickoff",
+      label: "DVT MVP completion & initial tooling",
     },
     {
       percent: 30,
       amount: "₹2.10 Cr",
-      label: "Core engineering, autonomy stack & pilot team",
+      label: "Core engineering, autonomy & pilot team",
     },
     {
       percent: 15,
       amount: "₹1.05 Cr",
-      label: "ARAI / GARC L2 + Amendment testing (₹50L), IP & compliance",
+      label: "ARAI / GARC L2 testing (₹50L) & IP",
     },
     {
       percent: 15,
       amount: "₹1.05 Cr",
-      label: "Phase 1 campus pilot operations & working capital buffer",
+      label: "Phase 1 campus pilots & buffer",
     },
   ],
 };
 
 // ---------- Section 6: Product Reveal ----------
 export const productSpecs = {
-  name: "E-POD",
-  fullName: "Jedlik E-POD",
-  topSpeed: "120 km/hr",
-  range: "200 km",
-  tease: {
-    line1: "Once in every generation,",
-    line2: "a new class of vehicle is born.",
-    line3: "Now, we unveil ours…",
-  },
-  callouts: [
-    "Fully Enclosed Body",
-    "Airbags",
-    "Air Conditioning",
-    "Top Speed 120 km/hr",
-    "Range 200 km",
-    "Pushback Seats",
-  ],
   // The opening film: the e-POD on the bridge at sunset, then the
   // cockpit, then the doors. Cut together from the Tron site's own
   // footage (jedlik-vehicle, interior-1 and interior-3), which is where
   // the interior renders were made. No audio stream is muxed into the
   // file, and the <video> is muted too.
   video: "/assets/epod-hero-loop.mp4",
-  // Poster frame — the first frame of the loop, shown before playback starts.
+  // Poster frame: the first frame of the loop, shown before playback starts.
   poster: "/assets/epod-reveal-poster.jpg",
-  // Feature callouts lifted off the original annotated still, with a short
-  // plain-language note for each so the bullets read on their own.
-  features: [
-    {
-      label: "Autonomous Vehicle",
-      note: "An autonomous vehicle that drives itself, on steer-by-wire control with no rigid steering column.",
-    },
-    {
-      label: "Fully Enclosed",
-      note: "A closed cabin with a roof and glass — all-weather protection.",
-    },
-    {
-      label: "Airbags",
-      note: "A safety restraint built into the cabin.",
-    },
-    {
-      label: "Air Conditioning",
-      note: "A cooled cabin for hot city traffic.",
-    },
-    {
-      label: "Top Speed 120 km/hr",
-      note: "City-legal pace with headroom for highway overtakes.",
-    },
-    {
-      label: "200 km Range",
-      note: "A full working day of commuting on a single charge.",
-    },
-    {
-      label: "Pushback Seats",
-      note: "Seat travel that adjusts to the rider, not the other way round.",
-    },
-  ],
-  // Uploaded PNG with transparent background, sized to fit on mobile + desktop
-  image: "/assets/epod-reveal-uploaded.jpg",
-  blurImage: "/assets/epod-blur.jpg",
 };
 
-// ---------- Section 08: B2B Fleet Solutions ----------
-// Carried over from the "B2B Deck" — the fleet-operator facing cut of the
-// pitch. This section is deliberately the product story only: the vehicle
-// picture and the features a fleet operator buys. No cost-per-km tables,
-// no savings figures, no pilot commercials — those live in the operator
-// conversation, not in the investor brief.
-
-export interface B2BFeature {
-  label: string;
-  detail: string;
-  group: "Cabin" | "Cargo";
-}
-
-export const b2bFeatures: B2BFeature[] = [
-  {
-    label: "Integrated cabin air conditioning unit",
-    detail: "A dedicated A/C unit for the driver's cabin.",
-    group: "Cabin",
-  },
-  {
-    label: "Drivers-view tablet display (NAV)",
-    detail: "Tablet-mounted navigation for the driver's line of sight.",
-    group: "Cabin",
-  },
-  {
-    label: "Driving cabin A/C unit",
-    detail: "Separate cooling for the driving cabin.",
-    group: "Cabin",
-  },
-  {
-    label: "Integrated climate control system (A/C, cold/hot)",
-    detail: "Full climate control across the whole vehicle.",
-    group: "Cabin",
-  },
-  {
-    label: "Secure cargo hold (multi-zone)",
-    detail: "Lockable, multi-zone cargo compartment.",
-    group: "Cargo",
-  },
-  {
-    label: "Heated parcels",
-    detail: "Dedicated heated parcel storage.",
-    group: "Cargo",
-  },
-  {
-    label: "Thermally insulated rack (cold)",
-    detail: "Insulated racking that holds cold-chain cargo.",
-    group: "Cargo",
-  },
-  {
-    label: "Refrigerated parcels",
-    detail: "Refrigerated storage for temperature-sensitive goods.",
-    group: "Cargo",
-  },
-];
-
-export const b2bFleet = {
-  heading: "Fleet-grade last-mile delivery.",
-  sub: "Built for fleet operators.",
-  lede:
-    "An enclosed electric fleet vehicle — configured for temperature-sensitive, multi-stop urban last-mile fleet operations.",
-  configImage: "/assets/epod-fleet-config.jpg",
-  configImageAlt:
-    "e-POD fleet delivery configuration — cutaway view showing the climate-controlled cabin, tablet navigation, multi-zone secure cargo hold, heated parcels, thermally insulated rack and refrigerated storage.",
-  renderImage: "/assets/epod-b2b-render.jpg",
-  renderImageAlt:
-    "The Jedlik e-POD — enclosed electric fleet vehicle in silver, three-quarter front view.",
-  config: "e-POD: Fleet Delivery Configuration",
-  configNote:
-    "Configured for temperature-sensitive, multi-stop urban last-mile operations.",
-  pillars: [
-    {
-      title: "Safety-first cabin",
-      body: "Fully enclosed, climate-controlled cabin. Zero weather downtime for the rider.",
-    },
-    {
-      title: "Crab-walk steering",
-      body: "Navigates narrow lanes faster than a two-wheeler. More deliveries per shift.",
-    },
-  ],
-};
-
-// ---------- Section 8: Steer by Wire ----------
+// ---------- Section 08: Steer by Wire ----------
 export const steerByWire = {
   heading: "Steer-by-wire",
   description:
-    "No rigid steel column. A computer sends the turn command through a wire, like a game controller. Lighter, faster, more precise steering than any mechanical linkage.",
+    "No rigid steel column. A computer sends the turn through a wire, like a game controller.",
   image: "/assets/steer-by-wire.png",
   benefits: [
     "Lighter weight",
     "Zero rigid column",
-    "Ultra-precise digital response",
+    "Ultra-precise response",
   ],
 };
 
@@ -549,16 +393,16 @@ export interface CrabMode {
 }
 
 export const crabWalk = {
-  heading: "Crab-walk steering",
+  heading: "Patented crab-walk",
   description:
-    "Front and rear wheels turn the same way at once, not just the front wheel. The e-POD glides sideways for effortless, wiggle-free tight parking.",
+    "Front and rear wheels turn the same way at once, so the e-POD glides sideways into tight parking.",
   modes: [
     { name: "Front Wheel Drive", front: 24, rear: 0 },
     { name: "Circle", front: 24, rear: -24 },
     { name: "Glide", front: 24, rear: 24 },
   ] satisfies CrabMode[],
   benefits: [
-    "Front and rear wheels steer together",
+    "Granted, 9 claims",
     "Glides sideways into ultra-tight parking",
   ],
 };
@@ -580,46 +424,55 @@ export interface ProofCard {
 export const problemCards: ProofCard[] = [
   {
     stat: "230M+",
-    title: "Riders Exposed to Extreme Climate",
-    body:
-      "Two-wheelers are the only footprint narrow enough to survive congested city streets — yet commuters and gig riders endure 45°C+ heatwaves, monsoons, dust, toxic exhaust, and zero crash protection.",
+    title: "Riders",
+    body: "45°C heat, monsoons, zero crash protection.",
   },
   {
     stat: "₹7–15L+",
-    title: "Cars & Buggies Are Too Wide and Too Expensive",
-    body:
-      "Four-wheelers and electric campus buggies deliver shelter and A/C — but cost ₹7–15L+, move 1.2 people in a 1,200 kg steel box, and sit gridlocked in traffic they cannot filter through.",
+    title: "Cars & Buggies",
+    body: "1,200 kg steel box moving 1.2 people in gridlock.",
   },
   {
-    stat: "₹10L+",
-    title: "The Unsolved 800 mm Gap",
-    body:
-      "Campuses overpay for slow ₹10L+ buggies, delivery fleets lose peak-hour uptime to extreme heat and rain, and millions of daily commuters have no safe, weatherproof bridge between a scooter and a car.",
+    stat: "800 mm",
+    title: "The Gap",
+    body: "Enclosed, A/C, filters cleanly through traffic.",
   },
 ];
 
 // ---------- Section 03: Why Now ----------
 
 export interface ShiftCard {
+  /** The number that carries the shift. */
+  stat: string;
   title: string;
   body: string;
+  /** The editorial visual that leads the card. Card 1 carries a chart
+   *  instead, so it has no image. */
+  image?: string;
+  imageAlt?: string;
 }
 
 export const whyNowCards: ShiftCard[] = [
   {
-    title: "Battery Cost Collapse (>60% since 2018)",
-    body:
-      "An enclosed, air-conditioned two-wheeler with a 10 kWh pack now fits inside a ₹2.46L BOM (battery included).",
+    stat: ">60%",
+    title: "Cheaper Batteries",
+    body: "10 kWh pack fits inside a ₹2.46L BOM (battery included).",
   },
   {
-    title: "Sub-₹20K Edge AI Compute",
-    body:
-      "Camera-first <25 km/hr geofenced campus autonomy runs on low-cost automotive silicon — no expensive LiDAR rig required.",
+    stat: "Sub-₹20K",
+    title: "Edge AI",
+    body: "Camera-first <25 km/hr campus autonomy. Zero LiDAR.",
+    image: pitchVisuals.edgeAiPov,
+    imageAlt:
+      "Driver's-eye view from the e-POD: camera-only detection boxes tracking pedestrians and a bicycle on a tree-lined campus road.",
   },
   {
-    title: "45°C+ Heatwaves & Quick-Commerce Scale",
-    body:
-      "Campuses and delivery fleets across India and the GCC face measurable heat-driven rider downtime, creating urgent B2B demand for enclosed narrow vehicles.",
+    stat: "45°C+",
+    title: "Heat & Quick-Commerce",
+    body: "Urgent India & GCC fleet downtime drives enclosed demand.",
+    image: pitchVisuals.dubaiHeatwave,
+    imageAlt:
+      "The e-POD on a Gulf city street at midday, palm trees and towers behind, under hard overhead sun.",
   },
 ];
 
@@ -627,88 +480,81 @@ export const whyNowCards: ShiftCard[] = [
 
 export interface WedgePhase {
   phase: string;
-  market: string;
-  speed: string;
-  pricing: string;
-  regulatory: string;
+  title: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  items: { label: string; value: string }[];
 }
 
 export const wedgePhases: WedgePhase[] = [
   {
-    phase: "Phase 1 (Year 1)",
-    market: "Closed Campuses (Universities, IT Parks, Airports, Resorts)",
-    speed: "25 km/hr",
-    pricing: "₹4.0L outright CapEx sale (battery included)",
-    regulatory: "Non-road-legal premises — zero CMVR wait",
+    phase: "Phase 1 · Year 1",
+    title: "Closed Campuses",
+    detail: "Universities, IT Parks, Airports, Resorts",
+    image: pitchVisuals.phase1Campus,
+    imageAlt:
+      "The e-POD on a landscaped university campus, carrying two passengers past pedestrians on a paved walkway.",
+    items: [
+      { label: "Governed speed", value: "25 km/hr" },
+      { label: "Pricing", value: "₹4.0L outright CapEx (battery incl.)" },
+      { label: "Regulatory", value: "Zero CMVR wait" },
+    ],
   },
   {
-    phase: "Phase 2 (Year 2)",
-    market: "Modular B2B Fleets (High-Heat Delivery, Patrol, Utility)",
-    speed: "60 km/hr",
-    pricing: "Modular client pricing (35–45% target GM)",
-    regulatory: "Post ARAI L2 + Amendment",
+    phase: "Phase 2 · Year 2",
+    title: "Modular B2B Fleets",
+    detail: "High-Heat Delivery, Patrol, Utility",
+    image: pitchVisuals.phase2B2B,
+    imageAlt:
+      "The e-POD configured as a delivery fleet vehicle on a city street.",
+    items: [
+      { label: "Governed speed", value: "60 km/hr" },
+      { label: "Pricing", value: "Modular client pricing (35–45% target GM)" },
+      { label: "Regulatory", value: "ARAI L2 + Amendment" },
+    ],
   },
   {
-    phase: "Phase 3 (Year 3+)",
-    market: "Urban B2C Commuters",
-    speed: "120 km/hr",
-    pricing: "₹3.0L + BaaS (ex-battery vehicle)",
-    regulatory: "Full road-legal scale",
+    phase: "Phase 3 · Year 3+",
+    title: "Urban B2C Commuters",
+    detail: "Mass two-wheeler commuters",
+    image: pitchVisuals.phase3B2C,
+    imageAlt:
+      "The e-POD on an open highway at speed, riding alongside cars.",
+    items: [
+      { label: "Governed speed", value: "120 km/hr" },
+      { label: "Pricing", value: "₹3.0L + BaaS (ex-battery vehicle)" },
+      { label: "Regulatory", value: "Full road-legal scale" },
+    ],
   },
 ];
 
 // ---------- Section 05: Engineering pillars ----------
 
-export interface EngineeringPillar {
-  title: string;
-  body: string;
-}
-
-export const engineeringPillars: EngineeringPillar[] = [
-  {
-    title: "Automatic Deployable Landing Gear",
-    body:
-      "Deploys and retracts automatically at low speed and stops with zero rider input — eliminating the weight, power draw, and cost of gyroscopes.",
-  },
-  {
-    title: "Patented Dual-Wheel Steer-by-Wire (Granted — 9 Claims)",
-    body:
-      "Front and rear wheels steer together for sideways crab-walk parking, tight circle turns, and direct drive-by-wire autonomy control.",
-  },
-  {
-    title: "Fail-Operational Redundancy",
-    body:
-      "Dual-motor steering redundancy, isolated 12V backup power rail for steering and landing gear, and mechanical fail-safe landing-gear deployment on power fault.",
-  },
-  {
-    title: "Aerodynamic Efficiency",
-    body:
-      "A narrow 800 mm enclosed profile minimizes frontal drag (Cd·A), enabling 120 km/hr B2C highway cruise without an oversized, high-cost motor.",
-  },
-];
-
 // ---------- Section 06: Physical AI flywheel ----------
 
 export interface FlywheelStep {
   title: string;
+  /** The governed speed the step runs at. */
+  speed: string;
   body: string;
 }
 
 export const flywheelSteps: FlywheelStep[] = [
   {
-    title: "Year 1 — Live Campus Autonomy (<25 km/hr)",
-    body:
-      "Working autonomy stack deployed on paid ₹4.0L campus pods, capturing real Indian pedestrian, rain, glare, and speed-breaker edge cases.",
+    title: "Live Campus",
+    speed: "<25 km/hr",
+    body: "Paid ₹4.0L pods log Indian pedestrians, rain, glare & speed breakers.",
   },
   {
-    title: "Year 2 — Fleet Shadow Mode (60 km/hr)",
-    body:
-      "Human riders operate B2B delivery pods while the autonomy stack runs silently in the background, logging city-street kilometres at zero fleet cost.",
+    title: "Fleet Shadow Mode",
+    speed: "60 km/hr",
+    body: "Human B2B riders log city km silently at zero fleet cost.",
   },
   {
-    title: "Year 3+ — Progressive Urban Autonomy (B2C)",
-    body:
-      "Graduated ADAS and urban autonomy trained on real Indian two-wheeler-corridor data.",
+    title: "Urban Autonomy",
+    speed: "B2C",
+    body: "Graduated ADAS trained on narrow 2W-corridor data.",
   },
 ];
 
@@ -722,26 +568,30 @@ export interface PostMortemRow {
 
 export const postMortemRows: PostMortemRow[] = [
   {
-    precedent: "Gyro Enclosed 2W — Lit Motors C-1",
-    stalled:
-      "Heavy, high-cost CMG gyros stalled mass production for a decade.",
-    wins:
-      "Automatic deployable landing gear — light, low-cost, zero rider input.",
+    precedent: "Gyro 2W (Lit Motors C-1)",
+    stalled: "Heavy CMG gyros stalled production",
+    wins: "Auto landing gear (light, zero input)",
   },
   {
-    precedent: "B2C-First Micro-EVs — PMV Eas-E, Strom R3",
-    stalled:
-      "High consumer CAC, weak service networks, and premature B2C launch.",
-    wins:
-      "Campus & B2B-first revenue + pre-launch certified 3P service & 20-min LRU swaps.",
+    precedent: "B2C Micro-EVs (PMV, Strom R3)",
+    stalled: "High B2C CAC & weak service",
+    wins: "B2B-first + 3P service & 20-min LRUs",
   },
   {
-    precedent: "Narrow 3W & Micro-Cars — MG Comet, Quadricycles",
-    stalled:
-      "Too wide for 2W traffic corridors, higher BOM, and ₹7L+ consumer pricing.",
-    wins:
-      "800 mm true 2W corridor width, fewer suspension/hub parts, ₹3.0L + BaaS B2C target.",
+    precedent: "Micro-Cars (MG Comet, Quadricycles)",
+    stalled: "Too wide for 2W lanes · ₹7L+",
+    wins: "800 mm width · ₹3.0L + BaaS",
   },
+];
+
+/**
+ * The three footprints, aligned left to right under the comparison banner.
+ * Each label sits directly below the vehicle it names.
+ */
+export const footprintLabels = [
+  "800 mm · Jedlik e-POD",
+  "~1,505 mm · Micro-EV",
+  "~1,850 mm · Urban Sedan",
 ];
 
 // ---------- Section 10: Modular B2B architecture ----------
@@ -753,26 +603,25 @@ export interface RearModule {
 
 export const rearModules: RearModule[] = [
   {
-    name: "Module A — 2-Seat Campus Shuttle",
-    body: "25 km/hr governed, A/C cabin, working campus autonomy stack.",
+    name: "Module A · 2-Seat Shuttle",
+    body: "25 km/hr · A/C cabin · Campus autonomy",
   },
   {
-    name: "Module B — 600 L Dry Urban Cargo",
-    body: "60 km/hr governed, lockable, weatherproof parcel hold.",
+    name: "Module B · 600 L Dry Cargo",
+    body: "60 km/hr · Lockable rear cabin parcel racks",
   },
   {
-    name: "Module C — Multi-Zone Cold-Chain / Heated Delivery",
-    body:
-      "60 km/hr governed, insulated hot/cold bays for food and temperature-sensitive delivery.",
+    name: "Module C · Hot / Cold Chain",
+    body: "60 km/hr · Heated & refrigerated insulated bays + NAV tablet",
   },
 ];
 
 export const platformSpecs: { label: string; value: string }[] = [
   { label: "Width", value: "800 mm" },
-  { label: "Battery (200 km range)", value: "10 kWh" },
+  { label: "Battery", value: "10 kWh (200 km)" },
   { label: "Payload", value: "200 kg" },
   { label: "Cargo", value: "600 L" },
-  { label: "Charging", value: "1.5 hr DC fast charge" },
+  { label: "Charging", value: "1.5 hr DC" },
   { label: "Cabin", value: "Dedicated A/C" },
 ];
 
@@ -780,34 +629,33 @@ export const platformSpecs: { label: string; value: string }[] = [
 
 export interface OpsColumn {
   title: string;
-  items: string[];
+  /** Each pillar carries three scannable numbers, not paragraphs. */
+  items: { stat: string; text: string }[];
 }
 
 export const economicsColumns: OpsColumn[] = [
   {
     title: "Dual-Track Homologation",
     items: [
-      "Immediate revenue (Year 1): closed campuses, IT parks, airports and industrial premises require no CMVR road approval.",
-      "Road-legal (ARAI L2 + Amendment): active ARAI/GARC engagement with a ₹50L testing budget allocated in Pre-Seed.",
-      "Initial technical submission in 30–60 days; full L2 amendment targeted over 9–15 months, ahead of the Year 2/3 public-road rollout.",
+      { stat: "Year 1", text: "Zero CMVR on closed campuses" },
+      { stat: "₹50L", text: "ARAI / GARC L2 + Amendment budget" },
+      { stat: "30–60d", text: "Filing, then 9–15 mo approval" },
     ],
   },
   {
-    title: "Unit Economics (Battery-Included BOM)",
+    title: "Unit Economics · ₹2.46L Full BOM",
     items: [
-      "Full-spec BOM (incl. 10 kWh battery): ₹2.46L.",
-      "Phase 1 campus pod (Year 1): ₹4.0L outright sale → ~38.5% gross margin (₹1.54L gross profit per unit).",
-      "Phase 2 B2B fleet (Year 2): modular client pricing → 35–45% target gross margin.",
-      "Phase 3 B2C (Year 3+): ₹3.0L + BaaS (ex-battery vehicle) → ~43–46% hardware gross margin, plus recurring BaaS revenue.",
+      { stat: "38.5% GM", text: "Ph 1: ₹4.0L campus pod sale (₹1.54L/unit)" },
+      { stat: "35–45% GM", text: "Ph 2: Modular B2B fleet pricing" },
+      { stat: "43–46% GM", text: "Ph 3: ₹3.0L + BaaS hardware, plus recurring BaaS" },
     ],
   },
   {
-    title: "Contract Manufacturing & 3P Service",
+    title: "Asset-Light Ops",
     items: [
-      "100% contract-manufactured components via Chennai / Hosur / Pune Tier-1 suppliers.",
-      "Assembly-Only Dark Factory (1,000+ units/yr capacity); hard moulds funded in the Year 2 ₹25 Cr Seed round.",
-      "Pre-launch 3P service: certified third-party partners onboarded in every launch city beforehand (80% standard wear-and-tear).",
-      "20-minute swap-out Line-Replaceable Units (LRUs) for proprietary steering, landing-gear and ECU modules.",
+      { stat: "100%", text: "Contract-mfg parts (Chennai / Hosur / Pune)" },
+      { stat: "1,000+/yr", text: "Assembly-Only Dark Factory (Yr 2 Seed)" },
+      { stat: "20-min", text: "LRU swaps + pre-launch 3P service" },
     ],
   },
 ];
@@ -820,6 +668,9 @@ export interface MarketMetric {
   prefix?: string;
   suffix: string;
   description: string;
+  /** A second line, for a verified figure the one-line description
+   *  had no room for. */
+  note?: string;
 }
 
 export const marketMetrics: MarketMetric[] = [
@@ -829,8 +680,7 @@ export const marketMetrics: MarketMetric[] = [
     numericValue: 21,
     prefix: "$",
     suffix: "B/yr",
-    description:
-      "21.7M new two-wheelers a year in our first market, valued at the market's own ~$965 average selling price (Kearney, FY2025)",
+    description: "21.7M 2Ws/yr @ ~$965 ASP (Kearney FY25)",
   },
   {
     label: "SAM",
@@ -838,8 +688,8 @@ export const marketMetrics: MarketMetric[] = [
     numericValue: 1.8,
     prefix: "$",
     suffix: "B/yr",
-    description:
-      "The electric slice of it — 1.47M units a year at 6.6% of sales, valued at a blended $1,200–$1,450 per unit (Vahan, FY2025-26)",
+    description: "1.47M EV 2Ws/yr @ 6.6% share (Vahan FY25-26)",
+    note: "Blended selling price $1,200–$1,450 per unit",
   },
   {
     label: "SOM",
@@ -847,8 +697,7 @@ export const marketMetrics: MarketMetric[] = [
     numericValue: 75,
     prefix: "$",
     suffix: "M/yr",
-    description:
-      "25,000 units a year by Year 5 across three cities — 1.7% of the electric two-wheeler segment",
+    description: "25,000 units/yr by Yr 5 · 3 cities (1.7% EV 2W)",
   },
 ];
 
@@ -901,86 +750,57 @@ export const geoExpansion: GeoExpansion[] = [
   },
 ];
 
-/** Source note for the geo expansion block — rendered under the list. */
+/** Source note for the geo expansion block: rendered under the list. */
 export const geoExpansionSource =
-  "Electric two- and three-wheeler sales, 2025 — IEA Global EV Data Explorer (Global EV Outlook 2026).";
+  "Electric two- and three-wheeler sales, 2025. IEA Global EV Data Explorer (Global EV Outlook 2026).";
 
 // ---------- Section 9: Personas ----------
 export interface Persona {
   number: string;
   title: string;
-  profile: string;
   share: number; // % of TAM
   accent: string; // hex for donut stroke
   tam: string;
-  age: string;
-  income: string;
-  location: string;
-  trigger: string;
-  /** The daily problem this persona lives with. */
-  pain: string;
-  /** Why the e-POD is the answer to that problem. */
-  fit: string;
-  ltv: string;
+  /** Three chips: the trigger, the place, the lifetime value. */
+  chips: string[];
 }
 
 export const personas: Persona[] = [
   {
     number: "01",
-    title: "Weather-Exposed Commuters",
-    profile: "Age 28–45 · Salaried",
+    title: "Weather-Exposed Commuter",
     share: 60,
-    accent: "#000000",
+    accent: "#C8023B",
     tam: "60% of B2C TAM",
-    age: "28–45",
-    income: "Salaried ($600–$2K/mo)",
-    location: "Tier-1 Metros",
-    trigger: "Monsoon & 45°C heat commute",
-    pain: "Rain, heat, dust and exhaust — every ride is a wet, noisy, unprotected commute.",
-    fit: "A closed, air-conditioned cabin with wipers, so the commute is dry and quiet in any weather.",
-    ltv: "$3.5K–$4.5K",
+    chips: ["45°C Heat & Monsoon", "Tier-1 Metros", "LTV $3.5K–$4.5K"],
   },
   {
     number: "02",
-    title: "Urban Household Buyer",
-    profile: "Age 30–45 · Household",
+    title: "Urban Household",
     share: 25,
-    accent: "#6B6B6B",
+    accent: "#C8023B",
     tam: "25% of B2C TAM",
-    age: "30–45",
-    income: "Household ($800–$2.5K/mo)",
-    location: "South & Southeast Asia",
-    trigger: "Safer daily 2-person urban travel",
-    pain: "Unsafe open-air rides, and the gridlock of a car that takes two people to a shop.",
-    fit: "An enclosed cabin with proper tandem seating — car-grade protection at two-wheeler scale.",
-    ltv: "$3.5K–$4.5K",
+    chips: ["Safe 2-Person Travel", "South & SE Asia", "LTV $3.5K–$4.5K"],
   },
   {
     number: "03",
     title: "Premium Tech Aspirant",
-    profile: "Age 30–50 · Tech-savvy",
     share: 15,
     accent: "#C8023B",
     tam: "15% of B2C TAM",
-    age: "30–50",
-    income: "Tech-savvy ($2K–$5K/mo)",
-    location: "Premium Metros",
-    trigger: "Category-defining design",
-    pain: "Wants the most advanced urban vehicle on the road and will pay for design and software.",
-    fit: "Steer-by-wire, crab-walk, air conditioning and an autonomous-ready cabin.",
-    ltv: "$5K–$7K",
+    chips: ["Crab-Walk & Autonomy", "Premium Metros", "LTV $5K–$7K"],
   },
 ];
 
 /**
- * The Years 1–2 wedge — who buys first, before the mass B2C market opens.
+ * The Years 1–2 wedge, who buys first, before the mass B2C market opens.
  */
 export const institutionalWedge = {
-  title: "Years 1–2 — Institutional & Fleet Wedge",
+  title: "Years 1–2 · Institutional Wedge",
   body:
-    "Closed campuses (universities, IT parks, airports, resorts) and high-heat last-mile delivery fleets. Narrow footprint, non-road-legal premises, and a measured buyer — the first revenue is institutional, not consumer.",
+    "First revenue comes from closed campuses and high-heat delivery fleets, at zero consumer CAC.",
   segments: [
-    "Closed campuses — universities, IT parks, airports, resorts",
+    "Closed campuses: universities, IT parks, airports, resorts",
     "High-heat last-mile delivery fleets",
   ],
 };
@@ -995,7 +815,7 @@ export const supporters: { name: string; src: string; alt: string }[] = [
   {
     name: "Startup India (DPIIT)",
     src: "/assets/supporters/startup-india-dpiit.jpg",
-    alt: "Startup India — DPIIT",
+    alt: "Startup India, DPIIT",
   },
   {
     name: "Startup TN",
@@ -1005,17 +825,17 @@ export const supporters: { name: string; src: string; alt: string }[] = [
   {
     name: "MAARG",
     src: "/assets/supporters/maarg.webp",
-    alt: "MAARG — Mentorship, Advisory, Assistance, Resilience, Growth",
+    alt: "MAARG, Mentorship, Advisory, Assistance, Resilience, Growth",
   },
   {
     name: "NIDHI PRAYAS",
     src: "/assets/supporters/nidhi-prayas.png",
-    alt: "NIDHI PRAYAS — DST India",
+    alt: "NIDHI PRAYAS, DST India",
   },
 ];
 
 /**
- * The proof chips under Section 08's headline — what the workshop has
+ * The proof chips under Section 08's headline: what the workshop has
  * actually produced, stated once.
  */
 export const buildProofChips = [
@@ -1148,7 +968,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
   },
   {
     outlet: "AIC Anna Incubator",
-    title: "10 Years of Startup India — Anna Incubator",
+    title: "10 Years of Startup India, Anna Incubator",
     url: "https://www.linkedin.com/posts/aic-anna-incubator_10yearsofstartupindia-startupindia-annaincubator-ugcPost-7418539328378769408-hun7",
     image: "/assets/media/anna-incubator.jpg",
     fit: "contain",
@@ -1156,7 +976,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
   },
   {
     outlet: "Skyful",
-    title: "World EV Day — Jedlik Motors Startup Story",
+    title: "World EV Day, Jedlik Motors Startup Story",
     url: "https://www.linkedin.com/posts/sky-ful_worldevday-jedlik-startupstories-ugcPost-7238793805900955649-z9Y2",
     image: "/assets/media/skyful.jpg",
     fit: "contain",
@@ -1166,18 +986,18 @@ export const mediaCoverage: MediaCoverageItem[] = [
 
 // ---------- Section 11: Feedback ----------
 export const feedbackCopy = {
-  eyebrow: "Section 14 — Your Verdict · continued",
+  eyebrow: "Section 14 · Your Verdict · continued",
   heading: "Did this land for you?",
   sub: "One click. We read every response.",
   voteUp: "Yes, I'm interested",
   voteDown: "Not for me",
-  // Shown only after a positive vote — the ask is earned, not upfront.
+  // Shown only after a positive vote: the ask is earned, not upfront.
   emailPrompt: "Shall we keep you posted?",
   emailSub: "Leave an address and we'll send progress on the e-POD. Optional.",
   emailPlaceholder: "you@firm.com",
   emailSubmit: "Send",
   emailSkip: "No thanks",
-  thanksUp: "Thank you — we'll be in touch.",
+  thanksUp: "Thank you, we'll be in touch.",
   thanksDown: "Thank you for the honest answer.",
   thanksEmail: "Noted. You'll hear from us.",
   // Shown under the thank-you heading so the closing state says what
@@ -1196,7 +1016,7 @@ export const investCopy = {
   placeholder: "you@firm.com",
   submit: "Submit",
   cancel: "Cancel",
-  thanks: "Thank you — we'll be in touch shortly.",
+  thanks: "Thank you, we'll be in touch shortly.",
   invalidEmail: "That address doesn't look right.",
   privacy: "We record your email so we can reply. Nothing else.",
   close: "Close",
@@ -1214,100 +1034,100 @@ export const sectionCopy = {
   hero: {
     eyebrow: "Jedlik Motors · Physical AI enclosed mobility",
     headline: "TWO-WHEELER FOOTPRINT. CAR COMFORT. AUTONOMOUS READY.",
-    sub: "Meet the e-POD — an 800 mm enclosed, climate-controlled electric two-wheeler with automatic landing gear, patented crab-walk steer-by-wire, and working campus autonomy.",
+    /* The cover states the class in three pills rather than a paragraph:
+       width, the landing gear, and the crab-walk. */
+    pills: ["800 mm Enclosed EV", "Auto Landing Gear", "Patented Crab-Walk"],
     ctaPrimary: "Invest in us",
   },
   problem: {
-    eyebrow: "Section 02 — The Problem",
+    eyebrow: "Section 02 · The Problem",
     headline:
-      "TWO-WHEELERS SURVIVE TRAFFIC. CARS SURVIVE THE CLIMATE. NOTHING SURVIVES BOTH.",
-    sub: "Across India and the GCC, urban mobility is trapped in a broken trade-off between exposure and gridlock.",
+      "TWO-WHEELERS SURVIVE TRAFFIC. CARS SURVIVE CLIMATE. NOTHING SURVIVES BOTH.",
   },
   whyNow: {
-    eyebrow: "Section 03 — Why Now",
-    headline: "THREE SHIFTS JUST MADE THIS POSSIBLE.",
-    sub: "Earlier enclosed two-wheelers failed on battery cost, gyro complexity, and B2C burn. Three structural shifts unlock the category today.",
+    eyebrow: "Section 03 · Why Now",
+    headline: "THREE SHIFTS UNLOCKED THIS CATEGORY.",
   },
   wedge: {
-    eyebrow: "Section 04 — The Wedge",
-    headline: "ONE 800 MM CHASSIS. THREE SEQUENCED REVENUE ENGINES.",
-    sub: "One standardized rolling chassis, powertrain, and steer-by-wire platform — software-governed across three speed tiers so commercial revenue starts before public-road homologation.",
+    eyebrow: "Section 04 · The Wedge",
+    headline: "ONE 800 MM CHASSIS. THREE REVENUE ENGINES.",
+    sub: "Same rolling chassis and steer-by-wire platform, software-governed across three speed tiers.",
   },
   trick: {
-    eyebrow: "Section 05 — The Tech",
-    headline: "HOW TWO WHEELS STAND, GLIDE, AND DRIVE THEMSELVES.",
-    sub: "Zero steering column. Zero gyro complexity. Built around fail-operational redundancy from day one.",
+    eyebrow: "Section 05 · The Tech",
+    headline: "ZERO GYROS. ZERO STEERING COLUMN. FAIL-OPERATIONAL.",
   },
   features: {
-    eyebrow: "Section 05 — The Tech · continued",
+    eyebrow: "Section 05 · The Tech · continued",
     headline: "EVERYTHING A CAR GIVES YOU. NONE OF THE TRAFFIC.",
-    /* The callouts below carry the feature list, so this line does not
-       enumerate them a second time. */
-    sub: "Each of these is measured on the prototypes or targeted on the production spec — nothing here is a promise for later.",
   },
   physicalAI: {
-    eyebrow: "Section 06 — Physical AI",
-    headline: "INDIA'S LOWEST-COST PHYSICAL AI MOBILITY PLATFORM.",
-    sub: "Instead of burning capital testing empty robotaxis on chaotic highways, paid fleets fund our proprietary Indian narrow-corridor driving dataset.",
+    eyebrow: "Section 06 · Physical AI",
+    headline: "PAID FLEETS FUND OUR INDIAN AUTONOMY DATASET.",
   },
   map: {
-    eyebrow: "Section 07 — The Map",
-    headline: "WHY SEVEN ATTEMPTS STALLED — AND WHAT WE CHANGED.",
-    sub: "The post-mortem on every closed attempt at an enclosed commuter — and the three decisions that take the category forward.",
+    eyebrow: "Section 07 · The Map",
+    headline: "WHY SEVEN ATTEMPTS STALLED, AND WHAT WE CHANGED.",
   },
   build: {
-    eyebrow: "Section 08 — Building the E-POD",
+    eyebrow: "Section 08 · Building the E-POD",
     headline: "NOT A RENDER. ALREADY IN STEEL.",
-    sub: "Two physical prototypes (Alpha and Beta) built and tested in our own workshop — from 3D-printed scale models to welded tubular steel chassis and body fabrication.",
   },
   traction: {
-    eyebrow: "Section 09 — Traction & Validation",
-    headline: "INSTITUTIONAL PULL — BEFORE LAUNCH.",
-    sub: "Campuses and global last-mile operators are actively evaluating the e-POD for enclosed, climate-controlled deployment.",
+    eyebrow: "Section 09 · Traction & Validation",
+    headline: "INSTITUTIONAL PULL BEFORE LAUNCH.",
+    sub: "Campuses and global last-mile operators are actively evaluating the e-POD.",
     stat: "60+",
-    statLabel: "pre-trial & pre-booking registrations",
+    statLabel: "Organic pre-trial & pre-booking registrations",
     statNote:
       "Organic inbound registrations from early commuters and fleet operators.",
   },
   validation: {
-    eyebrow: "Section 09 — Traction & Validation · continued",
+    eyebrow: "Section 09 · Traction & Validation · organic demand",
     headline: "₹0 AD SPEND. ORGANIC DEMAND ALREADY PROVEN.",
-    sub: "Unsolicited inbound interest across LinkedIn, Instagram, YouTube, and direct email — proving strong organic pull and low future B2C customer acquisition cost.",
+    sub: "Unsolicited inbound demand across LinkedIn, Instagram, YouTube & email.",
   },
   press: {
-    eyebrow: "Section 09 — Traction & Validation · continued",
-    headline: "10 NATIONAL & REGIONAL FEATURES — AT ₹0 PR SPEND.",
+    eyebrow: "Section 09 · Traction & Validation · press coverage",
+    headline: "10 NATIONAL & REGIONAL FEATURES AT ₹0 PR SPEND.",
     /* The founders' 15+ years of experience is stated once, on the team
-       screen that introduces them — not repeated here. */
-    sub: "Earned organic coverage across automotive, deep-tech, and startup media before shipping a single commercial unit.",
+       screen that introduces them, not repeated here. */
+    sub: "Earned automotive & deep-tech coverage before shipping unit #1.",
   },
   fleet: {
-    eyebrow: "Section 10 — Modular Platform",
-    headline: "80% COMMON PLATFORM. THREE BOLT-ON REAR MODULES.",
-    sub: "Zero custom-fabrication trap. Every B2B deployment shares the exact same rolling chassis, powertrain, steer-by-wire, and automatic landing gear — swapping only the rear module.",
+    eyebrow: "Section 10 · Modular Platform",
+    headline: "80% COMMON PLATFORM. ONE BODY. THREE CABIN MODULES.",
+    sub: "Same rolling chassis and outer shell, simply remove the rear seat to swap in dry cargo or hot/cold thermal racks.",
   },
   market: {
-    eyebrow: "Section 11 — The Market",
+    eyebrow: "Section 11 · The Market",
     headline: "230–250 MILLION RIDERS IN OUR FIRST MARKET.",
-    sub: "Sized at the market's own prices — starting with B2B campuses & fleets in Years 1–2 and unlocking mass urban B2C from Year 3.",
+    sub: "Sized at the market's own prices, starting with B2B campuses & fleets.",
+    funnel: "Our first market, sized at the market's own prices",
+  },
+  /* The global-expansion screen, the second half of The Market. */
+  expansion: {
+    eyebrow: "Section 11 · The Market · continued",
+    headline: "WHERE WE GO NEXT.",
   },
   customers: {
-    eyebrow: "Section 11 — The Market · continued",
-    headline: "Target customers.",
+    eyebrow: "Section 11 · The Market · target customers",
+    headline: "YEARS 1–2: INSTITUTIONAL WEDGE. YEAR 3+: MASS B2C.",
   },
   economics: {
-    eyebrow: "Section 12 — Economics & Ops",
+    eyebrow: "Section 12 · Economics & Ops",
     headline: "DE-RISKED HOMOLOGATION. ASSET-LIGHT SCALE.",
-    sub: "Revenue from closed campuses now, road-legal scale on a funded regulatory track, and a manufacturing model that carries no fixed plant on our balance sheet.",
+    sub: "Revenue from closed campuses now, road-legal scale on a funded regulatory track.",
   },
   team: {
-    eyebrow: "Section 13 — The Forces",
+    eyebrow: "Section 13 · The Forces",
     headline: "AUTOMOTIVE OEM DNA + IIT MADRAS LAB BACKING.",
-    sub: "Founders who have shipped vehicles and run the plants that build them, with IIT Madras lab access and three mentors on call.",
+    sub: "Founders who have shipped vehicles and run the plants that build them.",
   },
   fuel: {
-    eyebrow: "Section 14 — The Fuel",
+    eyebrow: "Section 14 · The Fuel",
     headline: "BACK THE NEW CLASS.",
-    sub: "Raising ₹7 Cr Pre-Seed to take the production-intent MVP through testing and approval, and put paid Phase 1 campus pilots on the road.",
+    sub: "Raising ₹7 Cr Pre-Seed to take the production-intent MVP through testing and approval.",
+    roadmap: "Five-year funding & execution roadmap",
   },
 } as const;

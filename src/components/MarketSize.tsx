@@ -44,7 +44,7 @@ function CountUpNumber({
 }
 
 /**
- * Market icon — a small inline SVG that represents the funnel stage.
+ * Market icon: a small inline SVG that represents the funnel stage.
  * TAM = a globe (the whole two-wheeler market), SAM = a 2-wheeler
  * silhouette inside a target ring (the electric slice), SOM = a flag on a
  * rising bar (the capturable target).
@@ -78,7 +78,7 @@ function MarketIcon({ kind }: { kind: string }) {
       </svg>
     );
   }
-  // SOM — flag planted on a rising bar (the target we're going after)
+  // SOM: flag planted on a rising bar (the target we're going after)
   return (
     <svg viewBox="0 0 64 64" className="h-12 w-12 md:h-14 md:w-14" aria-hidden="true">
       <rect x="10" y="44" width="44" height="2" fill="#000000" />
@@ -112,12 +112,17 @@ function MetricCard({
           value={m.numericValue}
           prefix={m.prefix ?? ""}
           suffix={m.suffix}
-          decimals={m.numericValue % 1 !== 0 ? 1 : 0}
+          decimals={m.numericValue % 1 !== 0 ? 1: 0}
         />
       </p>
       <p className="mt-1.5 max-w-[28ch] text-sm leading-relaxed text-muted md:text-base">
         {m.description}
       </p>
+      {m.note && (
+        <p className="mt-1 max-w-[28ch] text-sm leading-relaxed text-muted md:text-base">
+          {m.note}
+        </p>
+      )}
     </motion.div>
   );
 }
@@ -125,7 +130,7 @@ function MetricCard({
 export default function MarketSize() {
   return (
     <>
-    <section className="relative px-6 py-8 md:px-10 md:py-12">
+    <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.market.eyebrow}</p>
         <h2 className="display-lg mt-4 max-w-[20ch] text-ink">
@@ -135,12 +140,12 @@ export default function MarketSize() {
           {sectionCopy.market.sub}
         </p>
 
-        {/* Funnel — icon + count + description, aligned like the India stats below.
+        {/* Funnel: icon + count + description, aligned like the India stats below.
             Mobile: 2 cards in a row, the 3rd centered below at the same
             card width. Desktop: all 3 in a row. */}
         <div className="mt-5">
           <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-            Our first market, sized at the market's own prices
+            {sectionCopy.market.funnel}
           </h3>
 
           {/* Mobile layout */}
@@ -166,38 +171,50 @@ export default function MarketSize() {
         </div>
       </div>
     </section>
-    <section className="relative px-6 py-8 md:px-10 md:py-12">
+    <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">
-          {sectionCopy.market.eyebrow}
-          <span className="text-muted"> · continued</span>
-        </p>
+        <p className="eyebrow">{sectionCopy.expansion.eyebrow}</p>
+        <h2 className="display-lg mt-3 max-w-[24ch] text-ink">
+          {sectionCopy.expansion.headline}
+        </h2>
 
         {/* The market's own numbers live in the TAM/SAM/SOM cards on the
             first screen, so nothing is repeated here. What is left is
             where the same product goes after India. */}
         <div className="mt-5">
-          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-            Where we go next
-          </h3>
 
-          <ul className="mt-3 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">
+          {/* The six markets, ranked. A bar per market, scaled to its
+              annual electric two- and three-wheeler sales, so the shape
+              of the expansion is one glance rather than six numbers to
+              hold in the head. */}
+          <ul className="mt-4 space-y-3">
             {geoExpansion.map((g) => (
-              <li key={g.region} className="bg-paper-2 p-4 md:p-5">
-                <div className="flex flex-col gap-1">
-                  <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
-                    {g.region}
-                  </span>
-                  <span className="font-display text-[15px] text-red md:text-[17px]">{g.display}</span>
-                </div>
+              <li
+                key={g.region}
+                className="grid grid-cols-[7rem_1fr_auto] items-center gap-3 md:grid-cols-[9rem_1fr_auto] md:gap-4"
+              >
+                <span className="font-display text-[14px] font-semibold uppercase tracking-tight text-ink md:text-[16px]">
+                  {g.region}
+                </span>
+                <span className="h-2.5 w-full bg-rule md:h-3">
+                  <span
+                    className="block h-full bg-red"
+                    style={{
+                      width: `${(g.value / geoExpansion[0].value) * 100}%`,
+                    }}
+                  />
+                </span>
+                <span className="font-display text-[14px] font-bold tabular-nums tracking-tight text-red md:text-[16px]">
+                  {g.display}
+                </span>
               </li>
             ))}
           </ul>
 
-          {/* The GCC is not a volume market — it is a heat market, and the
+          {/* The GCC is not a volume market: it is a heat market, and the
               first two institutional conversations are already there. */}
-          <p className="mt-3 border-l-2 border-red pl-4 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
-            Plus GCC high-heat last-mile delivery fleets — where an enclosed,
+          <p className="mt-5 border-l-2 border-red pl-4 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
+            Plus GCC high-heat last-mile delivery fleets, where an enclosed,
             climate-controlled vehicle is not a preference but a requirement.
           </p>
 

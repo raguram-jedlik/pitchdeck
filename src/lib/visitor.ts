@@ -24,7 +24,7 @@ interface StoredState {
 function read(): StoredState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as StoredState) : {};
+    return raw ? (JSON.parse(raw) as StoredState): {};
   } catch {
     return {};
   }
@@ -109,7 +109,7 @@ export async function postCapture(payload: {
         email: payload.email,
         sessionId: payload.sessionId,
         website: payload.honeypot ?? "",
-        referrer: typeof document !== "undefined" ? document.referrer : "",
+        referrer: typeof document !== "undefined" ? document.referrer: "",
         viewport:
           typeof window !== "undefined"
             ? `${window.innerWidth}x${window.innerHeight}`

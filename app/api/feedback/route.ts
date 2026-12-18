@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { upsertFeedback, isConfigured, type Vote, type Intent } from "@/lib/feedbackStore";
 
 /**
- * POST /api/feedback — records one investor's reaction to the deck.
+ * POST /api/feedback: records one investor's reaction to the deck.
  *
  * Always answers 200 with { ok: true } for any well-formed submission, even
  * when the database is unreachable. The investor's experience must not depend
@@ -23,7 +23,7 @@ const MAX_EMAIL_LENGTH = 254; // RFC 5321
 
 /**
  * Best-effort per-IP throttle. Module scope means it resets on cold start and
- * isn't shared across serverless instances — that's fine. It exists to blunt a
+ * isn't shared across serverless instances: that's fine. It exists to blunt a
  * crude flood, not to be an authoritative rate limiter. Anything stronger would
  * need Redis, which isn't worth it at pitch-deck traffic.
  */
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Defaults to the Section 09 verdict so the original payload shape still works.
-  const intent: Intent = data.intent === "invest" ? "invest" : "verdict";
+  const intent: Intent = data.intent === "invest" ? "invest": "verdict";
 
   // A verdict needs a vote; an invest request has none.
   let vote: Vote | null = null;
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
     email = candidate;
   }
 
-  // An invest request without an address is not actionable — there would be no
+  // An invest request without an address is not actionable: there would be no
   // way to follow up, which is the entire point of the button.
   if (intent === "invest" && !email) {
     return NextResponse.json({ ok: false, error: "email required" }, { status: 400 });
@@ -116,16 +116,16 @@ export async function POST(req: NextRequest) {
     intent,
     email,
     sessionId,
-    referrer: typeof data.referrer === "string" ? data.referrer.slice(0, 500) : null,
+    referrer: typeof data.referrer === "string" ? data.referrer.slice(0, 500): null,
     userAgent: req.headers.get("user-agent")?.slice(0, 500) ?? null,
-    viewport: typeof data.viewport === "string" ? data.viewport.slice(0, 32) : null,
+    viewport: typeof data.viewport === "string" ? data.viewport.slice(0, 32): null,
   });
 
   if (!result.stored) {
     // Visible in `vercel logs`. Not surfaced to the client on purpose.
     console.error(
-      `[feedback] not persisted (${result.reason}) — intent=${intent} vote=${vote ?? "n/a"} email=${email ? "yes" : "no"}${
-        isConfigured() ? "" : " — set DATABASE_URL to enable storage"
+      `[feedback] not persisted (${result.reason}): intent=${intent} vote=${vote ?? "n/a"} email=${email ? "yes": "no"}${
+        isConfigured() ? "": ": set DATABASE_URL to enable storage"
       }`
     );
   }

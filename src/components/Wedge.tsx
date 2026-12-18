@@ -4,26 +4,16 @@ import { motion } from "framer-motion";
 import { wedgePhases, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 04 — The Wedge.
+ * Section 04: The Wedge.
  *
- * One chassis, three speed tiers, three revenue engines — sequenced so
+ * One chassis, three speed tiers, three revenue engines, sequenced so
  * commercial revenue starts before public-road homologation.
  *
- * The progression is a five-column table on a desktop. On a phone the
- * table would have to scroll sideways inside a slide, so each phase
- * becomes a stacked card and every column carries its own label.
+ * The progression is three columns rather than a table. Each column
+ * carries the vehicle that phase actually looks like, the market it
+ * sells into, and the three numbers that decide whether it works:
+ * the governed speed, the price, and the regulatory path.
  */
-
-const COLUMNS = [
-  { key: "phase", label: "Phase" },
-  { key: "market", label: "Target Market" },
-  { key: "speed", label: "Governed Speed" },
-  { key: "pricing", label: "Pricing & Model" },
-  { key: "regulatory", label: "Regulatory Path" },
-] as const;
-
-const GRID = "md:grid-cols-[1fr_1.4fr_0.8fr_1.3fr_1.2fr]";
-
 export default function Wedge() {
   const copy = sectionCopy.wedge;
 
@@ -38,16 +28,7 @@ export default function Wedge() {
           {copy.sub}
         </p>
 
-        {/* The column heads — desktop only. */}
-        <div className={`mt-5 hidden gap-x-4 border-b-2 border-ink pb-2 md:grid ${GRID}`}>
-          {COLUMNS.map((c) => (
-            <span key={c.key} className="eyebrow">
-              {c.label}
-            </span>
-          ))}
-        </div>
-
-        <ul className="mt-3 grid gap-px bg-rule md:mt-0">
+        <ul className="mt-5 grid grid-cols-1 gap-px bg-rule md:grid-cols-3">
           {wedgePhases.map((p, i) => (
             <motion.li
               key={p.phase}
@@ -55,37 +36,46 @@ export default function Wedge() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className={`grid gap-x-4 bg-paper-2 p-4 md:p-0 ${GRID}`}
+              className="flex flex-col bg-paper-2"
             >
-              <div className="md:py-3">
-                <span className="eyebrow md:hidden">Phase</span>
-                <p className="mt-1 font-display text-[15px] font-bold uppercase tracking-tight text-red md:mt-0 md:text-[16px]">
+              {/* The vehicle this phase actually looks like. */}
+              <div className="relative aspect-[16/9] overflow-hidden bg-ink">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.image}
+                  alt={p.imageAlt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <span className="absolute left-0 top-0 bg-red px-2.5 py-1 font-display text-[12px] font-bold uppercase tracking-[0.18em] text-paper">
                   {p.phase}
-                </p>
+                </span>
               </div>
-              <div className="md:py-3">
-                <span className="eyebrow md:hidden">Target Market</span>
-                <p className="mt-1 text-sm leading-relaxed text-ink md:mt-0 md:text-[15px]">
-                  {p.market}
+
+              <div className="flex flex-1 flex-col p-4 md:p-5">
+                <h3 className="font-display text-[17px] font-bold uppercase leading-snug tracking-tight text-ink md:text-[19px]">
+                  {p.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted md:text-[15px]">
+                  {p.detail}
                 </p>
-              </div>
-              <div className="md:py-3">
-                <span className="eyebrow md:hidden">Governed Speed</span>
-                <p className="mt-1 font-display text-[15px] font-bold tracking-tight text-ink md:mt-0 md:text-[16px]">
-                  {p.speed}
-                </p>
-              </div>
-              <div className="md:py-3">
-                <span className="eyebrow md:hidden">Pricing &amp; Model</span>
-                <p className="mt-1 text-sm leading-relaxed text-ink md:mt-0 md:text-[15px]">
-                  {p.pricing}
-                </p>
-              </div>
-              <div className="md:py-3">
-                <span className="eyebrow md:hidden">Regulatory Path</span>
-                <p className="mt-1 text-sm leading-relaxed text-muted md:mt-0 md:text-[15px]">
-                  {p.regulatory}
-                </p>
+
+                {/* The three numbers that decide the phase. */}
+                <dl className="mt-3 space-y-1.5 border-t border-rule pt-3">
+                  {p.items.map((item) => (
+                    <div
+                      key={item.label}
+                      className="grid grid-cols-[7.5rem_1fr] items-start gap-2"
+                    >
+                      <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+                        {item.label}
+                      </dt>
+                      <dd className="text-[14px] font-medium leading-snug text-ink md:text-[15px]">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </motion.li>
           ))}

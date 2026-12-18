@@ -5,20 +5,20 @@ import { sectionCopy, validationHighlights } from "@/data/jedlikData";
 import ValidationCollage from "@/components/charts/ValidationCollage";
 
 /**
- * Section 05 — Validation, on the brief deck.
+ * Section 05: Validation, on the brief deck.
  *
  * The proof used to live only in the data room, one click away. The
  * founder's call was to bring it to the front, right after the traction
  * screen, so a reader meets the evidence before they meet the argument.
  *
- * This screen carries eight of the sixteen captured reactions — the ones
+ * This screen carries eight of the sixteen captured reactions: the ones
  * that make the case: a call to take the vehicle to production, the
  * challenge to the "two-wheeler or four-wheeler" compromise, the traffic
  * and pollution note, the launch reactions, the buyer intent, and the two
  * inbound emails. Three columns on a desktop, so each one is still
  * readable inside a single screen.
  *
- * The other eight screenshots are wide strips — a long LinkedIn comment
+ * The other eight screenshots are wide strips: a long LinkedIn comment
  * cropped to four or five times the width of its height. Inside a narrow
  * column those render as a smear of unreadable text a few dozen pixels
  * high, which is not a proof point; they are held in the data file and
@@ -29,8 +29,8 @@ import ValidationCollage from "@/components/charts/ValidationCollage";
  *   - It must not centre its content vertically without a safety net.
  *     The deck centres a section's content when it is shorter than the
  *     screen, but this section is taller than a 720px screen, and a
- *     plain centred overflow pushes the top of the slide — the eyebrow
- *     and the headline — up behind the header, where the reader never
+ *     plain centred overflow pushes the top of the slide: the eyebrow
+ *     and the headline: up behind the header, where the reader never
  *     sees them. The frame uses `safe center`, so an overflow falls
  *     back to the top instead of hiding the headline.
  *   - It must fit. The fit floor is 0.85; below that the type starts to

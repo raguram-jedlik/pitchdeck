@@ -6,13 +6,13 @@ import { brand } from "@/data/jedlikData";
 import InvestButton from "@/components/InvestButton";
 
 /**
- * Nav — the logo and the Invest CTA. The hero carries the full logo so the
+ * Nav: the logo and the Invest CTA. The hero carries the full logo so the
  * brand mark isn't duplicated. A 2px red progress bar sits above.
  *
  * The header is fixed, so it stays pinned in the top-left corner even
  * once the dark footer (which has its own logo near its top) scrolls
  * into that same screen position. Hide the nav once the footer is in
- * view so the two logos never overlap — the footer carries its own
+ * view so the two logos never overlap: the footer carries its own
  * contact details, so the CTA is not needed there.
  */
 export default function Nav() {
@@ -23,9 +23,21 @@ export default function Nav() {
   useEffect(() => {
     const footer = document.getElementById("site-footer");
     if (!footer) return;
+    /*
+     * The header steps aside for the footer's own logo, but only once the
+     * footer is genuinely on screen.
+     *
+     * The bottom margin matters. Without it, the few pixels of the footer
+     * that peek above the fold at the bottom of the last slide were
+     * enough to hide the header, and the closing call to action lost its
+     * logo and its "Invest in us" button exactly when the reader was
+     * deciding whether to act. The root is now trimmed at both ends: the
+     * footer has to reach past the header at the top AND intrude a
+     * further 120px at the bottom before the header stands down.
+     */
     const observer = new IntersectionObserver(
       ([entry]) => setOverFooter(entry.isIntersecting),
-      { rootMargin: "-80px 0px 0px 0px", threshold: 0 }
+      { rootMargin: "-88px 0px -120px 0px", threshold: 0 }
     );
     observer.observe(footer);
     return () => observer.disconnect();
@@ -69,7 +81,7 @@ export default function Nav() {
       />
       <header
         className={`deck-header fixed top-0 left-0 right-0 z-40 flex items-start py-2 transition-opacity duration-300 md:gap-6 ${
-          overFooter ? "pointer-events-none opacity-0" : "opacity-100"
+          overFooter ? "pointer-events-none opacity-0": "opacity-100"
         }`}
       >
         {/* The logo sits at the viewport's left edge, the way the detail
@@ -77,11 +89,11 @@ export default function Nav() {
 
             Inside the measure it landed exactly on top of every
             section's eyebrow: the logo's wordmark and its "Redefine the
-            class." line sat over "SECTION 09 — TRACTION & VALIDATION",
+            class." line sat over "SECTION 09: TRACTION & VALIDATION",
             because the section's first line starts directly under the
             fixed header and passes under it as the deck scrolls.
 
-            Out here at the edge it has the gutter to itself — and small
+            Out here at the edge it has the gutter to itself: and small
             enough (48px) to clear the content column's left edge (130px
             on a 1440px screen), so no section's first line can ever run
             into it, however far the reader has scrolled.
@@ -93,9 +105,9 @@ export default function Nav() {
             carries the wordmark. */}
         <a
           href="#title"
-          aria-label={`${brand.name} — home`}
+          aria-label={`${brand.name} home`}
           className={`absolute left-6 top-2 hidden min-h-[44px] items-center transition-opacity duration-300 md:flex ${
-            overHero ? "pointer-events-none opacity-0" : "opacity-100"
+            overHero ? "pointer-events-none opacity-0": "opacity-100"
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

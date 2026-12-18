@@ -24,16 +24,20 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    /* The photo backdrop is the one the data room uses, so the two decks
-       read as the same publication. */
-    <main className="deck-photo-bg relative">
+    /* The brief deck runs on clean paper.
+       The data room keeps the faded desert backdrop, but on this deck it
+       sat behind every middle slide and repeated the same render twenty
+       times over. The editorial visuals carry those slides now, and the
+       paper, the engineering grid and the grain are all the background
+       they need. */
+    <main className="relative">
       <ScrollReveal />
       <Nav />
       {/* DeckShell enforces one-section-at-a-time scrolling: every section
           is exactly one screen tall and its content is scaled to fit, so
           the whole deck is read one page at a time.
 
-          Narrative order (01-14):
+          Narrative order (01-14), and the screens each section runs on:
             01 Hero                        Hero
             02 The Problem                 Problem
             03 Why Now                     WhyNow
@@ -53,7 +57,7 @@ export default function Home() {
           second and third carry the same eyebrow with a "· continued"
           marker, so the deck's numbering stays gapless. */}
       <DeckShell
-        title="Jedlik Motors — Brief"
+        title="Jedlik Motors: Brief"
         sectionSelector=".deck-shell > section"
         fitToViewport
         extraFitSelector="#site-footer"

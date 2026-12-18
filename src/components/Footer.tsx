@@ -9,7 +9,7 @@ import {
 } from "@/data/jedlikData";
 
 /**
- * Close — black background, single red line, contact list, supporter strip
+ * Close: black background, single red line, contact list, supporter strip
  * with uploaded Anna Incubator + 4 generated SVG marks for the other
  * supporters.
  */
@@ -124,7 +124,7 @@ export default function Footer() {
           </li>
         </motion.ul>
 
-        {/* Supporters — single white strip with uploaded Anna Incubator + 4 SVG marks */}
+        {/* Supporters: single white strip with uploaded Anna Incubator + 4 SVG marks */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -143,7 +143,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          {/* The white strip — composed of the uploaded Anna Incubator + 4 SVG logos */}
+          {/* The white strip: composed of the uploaded Anna Incubator + 4 SVG logos */}
           <div className="mt-4 flex flex-nowrap items-center justify-between gap-x-3 bg-paper px-3 py-3 sm:gap-x-6 sm:px-6 md:justify-center md:gap-x-10">
             {supporters.map((s) => (
               // eslint-disable-next-line @next/next/no-img-element

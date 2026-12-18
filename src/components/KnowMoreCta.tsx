@@ -4,16 +4,16 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 /**
- * KnowMoreCta — the closing call to action of the brief deck.
+ * KnowMoreCta: the closing call to action of the brief deck.
  *
  * It carries the single "Know more" button that opens the detailed
  * information page. It now lives INSIDE Section 11 (Feedback), so the
- * deck has one fewer top-level section: the reader votes, then — in the
- * same frame — follows the link onward. A separate closing section left
+ * deck has one fewer top-level section: the reader votes, then: in the
+ * same frame: follows the link onward. A separate closing section left
  * a large empty screen between the verdict and the button, and pushed the
  * link past the reader's eye on phones.
  *
- * The button and its caption are unchanged from the Hero — this is the
+ * The button and its caption are unchanged from the Hero: this is the
  * same link, relocated, not a new call to action.
  *
  * The wrapper is a <div>, never a <section>: DeckShell's section
@@ -42,7 +42,7 @@ export default function KnowMoreCta() {
           </span>
         </Link>
         <p className="mt-3 text-sm text-muted md:text-base">
-          The full picture — specifications, model, economics, factory, round and risk.
+          The full picture: specifications, model, economics, factory, round and risk.
         </p>
       </motion.div>
     </div>

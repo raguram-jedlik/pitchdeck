@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
-/* Shared primitives. Strict black / white / red — no other hues.      */
+/* Shared primitives. Strict black / white / red: no other hues.      */
 /* ------------------------------------------------------------------ */
 
 const RED = "#C8023B";
@@ -13,7 +13,7 @@ const RULE = "#E5E5E5";
 const MUTED = "#6B6B6B";
 
 /**
- * AnimatedBar — a horizontal bar that grows from zero when scrolled into
+ * AnimatedBar: a horizontal bar that grows from zero when scrolled into
  * view. Colour is ink or red; the track is a hairline rule colour.
  */
 export function AnimatedBar({
@@ -31,7 +31,7 @@ export function AnimatedBar({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const fill = color === "red" ? RED : INK;
+  const fill = color === "red" ? RED: INK;
 
   return (
     <div ref={ref} className={`w-full bg-rule ${className}`}>
@@ -47,7 +47,7 @@ export function AnimatedBar({
 }
 
 /**
- * DonutChart — a pie/donut built from SVG arcs. `slices` is a list of
+ * DonutChart: a pie/donut built from SVG arcs. `slices` is a list of
  * { label, value, color } where color is "red" | "ink" | "muted".
  * Centre slot holds an optional headline.
  */
@@ -88,7 +88,7 @@ export function DonutChart({
   const circumference = 2 * Math.PI * r;
 
   const colorOf = (c: "red" | "ink" | "muted") =>
-    c === "red" ? RED : c === "ink" ? INK : MUTED;
+    c === "red" ? RED: c === "ink" ? INK: MUTED;
 
   let offset = 0;
   const arcs = slices.map((s) => {
@@ -102,8 +102,8 @@ export function DonutChart({
   return (
     <div
       className={`chart-panel flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-8 ${
-        showLegend ? "" : "sm:justify-center"
-      } ${bare ? "chart-panel-bare" : ""}`}
+        showLegend ? "": "sm:justify-center"
+      } ${bare ? "chart-panel-bare": ""}`}
     >
       {/*
        * The holder is fluid: it takes the width of its column but never
@@ -140,7 +140,7 @@ export function DonutChart({
                 r={r}
                 fill="none"
                 stroke={colorOf(a.color)}
-                strokeWidth={hover === i ? thickness + 5 : thickness}
+                strokeWidth={hover === i ? thickness + 5: thickness}
                 strokeDasharray={`${a.len} ${circumference - a.len}`}
                 strokeDashoffset={-a.offset}
                 style={{ cursor: "pointer" }}
@@ -162,22 +162,22 @@ export function DonutChart({
             <>
               <span className="font-display text-xl font-bold text-ink">
                 {arcs[hover].value}
-                {arcs[hover].frac < 0.01 ? "%" : ""}
+                {arcs[hover].frac < 0.01 ? "%": ""}
               </span>
               <span className="mt-1 max-w-[9rem] text-xs leading-snug text-muted">
                 {arcs[hover].label}
               </span>
             </>
-          ) : (
+          ): (
             <>
               {centreValue ? (
                 <span className="font-display text-xl font-bold text-ink">{centreValue}</span>
-              ) : null}
+              ): null}
               {centreLabel ? (
                 <span className="mt-1 text-xs uppercase tracking-[0.16em] text-muted">
                   {centreLabel}
                 </span>
-              ) : null}
+              ): null}
             </>
           )}
         </div>
@@ -201,7 +201,7 @@ export function DonutChart({
             </li>
           ))}
         </ul>
-      ) : null}
+      ): null}
     </div>
   );
 }

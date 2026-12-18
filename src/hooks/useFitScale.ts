@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * useFitScale — measure a container and its content, and work out the
+ * useFitScale: measure a container and its content, and work out the
  * scale factor that makes the content fit the container's height.
  *
  * The brief deck ("/" page) must scroll as exactly one page per stop:
@@ -21,10 +21,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * the top of its frame.
  *
  * The hook returns:
- *   - `containerRef` — the element whose height is the budget
- *   - `contentRef`   — the element that gets scaled
- *   - `scale`        — the current factor (1 means "fits already")
- *   - `recompute`    — force a re-measure
+ *   - `containerRef`: the element whose height is the budget
+ *   - `contentRef`  the element that gets scaled
+ *   - `scale`       the current factor (1 means "fits already")
+ *   - `recompute`   force a re-measure
  *
  * It re-measures on window resize and whenever the content's own size
  * changes (ResizeObserver), so late-loading images, fonts and
@@ -88,7 +88,7 @@ export default function useFitScale<
     if (!contentHeight) return;
 
     const next = computeFitScale(available, contentHeight, minScale);
-    setScale((prev) => (Math.abs(prev - next) > 0.001 ? next : prev));
+    setScale((prev) => (Math.abs(prev - next) > 0.001 ? next: prev));
   }, [minScale]);
 
   useEffect(() => {

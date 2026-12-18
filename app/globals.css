@@ -1257,3 +1257,34 @@ html:has(.deck-shell):not(:has(.deck-detail)) #site-footer {
     display: none;
   }
 }
+
+/*
+ * The roadmap's staircase.
+ *
+ * Five steps, rising left to right. Each step is a block filled from a
+ * common baseline, so the profile of the plan reads as one shape: the
+ * first year is the shallowest step and the fifth is the tallest.
+ *
+ * The step count arrives as a custom property, so the height is derived
+ * rather than hard-coded five times over. On a narrow screen the row
+ * wraps into two or three columns, where a staircase makes no sense, so
+ * the step falls back to a flat rule.
+ */
+.deck-step {
+  height: 6px;
+}
+
+.deck-step-block {
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .deck-step {
+    height: 3.25rem;
+  }
+
+  .deck-step-block {
+    height: calc(var(--deck-step, 1) * 10px);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.22);
+  }
+}

@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 import { tractionSignals, sectionCopy } from "@/data/jedlikData";
 
 /**
- * Section 09A — Institutional Pull, behind the vehicle.
+ * Section 09: Institutional Pull, behind the vehicle.
  *
  * The anchor institutions are one of the strongest proof points in the
  * deck, and they used to sit at the bottom of the team section, reading
  * as a footnote under the portraits.
  *
  * Each item states the counterparty, the status and what it unlocks.
- * Nothing here is a customer order or a revenue commitment — both
+ * Nothing here is a customer order or a revenue commitment: both
  * counterparties are at the commercial-pilot intent and evaluation stage.
  */
 export default function Traction() {
@@ -28,7 +28,7 @@ export default function Traction() {
           {copy.sub}
         </p>
 
-        {/* The registrations — the one traction number, stated once. */}
+        {/* The registrations: the one traction number, stated once. */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,15 +57,14 @@ export default function Traction() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="bg-paper-2 p-4 md:p-5"
             >
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="font-display text-[15px] font-semibold text-ink md:text-[17px]">
-                  {t.party}
-                </span>
-                <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-red md:text-base">
+              <span className="font-display text-[17px] font-bold uppercase leading-snug tracking-tight text-ink md:text-[19px]">
+                {t.party}
+              </span>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-base">
+                <span className="font-display text-sm font-semibold uppercase tracking-[0.12em] text-red md:text-base">
                   {t.status}
                 </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
+                <span aria-hidden="true"> · </span>
                 {t.unlocks}
               </p>
             </motion.li>

@@ -5,7 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { mediaCoverage, sectionCopy, type MediaCoverageItem } from "@/data/jedlikData";
 
 /**
- * Section 10 — the press wall: every article, podcast and community feature
+ * Section 10: the press wall: every article, podcast and community feature
  * the e-POD has earned so far, carried over from the jedlik-tron-drive
  * website's Media Coverage page. Sits just before the closing verdict
  * section so the deck ends on proof, then the ask.
@@ -18,7 +18,7 @@ function Tile({
 }: {
   item: MediaCoverageItem;
   index: number;
-  /** Extra grid classes — the last tile spans the row at the 3-up
+  /** Extra grid classes: the last tile spans the row at the 3-up
    *  breakpoint so the wall closes without an empty cell. */
   span?: string;
 }) {
@@ -50,7 +50,7 @@ function Tile({
                 : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             }
           />
-        ) : (
+        ): (
           <span className="font-display text-[22px] font-bold tracking-tight text-red">
             {item.outlet.split(" ")[0]}
           </span>
@@ -62,7 +62,7 @@ function Tile({
       </p>
       <p
         className="mt-1 line-clamp-3 text-sm leading-snug text-ink md:text-base"
-        lang={item.script === "tamil" ? "ta" : undefined}
+        lang={item.script === "tamil" ? "ta": undefined}
         style={
           item.script === "tamil"
             ? {
@@ -77,7 +77,7 @@ function Tile({
 
       <div className="mt-auto flex items-center justify-between pt-1">
         <span className="font-display text-sm font-semibold uppercase tracking-[0.16em] text-muted md:text-base">
-          {item.kind === "podcast" ? "Podcast" : item.kind === "social" ? "Feature" : "Article"}
+          {item.kind === "podcast" ? "Podcast": item.kind === "social" ? "Feature": "Article"}
         </span>
         <ExternalLink className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-red" />
       </div>
@@ -87,7 +87,7 @@ function Tile({
 
 export default function MediaCoverage() {
   return (
-    <section className="relative px-6 py-8 md:px-10 md:py-12">
+    <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.press.eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
@@ -108,7 +108,7 @@ export default function MediaCoverage() {
                  that width, and nothing at the widths where the wall
                  already divides evenly. */
               span={
-                i === mediaCoverage.length - 1 ? "sm:col-span-3 lg:col-span-1" : ""
+                i === mediaCoverage.length - 1 ? "sm:col-span-3 lg:col-span-1": ""
               }
             />
           ))}

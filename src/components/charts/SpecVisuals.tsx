@@ -156,7 +156,7 @@ export function StandIcon({ className }: IconProps) {
 }
 
 /**
- * WidthIcon — a narrow corridor with the measurement across it. The
+ * WidthIcon: a narrow corridor with the measurement across it. The
  * 800 mm width is the whole product claim, so it gets its own mark.
  */
 export function WidthIcon({ className }: IconProps) {
@@ -170,7 +170,7 @@ export function WidthIcon({ className }: IconProps) {
 }
 
 /**
- * LandingGearIcon — the two legs dropping below the body, and the body
+ * LandingGearIcon: the two legs dropping below the body, and the body
  * standing on them.
  */
 export function LandingGearIcon({ className }: IconProps) {
@@ -184,7 +184,7 @@ export function LandingGearIcon({ className }: IconProps) {
 }
 
 /**
- * CabinIcon — a closed roof over a seat: the climate-protected cabin.
+ * CabinIcon: a closed roof over a seat: the climate-protected cabin.
  */
 export function CabinIcon({ className }: IconProps) {
   return (
@@ -197,7 +197,7 @@ export function CabinIcon({ className }: IconProps) {
 }
 
 /**
- * AutonomousIcon — a vehicle that drives itself: a closed pod body with a
+ * AutonomousIcon: a vehicle that drives itself: a closed pod body with a
  * sensor arc above it. The arc reads as the sensing that makes the
  * vehicle autonomous, and the red stroke keeps it in line with the
  * other icons.
@@ -234,7 +234,7 @@ export const specIcons: Record<string, (p: IconProps) => React.ReactNode> = {
 };
 
 /**
- * SpecTile — one specification presented as an icon card. The icon sits
+ * SpecTile: one specification presented as an icon card. The icon sits
  * in a hairline square, the label in small caps, the value in display
  * type. Cards animate in with a slight stagger on scroll.
  */
@@ -271,7 +271,7 @@ export function SpecTile({
 }
 
 /**
- * SpecGauge — a half-dial gauge for a single measured number. Used for
+ * SpecGauge: a half-dial gauge for a single measured number. Used for
  * the headline performance figures where a number alone feels flat.
  */
 export function SpecGauge({

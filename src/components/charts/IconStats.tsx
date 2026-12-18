@@ -173,7 +173,7 @@ export function IncidentIcon({ className }: { className?: string }) {
 }
 
 /**
- * RoadmapIcon — a two-track path: the commercial line and the
+ * RoadmapIcon: a two-track path: the commercial line and the
  * regulatory line, running in parallel.
  */
 export function RoadmapIcon({ className }: { className?: string }) {
@@ -206,7 +206,7 @@ export const generalIcons: Record<string, IconFn> = {
 };
 
 /**
- * IconStat — a stat cell carrying an icon, label and value. Replaces the
+ * IconStat: a stat cell carrying an icon, label and value. Replaces the
  * plain text Stat in sections that have a natural pictogram.
  */
 export function IconStat({
@@ -222,7 +222,7 @@ export function IconStat({
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const Icon = generalIcons[label] ?? StageIcon;
 
-  // No value means nothing to state — rendering the cell would leave an
+  // No value means nothing to state: rendering the cell would leave an
   // empty bordered box in the stat grid.
   if (!value || !value.trim()) return null;
 
@@ -246,7 +246,7 @@ export function IconStat({
 }
 
 /**
- * PrototypeCard — the Alpha / Beta vehicle card with its slide-up reveal.
+ * PrototypeCard: the Alpha / Beta vehicle card with its slide-up reveal.
  * Lives here rather than in the page so the framer-motion usage stays
  * behind a "use client" boundary (a server component cannot render
  * motion.div directly).
@@ -278,7 +278,7 @@ export function PrototypeCard({
       </span>
       {hasDetail ? (
         <p className="relative mt-4 text-[15px] leading-relaxed text-muted">{detail}</p>
-      ) : null}
+      ): null}
     </motion.div>
   );
 }

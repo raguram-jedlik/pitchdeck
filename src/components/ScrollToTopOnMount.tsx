@@ -4,7 +4,7 @@ import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * ScrollToTopOnMount — hard reset of the scroll position on route change.
+ * ScrollToTopOnMount: hard reset of the scroll position on route change.
  *
  * The bug this fixes
  * -----------------
@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
  * `scroll-snap-type: y mandatory`). When the reader clicks "Know more"
  * at the bottom of the brief deck, Next.js performs a client-side
  * navigation to /detail and the browser keeps the scroll offset it was
- * at — near the bottom of the outgoing page. The mandatory snap then
+ * at: near the bottom of the outgoing page. The mandatory snap then
  * pulls the incoming page to the *nearest* snap target, which is the
  * last one. So the detailed deck opens on its final page instead of
  * its first.
@@ -21,7 +21,7 @@ import { usePathname } from "next/navigation";
  * browser restores the offset after React has mounted, so a reset in a
  * mount effect is overwritten. This component resets on every pathname
  * change, in a layout effect (before paint), and then re-asserts the
- * position on the next frame and again after the page settles — the
+ * position on the next frame and again after the page settles: the
  * mandatory snap needs a beat to take its own hold on the position, so
  * the last reset has to come after it.
  *

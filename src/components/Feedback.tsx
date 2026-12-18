@@ -7,7 +7,7 @@ import { getSessionId, getState, updateState, postCapture, EMAIL_RE, shouldShowC
 import KnowMoreCta from "@/components/KnowMoreCta";
 
 /**
- * Section 11 — the only place the deck asks the investor for anything.
+ * Section 11: the only place the deck asks the investor for anything.
  *
  * Two steps on purpose. The vote is one click with no typing, so nearly
  * everyone answers it; the email is asked only after a positive vote, when
@@ -35,7 +35,7 @@ export default function Feedback() {
   const [sessionId, setSessionId] = useState("");
   const [ready, setReady] = useState(false);
 
-  // Read localStorage after mount only — touching it during render would break
+  // Read localStorage after mount only: touching it during render would break
   // hydration, since the server has no idea whether this visitor has voted.
   useEffect(() => {
     setSessionId(getSessionId());
@@ -58,7 +58,7 @@ export default function Feedback() {
     updateState({ vote: v, votedAt: Date.now() });
     void postCapture({ intent: "verdict", vote: v, sessionId, honeypot });
     // A negative voter is never asked for anything further.
-    setStep(v === "up" ? "email" : "done");
+    setStep(v === "up" ? "email": "done");
   }
 
   async function handleEmail(e: React.FormEvent) {
@@ -82,7 +82,7 @@ export default function Feedback() {
     setStep("done");
   }
 
-  // `email` is empty for a returning visitor, so fall back to the stored flag —
+  // `email` is empty for a returning visitor, so fall back to the stored flag:
   // otherwise someone who gave an address last visit would be thanked as though
   // they had skipped it.
   const gaveEmail = email !== "" || (ready && Boolean(getState().emailGiven));
@@ -95,7 +95,7 @@ export default function Feedback() {
         : feedbackCopy.thanksUp;
 
   return (
-    <section className="relative px-6 py-8 md:px-10 md:py-12">
+    <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{feedbackCopy.eyebrow}</p>
 
@@ -103,7 +103,7 @@ export default function Feedback() {
             never jumps under the reader mid-interaction. */}
         <div className="mt-4 min-h-[13rem]">
           <AnimatePresence mode="wait">
-            {!ready ? null : step === "vote" ? (
+            {!ready ? null: step === "vote" ? (
               <motion.div
                 key="vote"
                 initial={{ opacity: 0, y: 12 }}
@@ -111,7 +111,7 @@ export default function Feedback() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.4 }}
               >
-                <h2 className="display-lg max-w-[16ch] text-ink">
+                <h2 className="display-lg max-w-[26ch] text-ink">
                   {feedbackCopy.heading}
                 </h2>
                 <p className="mt-4 max-w-xl text-[17px] text-muted md:text-[19px]">
@@ -135,7 +135,7 @@ export default function Feedback() {
                   </button>
                 </div>
               </motion.div>
-            ) : step === "email" ? (
+            ): step === "email" ? (
               <motion.div
                 key="email"
                 initial={{ opacity: 0, y: 12 }}
@@ -154,7 +154,7 @@ export default function Feedback() {
                   onSubmit={handleEmail}
                   className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row"
                 >
-                  {/* Honeypot — hidden from humans and from assistive tech,
+                  {/* Honeypot: hidden from humans and from assistive tech,
                       visible to naive bots. */}
                   <input
                     type="text"
@@ -177,8 +177,8 @@ export default function Feedback() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={feedbackCopy.emailPlaceholder}
-                    aria-invalid={error ? "true" : undefined}
-                    aria-describedby={error ? "feedback-email-error" : undefined}
+                    aria-invalid={error ? "true": undefined}
+                    aria-describedby={error ? "feedback-email-error": undefined}
                     className="flex-1 border border-rule bg-paper px-4 py-4 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink"
                   />
                   <button
@@ -212,7 +212,7 @@ export default function Feedback() {
                   {feedbackCopy.privacy}
                 </p>
               </motion.div>
-            ) : (
+            ): (
               <motion.div
                 key="done"
                 initial={{ opacity: 0, y: 12 }}

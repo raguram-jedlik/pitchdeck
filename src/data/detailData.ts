@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Detail page — the deep-dive behind the "Know More" button on the brief deck.
+// Detail page: the deep-dive behind the "Know More" button on the brief deck.
 //
 // Source of truth: the Jedlik Motors internal knowledge base
 // (jedlik-motors-kb skill, v6, 27 Oct 2026). Every figure below was either
@@ -7,19 +7,19 @@
 // deck slides. Nothing here is invented.
 //
 // Two rules the KB enforces, carried into this file:
-//   1. Currency — every figure here is ₹, stated with its unit.
-//   2. Scope — figures carry their scope so they are never read as the
+//   1. Currency: every figure here is ₹, stated with its unit.
+//   2. Scope: figures carry their scope so they are never read as the
 //      same number (BOM vs. sale price, Year 1 vs. Year 2 capex).
 //
-// The timeline is counted in years from the start of the plan — Year 1 to
-// Year 5 — never as calendar or fiscal years.
+// The timeline is counted in years from the start of the plan: Year 1 to
+// Year 5: never as calendar or fiscal years.
 // ---------------------------------------------------------------------------
 
-// ---------- Section 01 — Snapshot ----------
+// ---------- Section 01: Snapshot ----------
 
 export const snapshot = [
-  { label: "Stage", value: "TRL 5 — Alpha & Beta prototypes built and tested" },
-  { label: "Prototypes built", value: "Two — Alpha and Beta" },
+  { label: "Stage", value: "TRL 5, Alpha & Beta prototypes built and tested" },
+  { label: "Prototypes built", value: "Two, Alpha and Beta" },
   { label: "Granted IP", value: "1 patent granted (9 claims), 1 published" },
   { label: "Runway", value: "6 months current runway" },
   {
@@ -28,7 +28,7 @@ export const snapshot = [
   },
 ];
 
-// ---------- Section 02 — Prototypes ----------
+// ---------- Section 02: Prototypes ----------
 
 export const prototypeBuilds = [
   {
@@ -43,10 +43,10 @@ export const prototypeBuilds = [
   },
 ];
 
-// ---------- Section 03 — Technical specifications (phased) ----------
+// ---------- Section 03: Technical specifications (phased) ----------
 
 /**
- * The platform core — what every module of the e-POD shares.
+ * The platform core: what every module of the e-POD shares.
  */
 export const platformCore = [
   { spec: "Width", value: "800 mm" },
@@ -54,35 +54,35 @@ export const platformCore = [
   { spec: "Battery", value: "10 kWh" },
   { spec: "Range", value: "200 km" },
   { spec: "Charging time", value: "1.5 hr DC fast charge" },
-  { spec: "Landing gear", value: "Automatic deployable — zero rider input" },
-  { spec: "Steering", value: "Dual-wheel steer-by-wire — granted patent, redundant dual motor" },
+  { spec: "Landing gear", value: "Automatic deployable, zero rider input" },
+  { spec: "Steering", value: "Dual-wheel steer-by-wire: granted patent, redundant dual motor" },
   { spec: "Cabin", value: "Dedicated air conditioning" },
 ];
 
 /**
- * Software-governed speed tiers. The same chassis, the same hardware —
+ * Software-governed speed tiers. The same chassis, the same hardware:
  * the governor sets what it is allowed to do.
  */
 export const speedTiers = [
   {
     tier: "25 km/hr",
-    label: "Year 1 — Campus",
+    label: "Year 1, Campus",
     body: "Closed campuses, universities, IT parks, airports and resorts. Non-road-legal premises.",
   },
   {
     tier: "60 km/hr",
-    label: "Year 2 — B2B Fleet",
+    label: "Year 2, B2B Fleet",
     body: "Modular delivery, patrol and utility fleets, with the autonomy stack in shadow mode.",
   },
   {
     tier: "120 km/hr",
-    label: "Year 3+ — B2C",
-    body: "Aerodynamic highway cruise for urban B2C commuters — ₹3.0L + BaaS.",
+    label: "Year 3+, B2C",
+    body: "Aerodynamic highway cruise for urban B2C commuters, ₹3.0L + BaaS.",
   },
 ];
 
 /**
- * The autonomy ladder — what is running today, and what comes next.
+ * The autonomy ladder: what is running today, and what comes next.
  */
 export const autonomyLadder = [
   {
@@ -102,7 +102,7 @@ export const autonomyLadder = [
   },
 ];
 
-// ---------- Section 04 — Business model canvas ----------
+// ---------- Section 04: Business model canvas ----------
 
 export const canvasBlocks = [
   {
@@ -123,7 +123,7 @@ export const canvasBlocks = [
     items: [
       "Vehicle and autonomy R&D",
       "Contract-manufacturing QA",
-      "Final assembly — the Assembly Dark Factory",
+      "Final assembly, the Assembly Dark Factory",
       "ARAI L2 + Amendment homologation",
       "Modular B2B and B2C commercialisation",
     ],
@@ -131,7 +131,7 @@ export const canvasBlocks = [
   {
     title: "Key resources",
     items: [
-      "Automotive OEM founding team — TVS, Daimler, ZF, EV retail",
+      "Automotive OEM founding team: TVS, Daimler, ZF, EV retail",
       "Granted steer-by-wire and docking IP",
       "IIT-M lab access via mentors",
       "Proprietary narrow-corridor autonomy dataset",
@@ -157,9 +157,9 @@ export const canvasBlocks = [
   {
     title: "Channels",
     items: [
-      "Direct institutional sales — campuses, IT parks, airports",
+      "Direct institutional sales: campuses, IT parks, airports",
       "B2B fleet and delivery partnerships",
-      "Organic social and earned media — ₹0 CAC",
+      "Organic social and earned media, ₹0 CAC",
       "Digital direct-to-consumer booking (Year 3+)",
     ],
   },
@@ -175,8 +175,8 @@ export const canvasBlocks = [
     title: "Cost structure",
     items: [
       "R&D and autonomy engineering",
-      "Contract-manufactured BOM — ₹2.46L",
-      "ARAI / GARC testing — ₹50L",
+      "Contract-manufactured BOM, ₹2.46L",
+      "ARAI / GARC testing, ₹50L",
       "Tooling and moulds (Seed)",
       "Assembly-only dark factory CapEx (Seed)",
       "3P service and LRU inventory",
@@ -186,7 +186,7 @@ export const canvasBlocks = [
     title: "Revenue sources",
     items: [
       "Outright campus and B2B fleet sales",
-      "B2C vehicle sales — ₹3.0L + BaaS",
+      "B2C vehicle sales, ₹3.0L + BaaS",
       "BaaS and energy partnerships",
       "Delivery-fleet partnerships",
       "Service and LRU maintenance subscriptions",
@@ -196,7 +196,7 @@ export const canvasBlocks = [
   },
 ];
 
-// ---------- Section 05 — Revenue mix ----------
+// ---------- Section 05: Revenue mix ----------
 
 export interface RevenueStream {
   label: string;
@@ -211,35 +211,35 @@ export const revenueStreams: RevenueStream[] = [
   { label: "Modular rear units & accessories", share: 6 },
 ];
 
-// ---------- Section 06 — Unit economics & pricing ----------
+// ---------- Section 06: Unit economics & pricing ----------
 
 export const unitEconomics = {
   bom: "₹2.46L",
   bomNote: "The number every price in this deck is built on.",
   phases: [
     {
-      phase: "Phase 1 — Year 1, Closed Campus",
+      phase: "Phase 1, Year 1: Closed Campus",
       price: "₹4.0L",
       model: "Outright CapEx sale, battery included",
-      margin: "~38.5% gross margin",
+      margin: "38.5% gross margin",
     },
     {
-      phase: "Phase 2 — Year 2, Modular B2B Fleet",
+      phase: "Phase 2, Year 2: Modular B2B Fleet",
       price: "Client-configured modular pricing",
       model: "Rear module priced to the deployment",
       margin: "35–45% target gross margin",
     },
     {
-      phase: "Phase 3 — Year 3+, B2C",
+      phase: "Phase 3, Year 3+: B2C",
       price: "₹3.0L + BaaS",
       model: "Ex-battery vehicle, battery sold as a service",
-      margin: "~43–46% hardware gross margin, plus recurring BaaS revenue",
+      margin: "43–46% hardware gross margin, plus recurring BaaS revenue",
     },
   ],
-  note: "The Year 1 sale is a CapEx sale to institutions on closed premises: a ₹2.46L battery-included BOM sold at ₹4.0L leaves ₹1.54L of gross profit per unit. The Year 3 B2C vehicle is quoted ex-battery, because the battery is the recurring line — it is sold as a service and it is what keeps the customer in the fleet.",
+  note: "The Year 1 sale is a CapEx sale to institutions on closed premises: a ₹2.46L battery-included BOM sold at ₹4.0L leaves ₹1.54L of gross profit per unit. The Year 3 B2C vehicle is quoted ex-battery, because the battery is the recurring line, it is sold as a service and it is what keeps the customer in the fleet.",
 };
 
-// ---------- Section 07 — Manufacturing & service ----------
+// ---------- Section 07: Manufacturing & service ----------
 
 export const manufacturing = {
   parts: {
@@ -255,8 +255,8 @@ export const manufacturing = {
     body: "Pre-launch partnerships with certified third-party service providers in every target city for 80% of standard wear-and-tear repairs, plus 20-minute swap-out Line-Replaceable Units (LRUs) for the proprietary steering, landing-gear and ECU modules.",
   },
   tyres: {
-    title: "Tyres — BKT",
-    body: "Sourced from BKT, which manufactures in house. A supply agreement gives direct control of quality, specification and supply on a high-wear consumable — without a plant of our own.",
+    title: "Tyres: BKT",
+    body: "Sourced from BKT, which manufactures in house. A supply agreement gives direct control of quality, specification and supply on a high-wear consumable, without a plant of our own.",
   },
   redundancy: {
     title: "Redundancy",
@@ -264,14 +264,14 @@ export const manufacturing = {
   },
 };
 
-// ---------- Section 08 — Regulatory & homologation ----------
+// ---------- Section 08: Regulatory & homologation ----------
 
 export const regulatory = {
   category: "ARAI L2 + Amendment",
   body: "Active engagement with ARAI and GARC, with a ₹50L testing budget allocated in the Pre-Seed round.",
   items: [
     {
-      title: "Non-road-legal revenue — Year 1",
+      title: "Non-road-legal revenue, Year 1",
       body: "Immediate closed-campus deployments generate revenue prior to public-road ARAI certification.",
     },
     {
@@ -285,7 +285,7 @@ export const regulatory = {
   ],
 };
 
-// ---------- Section 09 — Intellectual property ----------
+// ---------- Section 09: Intellectual property ----------
 
 export const patents = [
   {
@@ -302,7 +302,7 @@ export const patents = [
   },
 ];
 
-// ---------- Section 10 — Risk & mitigation ----------
+// ---------- Section 10: Risk & mitigation ----------
 
 export interface RiskRow {
   risk: string;
@@ -332,7 +332,7 @@ export const riskRegister: RiskRow[] = [
   },
 ];
 
-// ---------- Section 11 — Use of funds & cap table ----------
+// ---------- Section 11: Use of funds & cap table ----------
 
 export interface FundUse {
   bucket: string;
@@ -365,8 +365,8 @@ export const fundUse: FundUse[] = [
 
 export const roundSummary = {
   ask: "₹7 Cr",
-  valuation: "Valuation: TBD — open to a priced round or iSAFE",
-  window: "Pre-Seed — Year 1 execution",
+  valuation: "Valuation: TBD, open to a priced round or iSAFE",
+  window: "Pre-Seed, Year 1 execution",
 };
 
 export interface Holder {
@@ -376,10 +376,10 @@ export interface Holder {
 }
 
 export const capTable: Holder[] = [
-  { name: "Raguram S K", percent: 39, kind: "Founder and CEO" },
+  { name: "Raguram SK", percent: 39, kind: "Founder and CEO" },
   { name: "Muthuram B", percent: 24, kind: "Co-founder and CTO" },
-  { name: "Nishanthraj G V", percent: 24, kind: "Co-founder and COO" },
-  { name: "AIC — Anna Incubator", percent: 3, kind: "Incubator" },
+  { name: "Nishanthraj GV", percent: 24, kind: "Co-founder and COO" },
+  { name: "AIC: Anna Incubator", percent: 3, kind: "Incubator" },
   { name: "Arihant", percent: 6, kind: "Angel investor" },
   { name: "Ambili Arun Kumar", percent: 1, kind: "Angel investor" },
   { name: "Poornima", percent: 3, kind: "Angel investor" },
