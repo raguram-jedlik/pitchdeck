@@ -171,6 +171,44 @@ body::after {
 }
 
 /*
+ * The brief deck wears the data room's photograph instead of the
+ * engineering grid.
+ *
+ * The grid is a drawing-sheet motif for a deck of type; the brief deck
+ * now carries the same desert backdrop the data room uses, so the two
+ * halves of the deck read as one document. The grid stays on <body> for
+ * the data room, and is dropped here.
+ */
+body:has(.deck-brief)::before {
+  display: none;
+}
+
+/*
+ * The brief deck's pages are dense: type, cards and pictures sit over the
+ * backdrop across the full measure, not down one side of it. So the
+ * scrim here is heavier than the data room's: the photograph reads as an
+ * atmosphere behind the page rather than as a picture beside the copy,
+ * and the type keeps its contrast everywhere on the measure.
+ */
+.deck-brief.deck-photo-bg::before {
+  background-image:
+    linear-gradient(
+      100deg,
+      rgba(251, 250, 247, 0.97) 0%,
+      rgba(251, 250, 247, 0.94) 46%,
+      rgba(251, 250, 247, 0.86) 66%,
+      rgba(251, 250, 247, 0.66) 84%,
+      rgba(251, 250, 247, 0.5) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(251, 250, 247, 0.5) 0%,
+      rgba(251, 250, 247, 0) 22%
+    ),
+    url("/assets/epod-misty-desert.jpg");
+}
+
+/*
  * A chart sitting directly on the photo backdrop loses its axis labels —
  * thin grey text over a bright vehicle is unreadable. Every chart gets this
  * panel so the plotted lines and their labels always sit on solid paper.
@@ -771,6 +809,29 @@ html:has(.deck-shell):has(.deck-detail) .deck-snap-target {
 .snap-fit-frame {
   height: 100%;
   overflow: hidden;
+}
+
+/*
+ * The inner must keep its natural height.
+ *
+ * The frame is a flex column (see the `snap-fit-center` rule below), and a
+ * flex item shrinks to fit its container by default. So when a section's
+ * content was taller than the frame, the inner's box was squeezed down
+ * from its natural height to the frame's height — and because the inner
+ * clips its own overflow, the tail of the content was cut away BEFORE the
+ * fit could scale it back into view.
+ *
+ * The scale was then applied to an already-truncated box: the frame's
+ * budget went unused and the bottom of the section simply disappeared.
+ * The team screen on a short window is where it showed: the founders'
+ * roles and details were gone, not scaled down.
+ *
+ * `flex-shrink: 0` keeps the inner at its natural height, so the fit
+ * scales the whole of it and the frame clips only what genuinely does not
+ * fit — which, after the scale, is nothing.
+ */
+.snap-fit-section > .snap-fit-frame > .snap-fit-inner {
+  flex-shrink: 0;
 }
 
 /*

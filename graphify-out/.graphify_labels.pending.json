@@ -19,12 +19,12 @@
   "54": "Motion Primitives (RevealText, ScaleIn, CountUp, DrawSVG, StickyTrack)",
   "55": "shots.js",
   "56": "route.ts",
-  "60": "brand",
+  "60": "jedlikData.ts",
   "62": "measure-type.js",
   "63": "MediaCoverage.tsx",
   "64": "check-overflow.js",
   "65": "shot-hero.js",
-  "66": "jedlikData.ts",
+  "66": "sectionCopy",
   "71": "Physical AI Data Flywheel",
   "73": "EV Update Media",
   "74": "Varun at TN Startup Summit (event photograph)",
@@ -36,10 +36,7 @@
   "80": "Next.js ambient type references",
   "81": "Muthuram Team Member Portrait",
   "82": "Shankar Team Member Portrait",
-  "83": "DetailPage",
-  "84": "DiagramParts.tsx",
-  "85": "B2BFleet.tsx",
-  "86": "DeckShell.tsx",
-  "87": "next",
-  "88": "TeamForces"
+  "83": "economicsColumns",
+  "84": "useFitScale.ts",
+  "88": "Home"
 }

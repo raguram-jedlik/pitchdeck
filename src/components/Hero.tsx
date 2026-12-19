@@ -116,22 +116,10 @@ export default function Hero() {
             ))}
           </motion.div>
 
-          {/* The one call to action: the ask. The appendix is no longer
-              offered from the cover: the data room is one click away in
-              the header, and the cover carries a single, clear ask. */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-5 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href="#the-fuel"
-              className="inline-flex min-h-[44px] items-center bg-red px-5 py-3 font-display text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-paper transition-colors hover:bg-red-deep md:text-[13px]"
-            >
-              {copy.ctaPrimary}
-            </a>
-          </motion.div>
+          {/* No call to action on the cover. The cover states the class
+              and the ask lives in the header, which is on every screen
+              of the deck: one action, in one place, rather than a
+              second one here that scrolls away with the film. */}
         </div>
 
       </div>

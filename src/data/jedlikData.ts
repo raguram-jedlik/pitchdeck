@@ -1,12 +1,14 @@
 // ---------- Brand ----------
 /*
  * The new editorial visuals (Pitch_Deck_Visuals/), converted to WebP and
- * served from /assets/pitch/. Every visual is 1304x736, so it holds a 16:9
- * frame at any width without cropping.
+ * served from /assets/pitch/. Every visual holds a 16:9 frame, so it fills
+ * any width without cropping.
  */
 export const pitchVisuals = {
   problemTriptych: "/assets/pitch/slide-02-problem-triptych.webp",
   edgeAiPov: "/assets/pitch/slide-03-edge-ai-pov.webp",
+  electricPowertrain: "/assets/pitch/electric-powertrain-cutaway.webp",
+  steerByWireCutaway: "/assets/pitch/steer-by-wire-cutaway.webp",
   dubaiHeatwave: "/assets/pitch/slide-03-dubai-heatwave-fleet.webp",
   phase1Campus: "/assets/pitch/slide-04-phase1-campus-pod.webp",
   phase2B2B: "/assets/pitch/slide-04-phase2-b2b-fleet.webp",
@@ -266,6 +268,16 @@ export const validationTiles: ValidationTile[] = [
  */
 export const validationHighlights = validationTiles.filter((t) => t.feature);
 
+/**
+ * The long-form replies: the screenshots whose own shape is a wide strip.
+ *
+ * They are held back from the feature wall on purpose: in a narrow column
+ * a five-to-one strip reads as a smear rather than as a comment. They get
+ * their own screen instead, in two columns, where each one is wide enough
+ * to be read.
+ */
+export const validationWideTiles = validationTiles.filter((t) => t.wide);
+
 export const mentors: TeamMember[] = [
   {
     name: "Srikanthan Sridharan",
@@ -378,7 +390,7 @@ export const steerByWire = {
   heading: "Steer-by-wire",
   description:
     "No rigid steel column. A computer sends the turn through a wire, like a game controller.",
-  image: "/assets/steer-by-wire.png",
+  image: pitchVisuals.steerByWireCutaway,
   benefits: [
     "Lighter weight",
     "Zero rigid column",
@@ -446,6 +458,9 @@ export interface ShiftCard {
   stat: string;
   title: string;
   body: string;
+  /** Short lines under the body, for the card that carries a list rather
+   *  than a sentence. */
+  lines?: string[];
   /** The editorial visual that leads the card. Card 1 carries a chart
    *  instead, so it has no image. */
   image?: string;
@@ -459,12 +474,17 @@ export const whyNowCards: ShiftCard[] = [
     body: "10 kWh pack fits inside a ₹2.46L BOM (battery included).",
   },
   {
-    stat: "Sub-₹20K",
-    title: "Edge AI",
-    body: "Camera-first <25 km/hr campus autonomy. Zero LiDAR.",
-    image: pitchVisuals.edgeAiPov,
+    stat: "200 km",
+    title: "Electric Powertrain",
+    body: "Drive, steer and store energy in one chassis.",
+    lines: [
+      "10 kWh pack, 1.5 hr DC fast charge",
+      "Wheel units steer as well as drive",
+      "No mechanical column, no gyro",
+    ],
+    image: pitchVisuals.electricPowertrain,
     imageAlt:
-      "Driver's-eye view from the e-POD: camera-only detection boxes tracking pedestrians and a bicycle on a tree-lined campus road.",
+      "Cutaway of the e-POD: the battery pack under the floor, the high-voltage cabling running back to the rear drive unit, and the motor built into the front wheel hub.",
   },
   {
     stat: "45°C+",
@@ -494,7 +514,7 @@ export const wedgePhases: WedgePhase[] = [
     detail: "Universities, IT Parks, Airports, Resorts",
     image: pitchVisuals.phase1Campus,
     imageAlt:
-      "The e-POD on a landscaped university campus, carrying two passengers past pedestrians on a paved walkway.",
+      "The e-POD on a landscaped university campus, carrying two passengers past pedestrians on a paved walkway, with a university crest on the door.",
     items: [
       { label: "Governed speed", value: "25 km/hr" },
       { label: "Pricing", value: "₹4.0L outright CapEx (battery incl.)" },
@@ -507,7 +527,7 @@ export const wedgePhases: WedgePhase[] = [
     detail: "High-Heat Delivery, Patrol, Utility",
     image: pitchVisuals.phase2B2B,
     imageAlt:
-      "The e-POD configured as a delivery fleet vehicle on a city street.",
+      "The e-POD in quick-commerce livery on a city street, with a rider at the wheel.",
     items: [
       { label: "Governed speed", value: "60 km/hr" },
       { label: "Pricing", value: "Modular client pricing (35–45% target GM)" },
@@ -1032,12 +1052,11 @@ export const investCopy = {
 // market and the closing verdict already do.
 export const sectionCopy = {
   hero: {
-    eyebrow: "Jedlik Motors · Physical AI enclosed mobility",
+    eyebrow: "Physical AI enclosed mobility",
     headline: "TWO-WHEELER FOOTPRINT. CAR COMFORT. AUTONOMOUS READY.",
     /* The cover states the class in three pills rather than a paragraph:
        width, the landing gear, and the crab-walk. */
     pills: ["800 mm Enclosed EV", "Auto Landing Gear", "Patented Crab-Walk"],
-    ctaPrimary: "Invest in us",
   },
   problem: {
     eyebrow: "Section 02 · The Problem",
@@ -1086,6 +1105,13 @@ export const sectionCopy = {
     eyebrow: "Section 09 · Traction & Validation · organic demand",
     headline: "₹0 AD SPEND. ORGANIC DEMAND ALREADY PROVEN.",
     sub: "Unsolicited inbound demand across LinkedIn, Instagram, YouTube & email.",
+  },
+  /* The second half of the organic-demand screen: the long-form replies
+     that do not fit a narrow column, given a screen of their own. */
+  validationContinued: {
+    eyebrow: "Section 09 · Traction & Validation · organic demand · continued",
+    headline: "SIXTEEN CAPTURES. NOT ONE REQUESTED.",
+    sub: "The long-form replies and the two inbound emails, as they arrived.",
   },
   press: {
     eyebrow: "Section 09 · Traction & Validation · press coverage",

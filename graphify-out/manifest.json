@@ -30,15 +30,15 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1797593974.1150246,
-    "seen": 1797596463.129699,
-    "ast_hash": "b879d668cd2df04d6b28c441cd580345",
+    "mtime": 1797652363.4943893,
+    "seen": 1797654205.4417589,
+    "ast_hash": "e4d6ad6375a13944f7e7ace85e315f25",
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797598324.151114,
-    "seen": 1797603250.338304,
-    "ast_hash": "648aa060bef43a2b315293f0f875a144",
+    "mtime": 1797612119.0924504,
+    "seen": 1797616780.058184,
+    "ast_hash": "12cdc4ae1ae1d59f7ea4943743bb512e",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/components/TeamForces.tsx": {
-    "mtime": 1797599617.790109,
-    "seen": 1797603250.338316,
-    "ast_hash": "4c5e341340ae9295b0cc0242734c370b",
+    "mtime": 1797652526.4433043,
+    "seen": 1797654205.441797,
+    "ast_hash": "70d88e001d0e237051edc601210683cd",
     "semantic_hash": ""
   },
   "src/components/Personas.tsx": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/components/SteerByWire.tsx": {
-    "mtime": 1797599617.7904835,
-    "seen": 1797603250.338316,
-    "ast_hash": "c121f181e65cedf8910bc900ce429cf7",
+    "mtime": 1797612208.458924,
+    "seen": 1797616780.058196,
+    "ast_hash": "9cff26aad6db35cc3fe5453a9c96b3c7",
     "semantic_hash": ""
   },
   "src/data/jedlikData.ts": {
-    "mtime": 1797600145.701556,
-    "seen": 1797603250.338324,
-    "ast_hash": "8c57302f3143f738d51ec315114bd6c1",
+    "mtime": 1797652307.4869606,
+    "seen": 1797654205.441806,
+    "ast_hash": "6e91a1303a3e18551bb3c3c56f244a52",
     "semantic_hash": ""
   },
   "README.md": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "app/globals.css": {
-    "mtime": 1797599750.5576634,
-    "seen": 1797603250.3382761,
-    "ast_hash": "e4bb859f957df704ca3b2a1822bddd0c",
+    "mtime": 1797658207.5634286,
+    "seen": 1797658694.857641,
+    "ast_hash": "d874c406353018a2ab3a63791548f80a",
     "semantic_hash": ""
   },
   "package.json": {
@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "src/components/Validation.tsx": {
-    "mtime": 1797592357.0624027,
-    "seen": 1797596463.129737,
-    "ast_hash": "701837330c12f0f20d169acf81ee68f9",
+    "mtime": 1797652326.3273776,
+    "seen": 1797654205.441799,
+    "ast_hash": "1d4d31889c241e5fb36f9d862db417c9",
     "semantic_hash": ""
   },
   "src/components/charts/ChartParts.tsx": {
@@ -1116,9 +1116,9 @@
     "semantic_hash": ""
   },
   "src/components/WhyNow.tsx": {
-    "mtime": 1797598272.2191374,
-    "seen": 1797603250.338319,
-    "ast_hash": "d81f3eba49d49b1d018a22039868f0d5",
+    "mtime": 1797612090.0294812,
+    "seen": 1797616780.0582001,
+    "ast_hash": "d6deca735fc608add87c64233f82bf18",
     "semantic_hash": ""
   },
   "pitch-jedlik-update-spec.md": {
@@ -1176,15 +1176,15 @@
     "semantic_hash": ""
   },
   "Pitch_Deck_Visuals/slide-04-phase1-campus-pod.png": {
-    "mtime": 1797588432.8061945,
-    "seen": 1797596463.129757,
-    "ast_hash": "861080e8f9e0c9d55291ec5056cd7cb2",
+    "mtime": 1797610941.829771,
+    "seen": 1797616780.058223,
+    "ast_hash": "d7c95b678edc31e85bd77f13dc00b8f4",
     "semantic_hash": ""
   },
   "Pitch_Deck_Visuals/slide-04-phase2-b2b-fleet.png": {
-    "mtime": 1797588477.4214776,
-    "seen": 1797596463.129758,
-    "ast_hash": "d99c670730dc9194734609b1307bab68",
+    "mtime": 1797610997.2922275,
+    "seen": 1797616780.0582242,
+    "ast_hash": "ef77d46579c492c851c2d0d40f6e026e",
     "semantic_hash": ""
   },
   "Pitch_Deck_Visuals/slide-04-phase3-b2c-highway.png": {
@@ -1248,15 +1248,15 @@
     "semantic_hash": ""
   },
   "public/assets/pitch/slide-04-phase1-campus-pod.webp": {
-    "mtime": 1797590965.8411224,
-    "seen": 1797596463.129808,
-    "ast_hash": "a11379c32559e4b7f30a16d9c0a2f7b4",
+    "mtime": 1797611774.55815,
+    "seen": 1797616780.0582778,
+    "ast_hash": "25d093478f0ca61120261bdef56aaaf5",
     "semantic_hash": ""
   },
   "public/assets/pitch/slide-04-phase2-b2b-fleet.webp": {
-    "mtime": 1797590965.979554,
-    "seen": 1797596463.129809,
-    "ast_hash": "5db79fff588a57b626ff769cea6321a2",
+    "mtime": 1797611774.6888328,
+    "seen": 1797616780.0582778,
+    "ast_hash": "b1f6d69459fedffe12536ef8b8e8eeb7",
     "semantic_hash": ""
   },
   "public/assets/pitch/slide-04-phase3-b2c-highway.webp": {
@@ -1305,6 +1305,42 @@
     "mtime": 1797590966.6660213,
     "seen": 1797596463.1298509,
     "ast_hash": "83f89c1a96dc83db42f47879b5da4190",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/_originals/ePOD_Electric_Powertrain_Cutaway.jpeg": {
+    "mtime": 1797614917.9761822,
+    "seen": 1797616780.058217,
+    "ast_hash": "12b5ff588e9b0c9020e0e9a5acd99281",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/_originals/ePOD_Steer_By_Wire_Cutaway.jpeg": {
+    "mtime": 1797614917.9795592,
+    "seen": 1797616780.058218,
+    "ast_hash": "7087cba4f99d9d590bc966624c70e752",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/ePOD_Electric_Powertrain_Cutaway.jpeg": {
+    "mtime": 1797614917.982799,
+    "seen": 1797616780.058219,
+    "ast_hash": "16fdb430bfe3056ab3b828ceb57aae2a",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/ePOD_Steer_By_Wire_Cutaway.jpeg": {
+    "mtime": 1797614917.985568,
+    "seen": 1797616780.0582201,
+    "ast_hash": "7f732b07be7ce728258ba43d18246cd1",
+    "semantic_hash": ""
+  },
+  "public/assets/pitch/electric-powertrain-cutaway.webp": {
+    "mtime": 1797614918.0892656,
+    "seen": 1797616780.058274,
+    "ast_hash": "9dd462b94fbd7523f7f58382b0d8738d",
+    "semantic_hash": ""
+  },
+  "public/assets/pitch/steer-by-wire-cutaway.webp": {
+    "mtime": 1797614918.178916,
+    "seen": 1797616780.058284,
+    "ast_hash": "0a0c6ab5841456d4a63072b1b2650d90",
     "semantic_hash": ""
   },
   "package-lock.json": {

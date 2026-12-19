@@ -30,7 +30,11 @@ export default function Home() {
        times over. The editorial visuals carry those slides now, and the
        paper, the engineering grid and the grain are all the background
        they need. */
-    <main className="relative">
+    /* The data room keeps its faded desert backdrop, and so does the brief
+       deck now: the same photograph, so the two halves of the deck read as
+       one document. The grid that used to sit behind the middle slides is
+       gone (see globals.css). */
+    <main className="deck-brief deck-photo-bg relative">
       <ScrollReveal />
       <Nav />
       {/* DeckShell enforces one-section-at-a-time scrolling: every section

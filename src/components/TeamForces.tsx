@@ -41,7 +41,16 @@ export default function TeamForces() {
           {sectionCopy.team.sub}
         </p>
 
-        <div className="md:grid md:grid-cols-2 md:items-start md:gap-8">
+        {/* The founders' experience, stated where it cannot be missed: as
+            the standfirst under the headline. It used to sit under the
+            portrait grid, where it read as a footnote at the very bottom
+            of the screen and was the first thing to fall off a short
+            viewport. */}
+        <p className="mt-3 max-w-[62ch] border-l-2 border-red pl-5 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
+          {teamHighlight}
+        </p>
+
+        <div className="mt-3 md:grid md:grid-cols-2 md:items-start md:gap-8">
           {/* Founders: scroll container isolated from vertical page scroll */}
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
@@ -153,10 +162,6 @@ export default function TeamForces() {
             </div>
           </div>
         </div>
-
-        <p className="mt-3 max-w-3xl border-l-2 border-red pl-5 text-[15px] font-medium leading-relaxed text-ink md:text-[17px]">
-          {teamHighlight}
-        </p>
       </div>
     </section>
   );

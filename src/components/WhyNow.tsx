@@ -7,8 +7,8 @@ import { whyNowCards, sectionCopy } from "@/data/jedlikData";
  * Section 03: Why Now.
  *
  * The timing argument, in three cards. Each card is a shift in the
- * world that a previous attempt did not have: battery cost, edge
- * compute, and the heat-driven demand from delivery fleets.
+ * world that a previous attempt did not have: battery cost, the
+ * electric powertrain, and the heat-driven demand from delivery fleets.
  *
  * The card leads with its picture, because the picture is the shift.
  * Two of them are photographs; the first is a chart, drawn inline so
@@ -145,6 +145,23 @@ export default function WhyNow() {
                 <p className="mt-1.5 text-sm leading-relaxed text-muted md:text-base">
                   {c.body}
                 </p>
+
+                {/* A card that carries a list rather than a sentence:
+                    the crimson dot is the deck's own list marker, so
+                    no dashes are needed. */}
+                {c.lines && (
+                  <ul className="mt-2 space-y-1">
+                    {c.lines.map((line) => (
+                      <li
+                        key={line}
+                        className="flex gap-2 text-[13px] leading-snug text-ink/80 md:text-[14px]"
+                      >
+                        <span className="dot mt-1.5 shrink-0" aria-hidden="true" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </motion.li>
           ))}

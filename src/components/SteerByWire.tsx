@@ -173,9 +173,9 @@ export default function SteerByWire() {
                 {/* eslint-disable-next-line @next/next/img-element */}
                 <img
                   src={steerByWire.image}
-                  alt="Mechanical steering column compared with steer-by-wire"
-                  width={900}
-                  height={620}
+                  alt="Cutaway of the e-POD: the steer-by-wire wiring running from the front wheel to the rear actuator, with the rotation arrows showing each wheel turning independently."
+                  width={1280}
+                  height={720}
                   loading="lazy"
                   /* Capped so the taller column can never exceed the page budget. */
                   className="max-h-[230px] w-auto object-contain"
