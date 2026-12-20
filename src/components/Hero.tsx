@@ -67,7 +67,18 @@ export default function Hero() {
     >
       {/* The type: over the film on a desktop, above it on a phone */}
       <div className="hero-copy relative z-10 mx-auto w-full max-w-deck pb-5 pt-0">
-        <div className="max-w-[34rem] px-6 md:max-w-[40rem]">
+        {/* The class in three pills. Each pill is one verified claim,
+            so the cover carries the argument rather than a paragraph
+            about it.
+
+            The bottom padding matters on a phone. Below `sm` the film
+            flows under the type instead of sitting behind it, so the
+            copy block and the film are stacked in the normal flow: with
+            no clearance the last pill — "Patented Crab-Walk" — ended
+            flush against the top edge of the film, and the film cut
+            through the pill's bottom border. The gap puts the film
+            clear of the lockup at every width. */}
+        <div className="max-w-[34rem] px-6 pb-6 sm:pb-0 md:max-w-[40rem]">
           {/* The eyebrow names the company and the category in one line:
               the cover's own label, above the wordmark. */}
           <motion.p

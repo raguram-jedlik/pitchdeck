@@ -233,10 +233,16 @@ export default function SteerByWire() {
               title="Patented crab-walk (granted, 9 claims)"
               caption="Dual-motor redundancy · Isolated 12V backup · Mechanical fail-safe."
             >
+              {/*
+                The crab-walk itself, in motion: the pod turning its four
+                wheels and gliding sideways between two parked cars. A
+                still frame of the same manoeuvre said "it parks like this";
+                the loop says "it parks like this, every time, on its own".
+              */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={pitchVisuals.crabWalkTop}
-                alt="Top-down view of the e-POD gliding sideways between two cars, with red and white arrows showing the wheel angles."
+                src={pitchVisuals.crabWalkGif}
+                alt="The e-POD gliding sideways between two parked cars, its four wheels turned to crab-walk into the gap."
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />

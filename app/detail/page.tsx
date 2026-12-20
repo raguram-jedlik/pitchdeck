@@ -20,7 +20,7 @@ import {
 } from "@/data/detailData";
 import DetailNav from "@/components/DetailNav";
 import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
-import { AnimatedBar, DonutChart } from "@/components/charts/ChartParts";
+import { AnimatedBar, DonutChart, CHART_CYCLE, type ChartColor } from "@/components/charts/ChartParts";
 import { SpecTile } from "@/components/charts/SpecVisuals";
 import {
   CanvasWheel,
@@ -37,6 +37,41 @@ import DeckShell from "@/components/DeckShell";
  */
 function isFounder(kind: string): boolean {
   return /(^|co-)founder/i.test(kind);
+}
+
+/**
+ * The colours each pie runs through.
+ *
+ * Three charts, three different runs of the palette. The revenue chart
+ * leads with the deck's crimson; the use-of-funds chart leads with slate
+ * and keeps the crimson for the engineering team; the ownership chart
+ * leads with crimson because the founders own 87% of it. So the three
+ * read as three different arguments rather than one chart drawn three
+ * times.
+ */
+const REVENUE_COLORS: ChartColor[] = ["red", "ink", "slate", "teal", "ochre"];
+const FUND_COLORS: ChartColor[] = ["slate", "teal", "ochre", "plum"];
+const CAP_COLORS: ChartColor[] = ["ink", "slate", "teal", "ochre", "plum"];
+
+/**
+ * Pick a colour for the nth slice of a chart, wrapping the cycle.
+ */
+function cycleColor(cycle: ChartColor[], i: number): ChartColor {
+  return cycle[i % cycle.length] ?? CHART_CYCLE[i % CHART_CYCLE.length];
+}
+
+/**
+ * The ownership chart: the founders are crimson, and everyone else walks
+ * the palette in order, so the two investor blocks are told apart at a
+ * glance instead of merging into one black band.
+ */
+function capColorFor(index: number, kind: string): ChartColor {
+  if (isFounder(kind)) return "red";
+  let n = 0;
+  for (let j = 0; j < index; j++) {
+    if (!isFounder(capTable[j].kind)) n++;
+  }
+  return cycleColor(CAP_COLORS, n);
 }
 
 export const metadata: Metadata = {
@@ -421,10 +456,11 @@ export default function DetailPage() {
             slices={revenueStreams.map((r, i) => ({
               label: r.label,
               value: r.share,
-              color: i === 0 ? "red": i === 1 ? "ink": "muted",
+              color: cycleColor(REVENUE_COLORS, i),
             }))}
             centreLabel="Vehicle & fleet sales"
             centreValue={`${revenueStreams[0].share}%`}
+            showLegend={false}
           />
 
           <div className="space-y-5">
@@ -436,7 +472,7 @@ export default function DetailPage() {
                 </div>
                 <AnimatedBar
                   percent={r.share}
-                  color={i === 0 ? "red": "ink"}
+                  color={cycleColor(REVENUE_COLORS, i)}
                   delay={i * 0.1}
                   className="mt-2"
                 />
@@ -590,7 +626,7 @@ export default function DetailPage() {
                     slices={fundUse.map((f, i) => ({
                       label: f.bucket,
                       value: f.percent,
-                      color: i === 0 ? "red": i === 1 ? "ink": "muted",
+                      color: cycleColor(FUND_COLORS, i),
                     }))}
                     centreLabel={roundSummary.window}
                     centreValue={roundSummary.ask}
@@ -614,7 +650,7 @@ export default function DetailPage() {
                         <h3 className="font-display text-lg font-bold tracking-tight text-ink">
                           {f.bucket}
                         </h3>
-                        <p className="font-display text-lg font-bold text-red">
+                        <p className="font-display text-lg font-bold text-ink">
                           {f.amount}
                           <span className="ml-2 text-sm font-semibold text-muted">
                             {f.percent}%
@@ -623,7 +659,7 @@ export default function DetailPage() {
                       </div>
                       <AnimatedBar
                         percent={f.percent}
-                        color="red"
+                        color={cycleColor(FUND_COLORS, i)}
                         delay={i * 0.1}
                         height="h-1.5"
                         className="mt-3"
@@ -641,10 +677,10 @@ export default function DetailPage() {
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
                 <DonutChart
                   size={280}
-                  slices={capTable.map((h) => ({
+                  slices={capTable.map((h, i) => ({
                     label: h.name,
                     value: h.percent,
-                    color: isFounder(h.kind) ? "red": "ink",
+                    color: capColorFor(i, h.kind),
                   }))}
                   centreLabel="Founders hold"
                   centreValue="87%"
@@ -653,7 +689,7 @@ export default function DetailPage() {
                 />
 
                 <div className="space-y-4">
-                  {capTable.map((h) => (
+                  {capTable.map((h, i) => (
                     <div key={h.name}>
                       <div className="flex items-baseline justify-between gap-4">
                         <div>
@@ -670,7 +706,7 @@ export default function DetailPage() {
                       </div>
                       <AnimatedBar
                         percent={h.percent}
-                        color={isFounder(h.kind) ? "red": "ink"}
+                        color={capColorFor(i, h.kind)}
                         height="h-2"
                         className="mt-1.5"
                       />

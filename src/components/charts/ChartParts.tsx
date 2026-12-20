@@ -4,17 +4,54 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
-/* Shared primitives. Strict black / white / red: no other hues.      */
+/* Shared primitives.                                                  */
 /* ------------------------------------------------------------------ */
 
-const RED = "#C8023B";
-const INK = "#000000";
 const RULE = "#E5E5E5";
-const MUTED = "#6B6B6B";
+
+/**
+ * The chart palette.
+ *
+ * The page itself is strict black / white / red. A pie chart cannot work
+ * that way: five slices drawn in three values read as one grey blob, and
+ * two charts built the same way look like the same chart twice — which
+ * is exactly what happened when every chart in the data room was red,
+ * ink and grey.
+ *
+ * So the charts get a small categorical set: the deck's crimson and ink
+ * first, then four muted print hues — slate, teal, ochre and plum — that
+ * sit on warm paper without turning the page into a dashboard. Each
+ * chart takes a different run of the cycle, so no two charts read alike,
+ * and every slice inside a chart is told apart from its neighbours.
+ */
+export const CHART_COLORS = {
+  red: "#C8023B",
+  ink: "#141414",
+  slate: "#3F5A73",
+  teal: "#1F6F6B",
+  ochre: "#B5730F",
+  plum: "#6B2D5C",
+  muted: "#6B6B6B",
+} as const;
+
+export type ChartColor = keyof typeof CHART_COLORS;
+
+/**
+ * The run of hues a chart walks through when it is not told otherwise.
+ */
+export const CHART_CYCLE: ChartColor[] = [
+  "red",
+  "ink",
+  "slate",
+  "teal",
+  "ochre",
+  "plum",
+];
 
 /**
  * AnimatedBar: a horizontal bar that grows from zero when scrolled into
- * view. Colour is ink or red; the track is a hairline rule colour.
+ * view. The fill takes a chart colour, so a bar and the slice it belongs
+ * to are always the same colour.
  */
 export function AnimatedBar({
   percent,
@@ -24,14 +61,14 @@ export function AnimatedBar({
   className = "",
 }: {
   percent: number;
-  color?: "red" | "ink";
+  color?: ChartColor;
   height?: string;
   delay?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const fill = color === "red" ? RED: INK;
+  const fill = CHART_COLORS[color] ?? CHART_COLORS.red;
 
   return (
     <div ref={ref} className={`w-full bg-rule ${className}`}>
@@ -48,8 +85,21 @@ export function AnimatedBar({
 
 /**
  * DonutChart: a pie/donut built from SVG arcs. `slices` is a list of
- * { label, value, color } where color is "red" | "ink" | "muted".
+ * { label, value, color } where color is a key of CHART_COLORS.
  * Centre slot holds an optional headline.
+ *
+ * The centre slot is the fiddly part. The hole in the middle of the ring
+ * is a circle of a known diameter, and a headline set in it has to live
+ * INSIDE that circle: a long label set on one line runs straight through
+ * the ring and lands on the slices, which is what "the header clashes
+ * with the pie" means. So the headline is given a box that is a measured
+ * fraction of the hole, and the label wraps inside it: the number on top,
+ * the label under it, both contained.
+ *
+ * The slice separators matter for the same reason. Two adjacent slices in
+ * the same colour merge into one shape, so each arc is drawn a little
+ * short and the rule-coloured track shows through as a hairline between
+ * them.
  */
 export function DonutChart({
   slices,
@@ -60,7 +110,7 @@ export function DonutChart({
   showLegend = true,
   bare = false,
 }: {
-  slices: { label: string; value: number; color: "red" | "ink" | "muted" }[];
+  slices: { label: string; value: number; color: ChartColor }[];
   size?: number;
   thickness?: number;
   centreLabel?: string;
@@ -87,15 +137,32 @@ export function DonutChart({
   const cy = size / 2;
   const circumference = 2 * Math.PI * r;
 
-  const colorOf = (c: "red" | "ink" | "muted") =>
-    c === "red" ? RED: c === "ink" ? INK: MUTED;
+  /*
+   * The hole, in viewBox units. The headline box is a fraction of it, so
+   * the type can never reach the ring however long the label is. The box
+   * is expressed as a percentage of the holder, which is what makes the
+   * constraint hold at every width: the artwork scales with the box and
+   * the headline scales with the artwork.
+   */
+  const hole = Math.max(0, size - thickness);
+  const centreWidth = hole > 0 ? (hole * 0.74 / size) * 100 : 100;
+
+  /*
+   * The gap between two slices, in units of the circumference. Two
+   * adjacent slices in the same colour would otherwise read as one
+   * shape; a hairline of the rule colour between them keeps them apart.
+   */
+  const gap = slices.length > 1 ? Math.min(3, circumference * 0.006) : 0;
+
+  const colorOf = (c: ChartColor) => CHART_COLORS[c] ?? CHART_COLORS.red;
 
   let offset = 0;
   const arcs = slices.map((s) => {
     const frac = s.value / total;
-    const len = frac * circumference;
-    const arc = { ...s, len, offset, frac };
-    offset += len;
+    const full = frac * circumference;
+    const len = Math.max(1, full - gap);
+    const arc = { ...s, len, offset: offset + gap / 2, frac };
+    offset += full;
     return arc;
   });
 
@@ -121,7 +188,15 @@ export function DonutChart({
           className="h-full w-full"
           viewBox={`0 0 ${size} ${size}`}
           role="img"
-          aria-label="Chart"
+          /*
+            A chart is not a picture of numbers: it is a set of named
+            shares. The label spells them out, so the chart is not read
+            by colour alone. The rows beside the chart carry the same
+            numbers, which is the fallback for anyone who cannot see it.
+          */
+          aria-label={arcs
+            .map((a) => `${a.label} ${a.value}%`)
+            .join(", ")}
         >
           <g transform={`rotate(-90 ${cx} ${cy})`}>
             <circle
@@ -157,29 +232,39 @@ export function DonutChart({
             ))}
           </g>
         </svg>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          {hover !== null ? (
-            <>
-              <span className="font-display text-xl font-bold text-ink">
-                {arcs[hover].value}
-                {arcs[hover].frac < 0.01 ? "%": ""}
-              </span>
-              <span className="mt-1 max-w-[9rem] text-xs leading-snug text-muted">
-                {arcs[hover].label}
-              </span>
-            </>
-          ): (
-            <>
-              {centreValue ? (
-                <span className="font-display text-xl font-bold text-ink">{centreValue}</span>
-              ): null}
-              {centreLabel ? (
-                <span className="mt-1 text-xs uppercase tracking-[0.16em] text-muted">
-                  {centreLabel}
+        {/* The headline, held inside the hole. The number sits on top, the
+            label under it, and the label wraps rather than running out
+            through the ring. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div
+            className="flex flex-col items-center gap-0.5 text-center"
+            style={{ width: `${centreWidth}%` }}
+          >
+            {hover !== null ? (
+              <>
+                <span className="font-display text-[1.05rem] font-bold leading-none text-ink md:text-xl">
+                  {arcs[hover].value}
+                  {arcs[hover].frac < 0.01 ? "%": ""}
                 </span>
-              ): null}
-            </>
-          )}
+                <span className="text-[10px] font-medium uppercase leading-[1.3] tracking-[0.1em] text-muted md:text-[11px]">
+                  {arcs[hover].label}
+                </span>
+              </>
+            ) : (
+              <>
+                {centreValue ? (
+                  <span className="font-display text-[1.05rem] font-bold leading-none text-ink md:text-xl">
+                    {centreValue}
+                  </span>
+                ) : null}
+                {centreLabel ? (
+                  <span className="text-[10px] font-medium uppercase leading-[1.3] tracking-[0.1em] text-muted md:text-[11px]">
+                    {centreLabel}
+                  </span>
+                ) : null}
+              </>
+            )}
+          </div>
         </div>
       </div>
 

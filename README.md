@@ -9,12 +9,12 @@ Two routes:
 
 | Route | What it is |
 |---|---|
-| `/` | The deck — 13 full-screen sections plus the footer, one screen per scroll stop. |
+| `/` | The deck — 20 full-screen sections plus the footer, one screen per scroll stop. |
 | `/detail` | The long-form data room — specs, BOM, unit economics, cap table, milestones, patents. |
 
-The deck's eyebrow numbers (Section 01 – Section 09) are the *story*, not the
-scroll count: several of them continue across two screens ("Section 07 — The
-Market" / "Section 07 — The Customers · continued").
+The deck's eyebrow numbers (Section 02 – Section 15) are the *story*, not the
+scroll count: several of them continue across two screens ("Section 05 — The
+Tech" / "Section 05 — The Tech · continued").
 
 ## Running it
 
@@ -146,19 +146,26 @@ section:
 
 | # | Component | Story beat |
 |---|---|---|
-| 1 | `Hero` | Section 01 — The Unveil |
-| 2 | `QuadrantChart` | Section 02 — The Map |
-| 3 | `SteerByWire` | Section 03 — The Trick |
-| 4 | `ProductReveal` | Section 04 — What the E-POD Comes With |
-| 5 | `BuildingEPod` | Section 05 — Building the E-POD |
-| 6 | `B2BFleet` | Section 06 — B2B Fleet Solutions |
-| 7 | `MarketSize` | Section 07 — The Market |
-| 8 | `Personas` | Section 07 — The Customers · continued |
-| 9 | `MediaCoverage` | Section 08 — In The News |
-| 10 | `TeamForces` | Section 08 — The Forces · continued |
-| 11 | `Traction` | Section 08 — The Forces · continued |
-| 12 | `RoadmapScrolly` | Section 09 — The Fuel |
-| 13 | `Feedback` | Your Verdict |
+| 1 | `Hero` | The cover — the film and the class in three pills |
+| 2 | `Problem` | Section 02 — The Problem |
+| 3 | `WhyNow` | Section 03 — Why Now |
+| 4 | `Wedge` | Section 04 — The Wedge |
+| 5 | `SteerByWire` | Section 05 — The Tech |
+| 6 | `ProductReveal` | Section 05 — The Tech · continued |
+| 7 | `Docking` | Section 06 — The Tech · Autonomous Docking |
+| 8 | `PhysicalAI` | Section 07 — Physical AI |
+| 9 | `PostMortem` | Section 08 — The Map |
+| 10 | `BuildingEPod` | Section 09 — Building the E-POD |
+| 11 | `Traction` | Section 10 — Traction & Validation |
+| 12 | `Validation` | Section 10 — Traction & Validation · organic demand |
+| 13 | `MediaCoverage` | Section 10 — Traction & Validation · press coverage |
+| 14 | `B2BFleet` | Section 11 — Modular Platform |
+| 15 | `MarketSize` | Section 12 — The Market |
+| 16 | `Personas` | Section 12 — The Market · target customers |
+| 17 | `EconomicsOps` | Section 13 — Economics & Ops |
+| 18 | `TeamForces` | Section 14 — The Forces |
+| 19 | `RoadmapScrolly` | Section 15 — The Fuel |
+| 20 | `Feedback` | Section 15 — Your Verdict · continued |
 
 `Footer` sits outside `DeckShell` and is fitted separately, so it gets its own
 scroll stop.

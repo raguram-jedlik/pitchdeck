@@ -14,12 +14,16 @@ export const pitchVisuals = {
   phase2B2B: "/assets/pitch/slide-04-phase2-b2b-fleet.webp",
   phase3B2C: "/assets/pitch/slide-04-phase3-b2c-highway.webp",
   crabWalkTop: "/assets/pitch/slide-05-crab-walk-top-view.webp",
+  crabWalkGif: "/assets/pitch/slide-05-crab-walk.gif",
   cabinHero: "/assets/pitch/slide-06-cabin-features-hero.webp",
   autonomyHud: "/assets/pitch/slide-07-campus-autonomy-hud.webp",
   footprint: "/assets/pitch/slide-08-footprint-comparison.webp",
   modularLineup: "/assets/pitch/slide-13-modular-platform-lineup.webp",
   landingGearVideo: "/assets/pitch/landing-gear-loop.mp4",
   landingGearPoster: "/assets/pitch/landing-gear-poster.jpg",
+  dockingVideo: "/assets/pitch/docking-loop.mp4",
+  dockingPoster: "/assets/pitch/docking-top.webp",
+  dockingFront: "/assets/pitch/docking-front.webp",
 } as const;
 
 export const brand = {
@@ -419,6 +423,59 @@ export const crabWalk = {
   ],
 };
 
+/*
+ * Section 06: Autonomous docking.
+ *
+ * The second patent. The crab-walk is the granted one; this is the
+ * published one, and it is the one that turns two single-occupant pods
+ * into a four-seat car on demand.
+ */
+export const docking = {
+  eyebrow: "Section 06 · The Tech · Autonomous Docking",
+  kicker: "Patent published · Urban B2C modularity",
+  headline: "TWO COMMUTERS BY DAY. ONE FOUR-WHEELER ON DEMAND.",
+  sub: "Two e-PODs autonomously align, lock via dual chassis rods, and drive as a unified 4-seat, 4-wheel car.",
+  steps: [
+    {
+      number: "01",
+      title: "Auto-align",
+      body: "Parallel approach via steer-by-wire",
+    },
+    {
+      number: "02",
+      title: "Dual-rod lock",
+      body: "Front & rear IP67-sealed couplers engage",
+    },
+    {
+      number: "03",
+      title: "4-wheel drive",
+      body: "Landing gear retracts; unified 4W torque",
+    },
+  ],
+  stanceCaption: "4-wheel stance · Landing gear retracted",
+  bullets: [
+    {
+      title: "Weekday split",
+      body: "Two 800 mm e-PODs filter through traffic to separate offices—71% of Indian car trips have 1–2 people.",
+    },
+    {
+      title: "Weekend dock",
+      body: "Combine into one 4-seat, 4-wheel family car for outings, airport runs, and highway drives.",
+    },
+    {
+      title: "Zero idle car",
+      body: "One parking bay, zero duplicate car EMI—add a 2nd e-POD for your partner and unlock a 4-wheeler.",
+    },
+  ],
+  specStrip: [
+    "Seats: 4 adults",
+    "Battery: 20 kWh combined",
+    "Range: 200+ km (4W)",
+    "Sealing: IP67 dry bays",
+    "Stability: Rigid 4-wheel chassis",
+  ],
+};
+
 // ---------- Section 02: The Problem ----------
 //
 // The trade-off the deck opens on: two-wheelers fit the traffic, cars fit
@@ -800,7 +857,7 @@ export const personas: Persona[] = [
     share: 25,
     accent: "#C8023B",
     tam: "25% of B2C TAM",
-    chips: ["Safe 2-Person Travel", "South & SE Asia", "LTV $3.5K–$4.5K"],
+    chips: ["2 Pods Dock → 4-Seat Car", "South & SE Asia", "LTV $3.5K–$4.5K"],
   },
   {
     number: "03",
@@ -861,7 +918,7 @@ export const supporters: { name: string; src: string; alt: string }[] = [
 export const buildProofChips = [
   "TRL 5 Prototype",
   "2 Prototypes built (Alpha & Beta)",
-  "1 Patent granted, 1 published",
+  "Patented: Crab-Walk (granted) · Dual-Unit Docking (published)",
 ];
 
 export const buildPhotos = [
@@ -1006,7 +1063,7 @@ export const mediaCoverage: MediaCoverageItem[] = [
 
 // ---------- Section 11: Feedback ----------
 export const feedbackCopy = {
-  eyebrow: "Section 14 · Your Verdict · continued",
+  eyebrow: "Section 15 · Your Verdict · continued",
   heading: "Did this land for you?",
   sub: "One click. We read every response.",
   voteUp: "Yes, I'm interested",
@@ -1081,19 +1138,19 @@ export const sectionCopy = {
     headline: "EVERYTHING A CAR GIVES YOU. NONE OF THE TRAFFIC.",
   },
   physicalAI: {
-    eyebrow: "Section 06 · Physical AI",
+    eyebrow: "Section 07 · Physical AI",
     headline: "PAID FLEETS FUND OUR INDIAN AUTONOMY DATASET.",
   },
   map: {
-    eyebrow: "Section 07 · The Map",
+    eyebrow: "Section 08 · The Map",
     headline: "WHY SEVEN ATTEMPTS STALLED, AND WHAT WE CHANGED.",
   },
   build: {
-    eyebrow: "Section 08 · Building the E-POD",
+    eyebrow: "Section 09 · Building the E-POD",
     headline: "NOT A RENDER. ALREADY IN STEEL.",
   },
   traction: {
-    eyebrow: "Section 09 · Traction & Validation",
+    eyebrow: "Section 10 · Traction & Validation",
     headline: "INSTITUTIONAL PULL BEFORE LAUNCH.",
     sub: "Campuses and global last-mile operators are actively evaluating the e-POD.",
     stat: "60+",
@@ -1102,56 +1159,56 @@ export const sectionCopy = {
       "Organic inbound registrations from early commuters and fleet operators.",
   },
   validation: {
-    eyebrow: "Section 09 · Traction & Validation · organic demand",
+    eyebrow: "Section 10 · Traction & Validation · organic demand",
     headline: "₹0 AD SPEND. ORGANIC DEMAND ALREADY PROVEN.",
     sub: "Unsolicited inbound demand across LinkedIn, Instagram, YouTube & email.",
   },
   /* The second half of the organic-demand screen: the long-form replies
      that do not fit a narrow column, given a screen of their own. */
   validationContinued: {
-    eyebrow: "Section 09 · Traction & Validation · organic demand · continued",
+    eyebrow: "Section 10 · Traction & Validation · organic demand · continued",
     headline: "SIXTEEN CAPTURES. NOT ONE REQUESTED.",
     sub: "The long-form replies and the two inbound emails, as they arrived.",
   },
   press: {
-    eyebrow: "Section 09 · Traction & Validation · press coverage",
+    eyebrow: "Section 10 · Traction & Validation · press coverage",
     headline: "10 NATIONAL & REGIONAL FEATURES AT ₹0 PR SPEND.",
     /* The founders' 15+ years of experience is stated once, on the team
        screen that introduces them, not repeated here. */
     sub: "Earned automotive & deep-tech coverage before shipping unit #1.",
   },
   fleet: {
-    eyebrow: "Section 10 · Modular Platform",
+    eyebrow: "Section 11 · Modular Platform",
     headline: "80% COMMON PLATFORM. ONE BODY. THREE CABIN MODULES.",
     sub: "Same rolling chassis and outer shell, simply remove the rear seat to swap in dry cargo or hot/cold thermal racks.",
   },
   market: {
-    eyebrow: "Section 11 · The Market",
+    eyebrow: "Section 12 · The Market",
     headline: "230–250 MILLION RIDERS IN OUR FIRST MARKET.",
     sub: "Sized at the market's own prices, starting with B2B campuses & fleets.",
     funnel: "Our first market, sized at the market's own prices",
   },
   /* The global-expansion screen, the second half of The Market. */
   expansion: {
-    eyebrow: "Section 11 · The Market · continued",
+    eyebrow: "Section 12 · The Market · continued",
     headline: "WHERE WE GO NEXT.",
   },
   customers: {
-    eyebrow: "Section 11 · The Market · target customers",
+    eyebrow: "Section 12 · The Market · target customers",
     headline: "YEARS 1–2: INSTITUTIONAL WEDGE. YEAR 3+: MASS B2C.",
   },
   economics: {
-    eyebrow: "Section 12 · Economics & Ops",
+    eyebrow: "Section 13 · Economics & Ops",
     headline: "DE-RISKED HOMOLOGATION. ASSET-LIGHT SCALE.",
     sub: "Revenue from closed campuses now, road-legal scale on a funded regulatory track.",
   },
   team: {
-    eyebrow: "Section 13 · The Forces",
+    eyebrow: "Section 14 · The Forces",
     headline: "AUTOMOTIVE OEM DNA + IIT MADRAS LAB BACKING.",
     sub: "Founders who have shipped vehicles and run the plants that build them.",
   },
   fuel: {
-    eyebrow: "Section 14 · The Fuel",
+    eyebrow: "Section 15 · The Fuel",
     headline: "BACK THE NEW CLASS.",
     sub: "Raising ₹7 Cr Pre-Seed to take the production-intent MVP through testing and approval.",
     roadmap: "Five-year funding & execution roadmap",

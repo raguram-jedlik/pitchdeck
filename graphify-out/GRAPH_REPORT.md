@@ -1,17 +1,17 @@
-# Graph Report - pitchdeck  (2026-12-19)
+# Graph Report - pitchdeck  (2026-12-20)
 
 ## Corpus Check
-- 79 files · ~64,907 words
+- 82 files · ~68,418 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .log 3, (none) 1, .ico 1)
 
 ## Summary
-- 1016 nodes · 1649 edges · 86 communities (72 shown, 14 thin omitted)
-- Extraction: 82% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 286 edges (avg confidence: 0.83)
+- 1043 nodes · 1689 edges · 91 communities (75 shown, 16 thin omitted)
+- Extraction: 83% EXTRACTED · 17% INFERRED · 0% AMBIGUOUS · INFERRED: 286 edges (avg confidence: 0.83)
 - Token cost: 961,536 input · 46,122 output
 
 ## Graph Freshness
-- Built from commit: `cc538807`
+- Built from commit: `47823112`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -67,15 +67,15 @@
 - shots.js
 - route.ts
 - Site Architecture & Design Principles
-- Validation Collage & Motion
+- dependencies
 - Market Funnel & Personas
-- jedlikData.ts
+- react
 - Funding Ask & Roadmap
-- measure-type.js
+- Jedlik Motors Pitch Deck (`pitch.jedlik.in`) — Autonomous Docking Slide Spec for Claude Code
 - MediaCoverage.tsx
 - check-overflow.js
 - shot-hero.js
-- sectionCopy
+- jedlikData.ts
 - Reveal Mechanics & Steer Diagrams
 - Institutional Pull & Earned Media
 - Market Size & Global Expansion
@@ -86,39 +86,44 @@
 - Varun at TN Startup Summit (event photograph)
 - Question Mark e-POD Icon
 - shot.js
-- shot-section.js
+- productSpecs
 - Team Portrait - Shankar
 - Red-Rim Steering Wheel
 - Next.js ambient type references
 - Muthuram Team Member Portrait
 - Shankar Team Member Portrait
-- economicsColumns
+- scripts
 - useFitScale.ts
+- Docking.tsx
+- check-containment.js
+- compress-image.js
 - Home
+- tailwindcss
+- _video.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `Home()` - 39 edges
+1. `Home()` - 40 edges
 2. `sectionCopy` - 37 edges
-3. `framer-motion` - 33 edges
-4. `puppeteer-core` - 22 edges
+3. `framer-motion` - 34 edges
+4. `puppeteer-core` - 23 edges
 5. `Slide-by-Slide Implementation Spec` - 20 edges
-6. `react` - 19 edges
-7. `Svg()` - 17 edges
-8. `DetailPage()` - 17 edges
+6. `DetailPage()` - 19 edges
+7. `react` - 19 edges
+8. `Svg()` - 17 edges
 9. `Svg()` - 16 edges
 10. `compilerOptions` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Steer-by-Wire Comparison Diagram` --references--> `SteerByWire()`  [INFERRED]
   public/assets/steer-by-wire.png → src/components/SteerByWire.tsx
-- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
-  public/assets/world-map.svg → src/components/MarketSize.tsx
-- `Footer()` --references--> `Jedlik Wordmark (Light)`  [INFERRED]
-  src/components/Footer.tsx → public/assets/logo.svg
 - `Urban Street Pencil Sketch (SE Asian city)` --references--> `Hero()`  [INFERRED]
   public/assets/street-sketch.png → src/components/Hero.tsx
 - `Completed Prototype Road Validation (black enclosed body, windshield, road wheels)` --references--> `ProductReveal()`  [INFERRED]
   public/assets/build-6.jpg → src/components/ProductReveal.tsx
+- `World Map (low-resolution SVG)` --references--> `MarketSize()`  [INFERRED]
+  public/assets/world-map.svg → src/components/MarketSize.tsx
+- `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)` --references--> `RoadmapScrolly()`  [AMBIGUOUS]
+  public/assets/build-5.jpg → src/components/RoadmapScrolly.tsx
 
 ## Import Cycles
 - None detected.
@@ -180,15 +185,15 @@
 - **Self-balancing enclosed two-wheeler competitive category** — public_assets_rival_lit_motors_c1, public_assets_rival_sina_version_e [INFERRED 0.90]
 - **Light / Dark Asset Pairings** — public_assets_logo, public_assets_logo_dark, public_assets_logo_mark, public_assets_logo_mark_dark, light_dark_theming [INFERRED 0.95]
 
-## Communities (86 total, 14 thin omitted)
+## Communities (91 total, 16 thin omitted)
 
 ### Community 0 - "Market Size UI & Persona Metrics"
 Cohesion: 0.18
 Nodes (12): World Map (low-resolution SVG), CountUpNumber(), MarketIcon(), MarketSize(), MetricCard(), PersonaDonut(), Personas(), GeoExpansion (+4 more)
 
 ### Community 1 - "Steer-By-Wire & Crab-Walk Engineering"
-Cohesion: 0.36
-Nodes (7): ClaimChips(), CrabDiagram(), CrabModeBlock(), SteerByWire(), VisualCard(), CrabMode, crabWalk
+Cohesion: 0.27
+Nodes (8): ProductReveal(), ClaimChips(), CrabDiagram(), CrabModeBlock(), SteerByWire(), VisualCard(), CrabMode, crabWalk
 
 ### Community 2 - "Investor Feedback Setup Guide"
 Cohesion: 0.25
@@ -219,8 +224,8 @@ Cohesion: 0.17
 Nodes (13): bodyFont, displayFont, headlineFont, labelFont, metadata, MotionConfig (framer-motion provider), RootLayout(), tamilFont (+5 more)
 
 ### Community 10 - "detail/page.tsx"
-Cohesion: 0.06
-Nodes (50): DataTable(), DetailPage(), isFounder(), metadata, Note(), Section(), SectionPages(), next (+42 more)
+Cohesion: 0.05
+Nodes (58): CAP_COLORS, capColorFor(), cycleColor(), DataTable(), DetailPage(), FUND_COLORS, isFounder(), metadata (+50 more)
 
 ### Community 11 - "Founding Team Portraits"
 Cohesion: 0.40
@@ -235,16 +240,16 @@ Cohesion: 0.08
 Nodes (29): Honeypot Field and Per-IP Rate Limiting (10/min), Feedback Capture Setup Guide, Neon DATABASE_URL Configuration, feedback Table Schema (intent, vote, email, session_id), One Row per Session per Intent, Reading the Responses (Neon SQL queries), Self-Migrating Schema on Next Write, Brand Identity (Jedlik Motors) (+21 more)
 
 ### Community 14 - "Dependencies & Package Scripts"
-Cohesion: 0.06
-Nodes (39): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, next@^14.2.18, react@^18.3.1, react-dom@^18.3.1, devDependencies (+31 more)
+Cohesion: 0.13
+Nodes (21): devDependencies, autoprefixer@^10.4.20, eslint@^8.57.1, eslint-config-next@^14.2.18, postcss@^8.4.49, puppeteer-core@^25.16.0, @types/node@^22.9.0, @types/react@^18.3.12 (+13 more)
 
 ### Community 15 - "Investor Feedback Widget"
 Cohesion: 0.19
 Nodes (21): Feedback(), handleEmail(), handleVote(), Step, Vote, InvestButton(), handleSubmit(), Step (+13 more)
 
 ### Community 16 - "Main Deck Sections & Components"
-Cohesion: 0.14
-Nodes (12): B2BFleet(), EconomicsOps(), PhysicalAI(), Problem(), FEATURES, ProductReveal(), ScrollReveal(), Traction() (+4 more)
+Cohesion: 0.13
+Nodes (15): framer-motion, B2BFleet(), ValidationCollage(), EconomicsOps(), PhysicalAI(), Problem(), FEATURES, ScrollReveal() (+7 more)
 
 ### Community 17 - "TypeScript Build Configuration"
 Cohesion: 0.11
@@ -276,19 +281,19 @@ Nodes (3): Answer, Q: Why does the Footer close component bridge five separate c
 
 ### Community 32 - "Patent, Logos & Media Assets"
 Cohesion: 0.10
-Nodes (28): Annual Renewal Fee Schedule (from 11 February 2027), Application No. 202541011348, Controller of Patents, Electrically Driven Pod (EPOD), Jedlik Motors Private Limited, Patent Certificate (Form SL No. 044209509), Patent No. 596007, The Patent Office, Government of India (+20 more)
+Nodes (29): Annual Renewal Fee Schedule (from 11 February 2027), Application No. 202541011348, Controller of Patents, Electrically Driven Pod (EPOD), Jedlik Motors Private Limited, Patent Certificate (Form SL No. 044209509), Patent No. 596007, The Patent Office, Government of India (+21 more)
 
 ### Community 34 - "ref_fs"
-Cohesion: 0.15
-Nodes (8): fs, puppeteer, fs, puppeteer, fs, puppeteer, fs, puppeteer
+Cohesion: 0.12
+Nodes (10): fs, puppeteer, fs, puppeteer, fs, puppeteer, fs, puppeteer (+2 more)
 
 ### Community 35 - "ref_path"
 Cohesion: 0.22
 Nodes (6): fs, path, puppeteer, fs, path, puppeteer
 
 ### Community 36 - "e-POD Feature Set & Renders"
-Cohesion: 0.11
-Nodes (29): E-POD Cutaway Fleet Configuration, Drivers-View Tablet Display (Navigation), Driving Cabin A/C Unit, Fleet Delivery Service Cargo, Heated Parcels Zone, Hot Food Solutions Cargo, Integrated Cabin Air Conditioning Unit, Integrated Climate Control System (A/C, Cold/Hot) (+21 more)
+Cohesion: 0.12
+Nodes (28): E-POD Cutaway Fleet Configuration, Drivers-View Tablet Display (Navigation), Driving Cabin A/C Unit, Fleet Delivery Service Cargo, Heated Parcels Zone, Hot Food Solutions Cargo, Integrated Cabin Air Conditioning Unit, Integrated Climate Control System (A/C, Cold/Hot) (+20 more)
 
 ### Community 37 - "Student Build Photos & Drivetrain"
 Cohesion: 0.10
@@ -347,8 +352,8 @@ Cohesion: 0.28
 Nodes (9): 9-Block Business Model Canvas (Cleaned), Detailed Appendix (/detail), Modular Rear Module Architecture (80% Common Platform), Module A — 2-Seat Campus Shuttle (25 km/hr), Module B — 600 L Dry Urban Cargo (60 km/hr), Module C — Multi-Zone Cold-Chain / Heated Delivery (60 km/hr), Platform Specs Strip (800 mm, 10 kWh, 200 kg, 600 L, 1.5 hr DC), Revenue Mix (63 / 13 / 10 / 8 / 6 percent) (+1 more)
 
 ### Community 51 - "Puppeteer Audit Scripts"
-Cohesion: 0.13
-Nodes (9): puppeteer-core, puppeteer, fs, puppeteer, fs, puppeteer, puppeteer, puppeteer (+1 more)
+Cohesion: 0.15
+Nodes (8): puppeteer-core, puppeteer, puppeteer, puppeteer, height, puppeteer, width, puppeteer
 
 ### Community 52 - "Colour Tokens & Reveal Callouts"
 Cohesion: 0.25
@@ -374,25 +379,25 @@ Nodes (15): clientIp(), dynamic, hits, POST(), rateLimited(), runtime, RFC-5322,
 Cohesion: 0.33
 Nodes (7): src/ Folder Architecture, Content Lives in src/data/, Not Inside Components, Decision: New Standalone Site in pitchdeck Repo, Decision: Vite + React 18 + TypeScript + Tailwind, Out of Scope (CMS, Backend, Analytics, Routing), ProgressRail, UI Components (Chip, Card, LogoLockup, ProgressRail)
 
-### Community 58 - "Validation Collage & Motion"
-Cohesion: 0.25
-Nodes (7): framer-motion, ValidationCollage(), Validation(), validationHighlights, ValidationTile, validationTiles, validationWideTiles
+### Community 58 - "dependencies"
+Cohesion: 0.20
+Nodes (10): dependencies, framer-motion@^11.11.17, lucide-react@^0.462.0, @neondatabase/serverless@^1.1.0, next@^14.2.18, react@^18.3.1, react-dom@^18.3.1, lucide-react (+2 more)
 
 ### Community 59 - "Market Funnel & Personas"
 Cohesion: 0.29
 Nodes (7): Accuracy and Content Integrity, Market Funnel (TAM $7.0B, SAM $1.6B, SOM $70M ARR), Three Target Personas (60/25/15% of TAM), Beat 10 — CustomersSection, Beat 9 — MarketSection, SIAM 2024 (18M new 2-wheelers sold per year), Sources Note in Footer (Flagged, Not Blocking)
 
-### Community 60 - "jedlikData.ts"
-Cohesion: 0.13
-Nodes (21): react, BuildingEPod(), SECTIONS, brand, buildPhotos, buildProofChips, close, contactInfo (+13 more)
+### Community 60 - "react"
+Cohesion: 0.19
+Nodes (8): Composite Supporter Logos Strip, react, SECTIONS, Footer(), brand, close, contactInfo, supporters
 
 ### Community 61 - "Funding Ask & Roadmap"
 Cohesion: 0.29
 Nodes (7): Decision: Investor Ask Included and Public, Jedlik Motors Interactive Pitchdeck Website Design Spec, Year 1-5 Funding Roadmap (Pre-Seed to Series B), Valuations and Return Multiples Labelled as Projections, Mobile-First Scroll-Driven Investor Narrative, Beat 5 — FundingSection, Superseded by pitch-jedlik-update-spec.md
 
-### Community 62 - "measure-type.js"
-Cohesion: 0.50
-Nodes (3): fs, path, puppeteer
+### Community 62 - "Jedlik Motors Pitch Deck (`pitch.jedlik.in`) — Autonomous Docking Slide Spec for Claude Code"
+Cohesion: 0.20
+Nodes (9): Assets to Copy, Header, Jedlik Motors Pitch Deck (`pitch.jedlik.in`) — Autonomous Docking Slide Spec for Claude Code, Layout (Two-Column Split — Left 58% / Right 42% on Desktop, Stacked on Mobile), New Slide 6 — The Tech · Autonomous Docking (`#docking`), Objective, Single Bottom Spec Strip (Docked 4W Mode), Two Lightweight Tie-Ins on Existing Slides (+1 more)
 
 ### Community 63 - "MediaCoverage.tsx"
 Cohesion: 0.60
@@ -406,9 +411,9 @@ Nodes (3): height, puppeteer, width
 Cohesion: 0.50
 Nodes (3): fs, path, puppeteer
 
-### Community 66 - "sectionCopy"
-Cohesion: 0.23
-Nodes (10): fundingAsk, Kearney FY2025 (two-wheeler market pricing), MarketMetric, marketMetrics, Milestone, Persona, personas, roadmap (+2 more)
+### Community 66 - "jedlikData.ts"
+Cohesion: 0.11
+Nodes (25): Anna University, economicsColumns, fundingAsk, institutionalWedge, Kearney FY2025 (two-wheeler market pricing), Keeta Qatar (Meituan), MarketMetric, marketMetrics (+17 more)
 
 ### Community 67 - "Reveal Mechanics & Steer Diagrams"
 Cohesion: 0.33
@@ -450,25 +455,37 @@ Nodes (4): Question Mark e-POD Icon, Car Silhouette, Question Mark Glyph, Unknow
 Cohesion: 0.50
 Nodes (3): fs, path, puppeteer
 
-### Community 77 - "shot-section.js"
-Cohesion: 0.50
-Nodes (3): height, puppeteer, width
+### Community 77 - "productSpecs"
+Cohesion: 0.24
+Nodes (8): FlywheelStep, flywheelSteps, Jedlik E-POD (the product), platformSpecs, problemCards, productSpecs, ProofCard, steerByWire
 
 ### Community 78 - "Team Portrait - Shankar"
 Cohesion: 1.00
 Nodes (3): Team Portrait - Shankar, Professional Headshot Convention (pitch deck team imagery), Shankar (team member portrait subject)
 
-### Community 83 - "economicsColumns"
-Cohesion: 0.20
-Nodes (9): Anna University, economicsColumns, institutionalWedge, Keeta Qatar (Meituan), OpsColumn, TractionSignal, tractionSignals, WedgePhase (+1 more)
+### Community 83 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, build, build:prod, dev, lint, start
 
 ### Community 84 - "useFitScale.ts"
 Cohesion: 0.43
 Nodes (5): SnapSection(), computeFitScale(), FitScaleState, MIN_SCALE, useFitScale()
 
+### Community 85 - "Docking.tsx"
+Cohesion: 0.60
+Nodes (4): Docking(), StanceCard(), Step(), docking
+
+### Community 86 - "check-containment.js"
+Cohesion: 0.50
+Nodes (3): height, puppeteer, width
+
+### Community 87 - "compress-image.js"
+Cohesion: 0.50
+Nodes (3): fs, path, puppeteer
+
 ### Community 88 - "Home"
-Cohesion: 0.21
-Nodes (8): Home(), Composite Supporter Logos Strip, Footer(), TeamForces(), founders, mentors, teamHighlight, TeamMember
+Cohesion: 0.24
+Nodes (10): Home(), BuildingEPod(), TeamForces(), buildPhotos, buildProofChips, founders, mentors, sectionCopy (+2 more)
 
 ## Ambiguous Edges - Review These
 - `RoadmapScrolly()` → `Tubular Chassis Frame Welding (two engineers fitting bare tube skeleton)`  [AMBIGUOUS]
@@ -486,22 +503,22 @@ Nodes (8): Home(), Composite Supporter Logos Strip, Footer(), TeamForces(), foun
 
 ## Knowledge Gaps
 - **122 isolated node(s):** `RFC-5322`, `Build Photo Gallery`, `Institutional Credibility Proof`, `SteerByWire section component`, `Supporters / Incubators` (+117 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 318 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 333 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `framer-motion` connect `Validation Collage & Motion` to `Market Size UI & Persona Metrics`, `Steer-By-Wire & Crab-Walk Engineering`, `sectionCopy`, `Fonts, Tailwind Tokens & Layout`, `detail/page.tsx`, `Dependencies & Package Scripts`, `Investor Feedback Widget`, `Main Deck Sections & Components`, `Icon System — Generic Metrics`, `Icon System — Vehicle Specs`, `PostMortem.tsx`, `Home`, `jedlikData.ts`, `MediaCoverage.tsx`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `puppeteer-core` connect `Puppeteer Audit Scripts` to `check-overflow.js`, `shot-hero.js`, `ref_fs`, `ref_path`, `PDF Export Toolchain`, `shot.js`, `Dependencies & Package Scripts`, `shots.js`, `check-containment.js`, `compress-image.js`, `_video.js`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
 - **Are the 14 inferred relationships involving `Home()` (e.g. with `buildPhotos` and `close`) actually correct?**
   _`Home()` has 14 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-5322`, `Build Photo Gallery`, `Institutional Credibility Proof` to the rest of the system?**
   _122 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Competitor Set & Positioning` be split into smaller, more focused modules?**
   _Cohesion score 0.12631578947368421 - nodes in this community are weakly interconnected._
-- **Why does `puppeteer-core` connect `Puppeteer Audit Scripts` to `check-overflow.js`, `shot-hero.js`, `ref_fs`, `ref_path`, `PDF Export Toolchain`, `shot.js`, `Dependencies & Package Scripts`, `shot-section.js`, `shots.js`, `measure-type.js`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `framer-motion` connect `Main Deck Sections & Components` to `Market Size UI & Persona Metrics`, `Steer-By-Wire & Crab-Walk Engineering`, `jedlikData.ts`, `Fonts, Tailwind Tokens & Layout`, `detail/page.tsx`, `Dependencies & Package Scripts`, `Investor Feedback Widget`, `Icon System — Generic Metrics`, `Icon System — Vehicle Specs`, `PostMortem.tsx`, `Docking.tsx`, `Home`, `dependencies`, `react`, `MediaCoverage.tsx`?**
+  _High betweenness centrality (0.062) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

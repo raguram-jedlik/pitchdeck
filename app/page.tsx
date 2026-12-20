@@ -7,6 +7,7 @@ import WhyNow from "@/components/WhyNow";
 import Wedge from "@/components/Wedge";
 import SteerByWire from "@/components/SteerByWire";
 import ProductReveal from "@/components/ProductReveal";
+import Docking from "@/components/Docking";
 import PhysicalAI from "@/components/PhysicalAI";
 import PostMortem from "@/components/PostMortem";
 import BuildingEPod from "@/components/BuildingEPod";
@@ -41,21 +42,22 @@ export default function Home() {
           is exactly one screen tall and its content is scaled to fit, so
           the whole deck is read one page at a time.
 
-          Narrative order (01-14), and the screens each section runs on:
+          Narrative order (01-15), and the screens each section runs on:
             01 Hero                        Hero
             02 The Problem                 Problem
             03 Why Now                     WhyNow
             04 The Wedge                   Wedge
             05 The Tech                    SteerByWire, ProductReveal
-            06 Physical AI                 PhysicalAI
-            07 The Map                     PostMortem
-            08 Building the E-POD          BuildingEPod
-            09 Traction & Validation       Traction, Validation, MediaCoverage
-            10 Modular Platform            B2BFleet
-            11 The Market                  MarketSize, Personas
-            12 Economics & Ops             EconomicsOps
-            13 The Forces                  TeamForces
-            14 The Fuel + Your Verdict    RoadmapScrolly, Feedback
+            06 The Tech · Docking          Docking
+            07 Physical AI                 PhysicalAI
+            08 The Map                     PostMortem
+            09 Building the E-POD          BuildingEPod
+            10 Traction & Validation       Traction, Validation, MediaCoverage
+            11 Modular Platform            B2BFleet
+            12 The Market                  MarketSize, Personas
+            13 Economics & Ops             EconomicsOps
+            14 The Forces                  TeamForces
+            15 The Fuel + Your Verdict    RoadmapScrolly, Feedback
 
           A numbered section may run over more than one screen; the
           second and third carry the same eyebrow with a "· continued"
@@ -72,6 +74,7 @@ export default function Home() {
         <Wedge />
         <SteerByWire />
         <ProductReveal />
+        <Docking />
         <PhysicalAI />
         <PostMortem />
         <BuildingEPod />
