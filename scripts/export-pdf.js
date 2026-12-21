@@ -4,15 +4,98 @@
 const useCore = process.env.PUPPETEER_CORE === "1";
 const puppeteer = useCore ? require("puppeteer-core") : require("puppeteer");
 const path = require("path");
+const fs = require("fs");
 const { PDFDocument } = require("pdf-lib");
 const { optimizePdf } = require("./optimize-pdf");
 
-(async () => {
-  const url = process.env.EXPORT_URL || "http://localhost:3000";
+/**
+ * PDF-ONLY content overrides: the "paid engagement" framing.
+ *
+ * WHY THIS LIVES IN THE EXPORTER AND NOT IN THE DATA
+ * -------------------------------------------------
+ * The site and the PDF say different things about the traction rows, on
+ * purpose.
+ *
+ * On the site the two rows read "LoI to be signed" and "In talks": that is
+ * the honest state of the paperwork today, and the deck is a public page.
+ *
+ * In the PDF — the investor document — both engagements are PAID: the
+ * customer pays us for the deployment, it is not a free pilot. That has to
+ * be said out loud, because an unsigned LOI read on its own looks like a
+ * giveaway, and "in talks" looks like nothing at all.
+ *
+ * So the framing is applied to the rendered DOM at export time only.
+ * src/data/jedlikData.ts is never touched, which means the website keeps
+ * its current wording, exactly as intended.
+ */
+async function applyPdfContentOverrides(page) {
+  return await page.evaluate(() => {
+    const PAID_NOTE =
+      "Paid deployment — the customer pays us for it, not a free pilot.";
+
+    // 1. The traction cards. Each card is an <li> whose header row holds
+    //    the counterparty and its status, with the description in the <p>.
+    const cards = Array.from(document.querySelectorAll("li")).filter((li) =>
+      /Anna University|Keeta/i.test(li.textContent || "")
+    );
+
+    let badges = 0;
+    let notes = 0;
+
+    cards.forEach((li) => {
+      const row = li.querySelector(":scope > div");
+      const desc = li.querySelector(":scope > p");
+
+      if (desc && !/paid deployment/i.test(desc.textContent || "")) {
+        desc.textContent = `${desc.textContent.trim()} ${PAID_NOTE}`;
+        notes += 1;
+      }
+
+      // The badge goes on its OWN line, below the counterparty + status
+      // row. Inside that row it would wrap under the status on one card
+      // and sit beside it on the other, because the two counterparty names
+      // are different lengths — two cards of the same shape matter more
+      // than saving a line.
+      if (row && !row.parentElement.querySelector("[data-pdf-paid-badge]")) {
+        const badge = document.createElement("span");
+        badge.setAttribute("data-pdf-paid-badge", "1");
+        badge.className =
+          "mt-2 inline-block font-display text-[13px] font-semibold uppercase tracking-[0.14em] text-ink border border-ink px-2 py-[3px]";
+        badge.textContent = "Paid engagement";
+        row.insertAdjacentElement("afterend", badge);
+        badges += 1;
+      }
+    });
+
+    // 2. The traction section's standfirst, so the page does not read as
+    //    "signed + in talks" and leave the reader guessing about money.
+    const sub = Array.from(document.querySelectorAll("p")).find((p) =>
+      /One anchor agreement signed/i.test(p.textContent || "")
+    );
+    if (sub) {
+      sub.textContent =
+        "One anchor agreement signed, one live discussion running — and both are paid engagements, not free pilots. Both point at the same thing: institutions want an enclosed, climate-controlled commuter they can put on the road today.";
+    }
+
+    return { cards: cards.length, badges, notes, sub: !!sub };
+  });
+}
+
+/**
+ * exportBriefDeck — renders "/" into a landscape 16:9 slide PDF.
+ *
+ * Exported as a function (not only a CLI script) so that
+ * scripts/export-combined-pdf.js can reuse it to build the single-file
+ * version of the whole deck.
+ */
+async function exportBriefDeck(opts = {}) {
+  const url = opts.url || process.env.EXPORT_URL || "http://localhost:3000";
   // Output name is overridable so the brief deck and the detailed deck can
   // be exported by different scripts without editing this file.
-  const outName = process.env.EXPORT_OUT || "Jedlik-Pitch-Deck-Brief.pdf";
-  const outPath = path.resolve(__dirname, "..", outName);
+  const outName =
+    opts.outName || process.env.EXPORT_OUT || "Jedlik-Pitch-Deck-Brief.pdf";
+  const outPath = opts.outPath || path.resolve(__dirname, "..", outName);
+  const optimize = opts.optimize !== false;
   const contentViewportWidth = 1440;
   // Standard 16:9 widescreen slide size, matching a presentation deck.
   const PAGE_W = 1920;
@@ -28,9 +111,14 @@ const { optimizePdf } = require("./optimize-pdf");
     "--disable-dev-shm-usage",
     "--disable-gpu",
   ];
+  // Raster scale for the captured frames. 2 keeps every photo crisp but
+  // makes the file large when Ghostscript is unavailable to re-compress it;
+  // 1 is a quarter of the pixels and still fine for a deck that is read on
+  // screen. Ghostscript, when present, shrinks the result either way.
+  const dsf = Number(process.env.EXPORT_DSF || 2);
   const browser = await puppeteer.launch(launchOpts);
   const page = await browser.newPage();
-  await page.setViewport({ width: contentViewportWidth, height: 900, deviceScaleFactor: 2 });
+  await page.setViewport({ width: contentViewportWidth, height: 900, deviceScaleFactor: dsf });
 
   // Render with motion reduced: the deck's marquee then renders its track
   // without the animation class, and framer-motion resolves to the final
@@ -240,6 +328,15 @@ const { optimizePdf } = require("./optimize-pdf");
       `(${imageStats.marqueeTracks} marquee track(s) rewritten as static grids)`
   );
 
+  // PDF-only copy overrides (the "paid engagement" framing). Applied to the
+  // rendered DOM, so the website keeps its own wording.
+  const overrides = await applyPdfContentOverrides(page);
+  console.log(
+    `[export-pdf] content overrides: ${overrides.cards} traction card(s), ` +
+      `${overrides.badges} paid badge(s), ${overrides.notes} note(s), ` +
+      `standfirst ${overrides.sub ? "updated" : "not found"}`
+  );
+
   // Build the page groups: each top-level block starts a new page unless it
   // has no eyebrow label of its own (e.g. the E-POD reveal stage that
   // immediately follows the "Unveil" tease) — those merge into the previous
@@ -303,7 +400,7 @@ const { optimizePdf } = require("./optimize-pdf");
 
     // Resize the real viewport to the target page frame so the fixed header
     // (logo) aligns with it too, then scale + center <main> inside it.
-    await page.setViewport({ width: PAGE_W, height: PAGE_H, deviceScaleFactor: 2 });
+    await page.setViewport({ width: PAGE_W, height: PAGE_H, deviceScaleFactor: dsf });
     await page.evaluate(
       ({ scale, offsetX, offsetY, bg }) => {
         const main = document.querySelector("main");
@@ -336,7 +433,7 @@ const { optimizePdf } = require("./optimize-pdf");
       main.style.left = "";
       main.style.top = "";
     });
-    await page.setViewport({ width: contentViewportWidth, height: 900, deviceScaleFactor: 2 });
+    await page.setViewport({ width: contentViewportWidth, height: 900, deviceScaleFactor: dsf });
   }
 
   const merged = await PDFDocument.create();
@@ -346,7 +443,7 @@ const { optimizePdf } = require("./optimize-pdf");
     pages.forEach((p) => merged.addPage(p));
   }
   const mergedBytes = await merged.save();
-  require("fs").writeFileSync(outPath, mergedBytes);
+  fs.writeFileSync(outPath, mergedBytes);
 
   await browser.close();
   console.log(`Saved ${groupCount} pages to`, outPath);
@@ -354,12 +451,22 @@ const { optimizePdf } = require("./optimize-pdf");
   // Post-step: shrink the file. Chromium embeds a separate font subset per
   // page, which bloats these decks; a Ghostscript rewrite de-duplicates
   // them. Guarded so a failed rewrite can never replace a good export.
-  const opt = await optimizePdf(outPath);
-  console.log(
-    `[optimize-pdf] ${outName}: ${opt.before} -> ${opt.after} bytes ` +
-      `(${opt.pageCount} pages, gs pages ${opt.gsPages}) — ${opt.reason}`
-  );
-})().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  if (optimize) {
+    const opt = await optimizePdf(outPath);
+    console.log(
+      `[optimize-pdf] ${outName}: ${opt.before} -> ${opt.after} bytes ` +
+        `(${opt.pageCount} pages, gs pages ${opt.gsPages}) — ${opt.reason}`
+    );
+  }
+
+  return { outPath, pages: groupCount, bytes: mergedBytes.length };
+}
+
+module.exports = { exportBriefDeck, applyPdfContentOverrides };
+
+if (require.main === module) {
+  exportBriefDeck().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

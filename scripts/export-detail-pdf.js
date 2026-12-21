@@ -47,10 +47,20 @@ const puppeteer = useCore ? require("puppeteer-core") : require("puppeteer");
 const PAGE_FORMAT = process.env.EXPORT_FORMAT || "Letter";
 const PAGE_MARGIN = process.env.EXPORT_MARGIN || "14mm";
 
-(async () => {
-  const url = process.env.EXPORT_URL || "http://localhost:3111/detail";
-  const outName = process.env.EXPORT_OUT || "Jedlik-Pitch-Deck-Detailed.pdf";
-  const outPath = path.resolve(__dirname, "..", outName);
+/**
+ * exportDetailDeck — renders "/detail" into a paginated document PDF.
+ *
+ * Exported as a function (not only a CLI script) so that
+ * scripts/export-combined-pdf.js can reuse it to build the single-file
+ * version of the whole deck.
+ */
+async function exportDetailDeck(opts = {}) {
+  const url =
+    opts.url || process.env.EXPORT_URL || "http://localhost:3111/detail";
+  const outName =
+    opts.outName || process.env.EXPORT_OUT || "Jedlik-Pitch-Deck-Detailed.pdf";
+  const outPath = opts.outPath || path.resolve(__dirname, "..", outName);
+  const optimize = opts.optimize !== false;
 
   const launchOpts = { headless: "new" };
   if (process.env.CHROME_PATH) launchOpts.executablePath = process.env.CHROME_PATH;
@@ -214,12 +224,22 @@ const PAGE_MARGIN = process.env.EXPORT_MARGIN || "14mm";
   // page, which bloats this deck (21.3 MB of which only ~3 MB was image
   // data); a Ghostscript rewrite de-duplicates them. Guarded so a failed
   // rewrite can never replace a good export.
-  const opt = await optimizePdf(outPath);
-  console.log(
-    `[optimize-pdf] ${outName}: ${opt.before} -> ${opt.after} bytes ` +
-      `(${opt.pageCount} pages, gs pages ${opt.gsPages}) — ${opt.reason}`
-  );
-})().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+  if (optimize) {
+    const opt = await optimizePdf(outPath);
+    console.log(
+      `[optimize-pdf] ${outName}: ${opt.before} -> ${opt.after} bytes ` +
+        `(${opt.pageCount} pages, gs pages ${opt.gsPages}) — ${opt.reason}`
+    );
+  }
+
+  return { outPath, bytes: buf.length };
+}
+
+module.exports = { exportDetailDeck };
+
+if (require.main === module) {
+  exportDetailDeck().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
