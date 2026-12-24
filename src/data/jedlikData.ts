@@ -380,12 +380,14 @@ export const fundingAsk = {
 // ---------- Section 6: Product Reveal ----------
 export const productSpecs = {
   // The opening film: the e-POD on the bridge at sunset, then the
-  // cockpit, then the doors. Cut together from the Tron site's own
-  // footage (jedlik-vehicle, interior-1 and interior-3), which is where
-  // the interior renders were made. No audio stream is muxed into the
-  // file, and the <video> is muted too.
+  // cockpit, then the doors. Cut together from the three clips in
+  // Pitch_Deck_Visuals (hero.mp4, interior-2.mp4, "Door opening.mp4")
+  // by scripts/build-hero-film.sh, which also removes the Gemini
+  // sparkle watermark burned into the bottom-right corner of the
+  // bridge and door shots. No audio stream is muxed into the file, and
+  // the <video> is muted too.
   video: "/assets/epod-hero-loop.mp4",
-  // Poster frame: the first frame of the loop, shown before playback starts.
+  // Poster frame: a frame of the bridge shot, shown before playback starts.
   poster: "/assets/epod-reveal-poster.jpg",
 };
 

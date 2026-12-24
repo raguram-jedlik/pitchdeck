@@ -11,6 +11,11 @@ import { brand, productSpecs, sectionCopy } from "@/data/jedlikData";
  * sunset, the camera goes inside to the cockpit, and the doors open. The
  * type sits over the film.
  *
+ * The film is built by scripts/build-hero-film.sh from the three clips
+ * in Pitch_Deck_Visuals. The bridge and the door shots carry a Gemini
+ * sparkle watermark in the bottom-right corner; the build takes it out
+ * before the three clips are cut together.
+ *
  * The composition is set by where the vehicle actually is. The camera
  * tracks the e-POD, so it holds the middle of the frame in every shot:
  * which means the copy cannot sit over the middle. It lives in the top

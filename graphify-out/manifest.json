@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "src/components/Hero.tsx": {
-    "mtime": 1797753588.5866525,
-    "seen": 1797754999.5237608,
-    "ast_hash": "ed5741b2ff430b30843dc5b47dbde1b7",
+    "mtime": 1798098597.542736,
+    "seen": 1798098756.926282,
+    "ast_hash": "7019cac576ae097184979f40b033b0ee",
     "semantic_hash": ""
   },
   "src/components/Nav.tsx": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "src/data/jedlikData.ts": {
-    "mtime": 1797754258.7690752,
-    "seen": 1797754999.5237818,
-    "ast_hash": "5a29873902901c722b981e4d785e6558",
+    "mtime": 1798098578.05389,
+    "seen": 1798098756.926303,
+    "ast_hash": "ef52afd884e51c00ca2dd026b4d7db6b",
     "semantic_hash": ""
   },
   "README.md": {
@@ -810,10 +810,10 @@
     "semantic_hash": "56b395449dc3cebb661fa497341905c6"
   },
   "public/assets/epod-reveal-poster.jpg": {
-    "mtime": 1796881571.7840555,
-    "seen": 1797525581.235361,
-    "ast_hash": "70ebd6d9a9f4686bf0d73e8bfe1a58ae",
-    "semantic_hash": "70ebd6d9a9f4686bf0d73e8bfe1a58ae"
+    "mtime": 1798097991.6757464,
+    "seen": 1798098756.9263518,
+    "ast_hash": "b2244dfdf276a6c457644d5d12a85d93",
+    "semantic_hash": ""
   },
   "public/assets/epod-reveal-uploaded.jpg": {
     "mtime": 1786425712.4119158,
@@ -1050,10 +1050,10 @@
     "semantic_hash": "927577232a9af126f31c28257b535104"
   },
   "public/assets/epod-hero-loop.mp4": {
-    "mtime": 1797438029.787486,
-    "seen": 1797525581.235389,
-    "ast_hash": "2e01cb2d41c6607371f2c3cfd18e49a4",
-    "semantic_hash": "2e01cb2d41c6607371f2c3cfd18e49a4"
+    "mtime": 1798097991.6712158,
+    "seen": 1798098756.92643,
+    "ast_hash": "caac8ca7a5352e1ec0d0bff40f53aaef",
+    "semantic_hash": ""
   },
   "scripts/audit-detail.js": {
     "mtime": 1797479467.4584758,
@@ -1407,6 +1407,42 @@
     "mtime": 1797753249.4245384,
     "seen": 1797754999.523914,
     "ast_hash": "ebe31072e9229b566e3f744b5a6ac5b7",
+    "semantic_hash": ""
+  },
+  "scripts/build-hero-film.sh": {
+    "mtime": 1798097860.5894146,
+    "seen": 1798098756.92626,
+    "ast_hash": "64a18b60fcd72e605640c1973d1af92e",
+    "semantic_hash": ""
+  },
+  "Jedlik-ePOD-B2B-One-Pager.pdf": {
+    "mtime": 1797855521.021368,
+    "seen": 1798098756.926316,
+    "ast_hash": "7f6cb3f1bc4dc4bbb797009607242f77",
+    "semantic_hash": ""
+  },
+  "Jedlik_Motors_Pitch_Deck_MVP.pdf": {
+    "mtime": 1797777455.887265,
+    "seen": 1798098756.926316,
+    "ast_hash": "911182dacd5351652e80c2eca90fb9b0",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/Door opening.mp4": {
+    "mtime": 1798096299.9232137,
+    "seen": 1798098756.926427,
+    "ast_hash": "4742f292a069d6964c16bdd5d9624b6b",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/hero.mp4": {
+    "mtime": 1798096788.6299644,
+    "seen": 1798098756.926429,
+    "ast_hash": "7fdd963278ba4675ea3ec704c3a98216",
+    "semantic_hash": ""
+  },
+  "Pitch_Deck_Visuals/interior-2.mp4": {
+    "mtime": 1785928791.4149768,
+    "seen": 1798098756.92643,
+    "ast_hash": "6519ae48e3fe2b13c9ac2f87d73a5e51",
     "semantic_hash": ""
   },
   "package-lock.json": {
