@@ -64,7 +64,7 @@ export default function PhysicalAI() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-muted md:text-[13px]">
-                  Year {i === 2 ? "3+": i + 1}
+                  {i === 0 ? "Years 1–2" : i === 1 ? "Years 3–4" : "Years 5+"}
                 </span>
               </div>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">

@@ -7,7 +7,7 @@ You are updating the live interactive web pitch deck for **Jedlik Motors Private
 ### Guardrails & Preservation Rules
 
 1. **Preserve existing visual design system & layout mechanics:** Keep the current typography, color palette, dark/light sections, sticky header (`Jedlik — Redefine the class.` + crimson `INVEST IN US` button), interactive verdict footer (`YES, I'M INTERESTED` / `NOT FOR ME` / `KNOW MORE →`), contact details (`www.jedlik.in`, `info@jedlik.in`, `+91 90940 36915`, Instagram, LinkedIn), and `Supported By` logos (Anna Incubator, Startup India DPIIT, Startup TN, MAARG, NIDHI PRAYAS).
-2. **Use `Year 1`, `Year 2`, `Year 3`, `Year 4`, `Year 5` everywhere:** Replace all calendar/fiscal roadmap years (`FY2026`, `FY2027`, `FY2028`, `FY2029`, `FY2030`, `2027`, `2028`, etc.) with **Year 1–Year 5** across both `/` and `/detail`. (Keep `FY2025` / `FY2025–26` strictly inside historical Kearney/Vahan market-sizing citations, and `2018` in the historical battery-cost stat.)
+2. **Use the round year ranges everywhere:** Replace all calendar/fiscal roadmap years (`FY2026`, `FY2027`, `FY2028`, `FY2029`, `FY2030`, `2027`, `2028`, etc.) with the plan's own year ranges — **Years 1–2** (Pre-Seed), **Years 3–4** (Seed), **Years 5–6** (Series A), **Years 7–9** (Series B) — across both `/` and `/detail`. (Keep `FY2025` / `FY2025–26` strictly inside historical Kearney/Vahan market-sizing citations, and `2018` in the historical battery-cost stat.)
 3. **Keep the existing hero video / media asset as-is:** Do NOT replace or remove the current hero video/render asset; update only the overlaid copy and metadata around it.
 4. **Keep existing online comment screenshots & all 10 clickable media article links:** Preserve the LinkedIn/Instagram/YouTube/email comment collage and all 10 existing clickable media links—reframed under **Zero-CAC Organic Pull & Earned Media** in Section 09.
 5. **Keep Market Size, Target Customers, Business Model, and The Fuel:** Retain the animated TAM/SAM/SOM counters, global expansion list, and 3-segment target-customer donut charts on `/`, plus the cleaned 9-block Business Model Canvas and Revenue Mix on `/detail`.
@@ -63,9 +63,9 @@ You are updating the live interactive web pitch deck for **Jedlik Motors Private
 
 | Phase | Target Market | Governed Speed | Pricing & Model | Regulatory Path |
 | :--- | :--- | :--- | :--- | :--- |
-| **Phase 1 (Year 1)** | Closed Campuses (Universities, IT Parks, Airports, Resorts) | **25 km/hr** | **₹4.0L** outright CapEx sale (battery included) | Non-road-legal premises — **zero CMVR wait** |
-| **Phase 2 (Year 2)** | Modular B2B Fleets (High-Heat Delivery, Patrol, Utility) | **60 km/hr** | **Modular client pricing** (35–45% target GM) | Post **ARAI L2 + Amendment** |
-| **Phase 3 (Year 3+)** | Urban B2C Commuters | **120 km/hr** | **₹3.0L + BaaS** (ex-battery vehicle) | Full road-legal scale |
+| **Phase 1 (Years 1–2)** | Closed Campuses (Universities, IT Parks, Airports, Resorts) | **25 km/hr** | **₹4.0L** outright CapEx sale (battery included) | Non-road-legal premises — **zero CMVR wait** |
+| **Phase 2 (Years 3–4)** | Modular B2B Fleets (High-Heat Delivery, Patrol, Utility) | **60 km/hr** | **Modular client pricing** (35–45% target GM) | Post **ARAI L2 + Amendment** |
+| **Phase 3 (Years 5–6)** | Urban B2C Commuters | **120 km/hr** | **₹3.0L + BaaS** (ex-battery vehicle) | Full road-legal scale |
 
 ### Section 05 — Core Engineering & Fail-Operational Safety (`SECTION 05 — THE TECH`)
 
@@ -83,9 +83,9 @@ You are updating the live interactive web pitch deck for **Jedlik Motors Private
 * **Heading:** `INDIA'S LOWEST-COST PHYSICAL AI MOBILITY PLATFORM.`
 * **Subheading:** `Instead of burning capital testing empty robotaxis on chaotic highways, paid fleets fund our proprietary Indian narrow-corridor driving dataset.`
 * **3-Step Flywheel:**
-  1. **Year 1 — Live Campus Autonomy (<25 km/hr):** Working autonomy stack deployed on paid ₹4.0L campus pods, capturing real Indian pedestrian, rain, glare, and speed-breaker edge cases.
-  2. **Year 2 — Fleet Shadow Mode (60 km/hr):** Human riders operate B2B delivery pods while the autonomy stack runs silently in the background, logging city-street kilometers at zero fleet cost.
-  3. **Year 3+ — Progressive Urban Autonomy (B2C):** Graduated ADAS and urban autonomy trained on real Indian two-wheeler-corridor data.
+  1. **Years 1–2 — Live Campus Autonomy (<25 km/hr):** Working autonomy stack deployed on paid ₹4.0L campus pods, capturing real Indian pedestrian, rain, glare, and speed-breaker edge cases.
+  2. **Years 3–4 — Fleet Shadow Mode (60 km/hr):** Human riders operate B2B delivery pods while the autonomy stack runs silently in the background, logging city-street kilometers at zero fleet cost.
+  3. **Years 5+ — Progressive Urban Autonomy (B2C):** Graduated ADAS and urban autonomy trained on real Indian two-wheeler-corridor data.
 
 ### Section 07 — Why Earlier Attempts Failed (`SECTION 07 — THE MAP`)
 
@@ -115,7 +115,7 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 * **Heading:** `INSTITUTIONAL PULL — BEFORE LAUNCH.`
 * **Subheading:** `Campuses and global last-mile operators are actively evaluating the e-POD for enclosed, climate-controlled deployment.`
 * **3 Proof Cards:**
-  1. **Anna University — `COMMERCIAL PILOT INTENT & EVALUATION`:** Campus shuttle evaluation for closed-premise, non-road-legal Year 1 deployment.
+  1. **Anna University — `COMMERCIAL PILOT INTENT & EVALUATION`:** Campus shuttle evaluation for closed-premise, non-road-legal Years 1–2 deployment.
   2. **Keeta Qatar (Meituan) — `COMMERCIAL PILOT INTENT & EVALUATION`:** Evaluation for high-ambient-temperature last-mile delivery across Qatar operations.
   3. **`60+` Pre-Trial & Pre-Booking Registrations:** Organic inbound registrations from early commuters and fleet operators.
 
@@ -146,16 +146,16 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 
 * **Keep existing visual components:** Animated TAM/SAM/SOM counters, Global Expansion strip, and 3-segment Target Customer donut charts.
 * **Heading:** `230–250 MILLION RIDERS IN OUR FIRST MARKET.`
-* **Subheading:** `Sized at the market's own prices — starting with B2B campuses & fleets in Years 1–2 and unlocking mass urban B2C from Year 3.`
+* **Subheading:** `Sized at the market's own prices — starting with B2B campuses & fleets in Years 1–4 and unlocking mass urban B2C from Years 5.`
 * **Market Sizing (Animated Counters):**
   * **TAM — `$21B/yr`:** 21.7M new two-wheelers/year in our first market, valued at \~\$965 average selling price *(Kearney, FY2025)*.
   * **SAM — `$1.8B/yr`:** The electric slice — 1.47M units/year at 6.6% of sales, valued at a blended \$1,200–\$1,450 per unit *(Vahan, FY2025–26)*.
-  * **SOM — `$75M/yr`:** 25,000 units/year by **Year 5** across three cities — 1.7% of the electric two-wheeler segment.
+  * **SOM — `$75M/yr`:** 25,000 units/year by **Year 9** across ten cities — 1.7% of the electric two-wheeler segment.
 * **Global Expansion (`WHERE WE GO NEXT`):**
   * `Vietnam: 740K/yr` · `Indonesia: 87K/yr` · `EU-5: 65K/yr` · `Thailand: 24K/yr` · `Brazil: 8.9K/yr` · `USA: 8.3K/yr` + GCC high-heat last-mile delivery fleets.
-* **Target Customers (Year 1–2 B2B Wedge + Year 3+ B2C Segments with Donut Charts):**
-  * **Years 1–2 Institutional & Fleet Wedge:** Closed Campuses (Universities, IT Parks, Airports, Resorts) + High-Heat Last-Mile Delivery Fleets.
-  * **Year 3+ B2C Segments (3 Donut Charts):**
+* **Target Customers (Years 1–4 B2B Wedge + Years 5+ B2C Segments with Donut Charts):**
+  * **Years 1–4 Institutional & Fleet Wedge:** Closed Campuses (Universities, IT Parks, Airports, Resorts) + High-Heat Last-Mile Delivery Fleets.
+  * **Years 5+ B2C Segments (3 Donut Charts):**
     1. **Weather-Exposed Commuters (`60% of B2C TAM`):** Age 28–45 · Salaried (\$600–\$2K/mo) · Tier-1 Metros · Trigger: Monsoon & 45°C heat commute · **LTV: \$3.5K–\$4.5K**. Pain: Rain, heat, dust, exhaust. Solution: Closed A/C cabin with wipers.
     2. **Urban Household Buyer (`25% of B2C TAM`):** Age 30–45 · Household (\$800–\$2.5K/mo) · South & Southeast Asia · Trigger: Safer daily 2-person urban travel · **LTV: \$3.5K–\$4.5K**. Pain: Unsafe open-air rides and car gridlock. Solution: Enclosed cabin with proper tandem seating.
     3. **Premium Tech Aspirant (`15% of B2C TAM`):** Age 30–50 · Tech-savvy (\$2K–\$5K/mo) · Premium Metros · Trigger: Category-defining design · **LTV: \$5K–\$7K**. Need: Wants the most advanced urban vehicle. Solution: Steer-by-wire, crab-walk, A/C, autonomous-ready cabin.
@@ -165,16 +165,16 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 * **Heading:** `DE-RISKED HOMOLOGATION. ASSET-LIGHT SCALE.`
 * **3 Structured Columns / Cards:**
   1. **Dual-Track Homologation:**
-     * **Immediate Revenue (Year 1):** Closed campuses, IT parks, airports, and industrial premises require no CMVR road approval.
-     * **Road-Legal (`ARAI L2 + Amendment`):** Active ARAI/GARC engagement with **₹50L testing budget** allocated in Pre-Seed; initial technical submission in **30–60 days**, full L2 amendment targeted over **9–15 months** ahead of Year 2/3 public-road rollout.
+     * **Immediate Revenue (Years 1–2):** Closed campuses, IT parks, airports, and industrial premises require no CMVR road approval.
+     * **Road-Legal (`ARAI L2 + Amendment`):** Active ARAI/GARC engagement with **₹50L testing budget** allocated in Pre-Seed; initial technical submission in **30–60 days**, full L2 amendment targeted over **9–15 months** ahead of Years 3–4 public-road rollout.
   2. **Unit Economics (Battery-Included BOM):**
      * **Full-Spec BOM (incl. 10 kWh battery):** **₹2.46L**
-     * **Phase 1 Campus Pod (Year 1):** **₹4.0L** outright sale → **\~38.5% Gross Margin** (₹1.54L gross profit/unit)
-     * **Phase 2 B2B Fleet (Year 2):** Modular client pricing → **35–45% target Gross Margin**
-     * **Phase 3 B2C (Year 3+):** **₹3.0L + BaaS** (ex-battery vehicle) → **\~43–46% Hardware Gross Margin** + recurring BaaS revenue
+     * **Phase 1 Campus Pod (Years 1–2):** **₹4.0L** outright sale → **\~38.5% Gross Margin** (₹1.54L gross profit/unit)
+     * **Phase 2 B2B Fleet (Years 3–4):** Modular client pricing → **35–45% target Gross Margin**
+     * **Phase 3 B2C (Years 5+):** **₹3.0L + BaaS** (ex-battery vehicle) → **\~43–46% Hardware Gross Margin** + recurring BaaS revenue
   3. **Contract Manufacturing & 3P Service:**
      * **100% Contract-Manufactured Components** via Chennai/Hosur/Pune Tier-1 suppliers.
-     * **Assembly-Only Dark Factory** (1,000+ units/yr capacity) + hard moulds funded in the **Year 2 ₹25 Cr Seed** round.
+     * **Assembly-Only Dark Factory** (1,000+ units/yr capacity) + hard moulds funded in the **Years 3–4 ₹25 Cr Seed** round.
      * **Pre-Launch 3P Service + LRU Swaps:** Certified third-party service partners onboarded in every launch city beforehand (80% standard wear-and-tear) + **20-minute swap-out Line-Replaceable Units (LRUs)** for proprietary steering, landing-gear, and ECU modules.
 
 ### Section 13 — The Team & Ecosystem (`SECTION 13 — THE FORCES`)
@@ -190,21 +190,20 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
   * **Swathi Thombarappu** — Mechanical Mentor (*EV EE System Integration*)
   * **Shankar Subramanian** — Business Mentor (*Governance, Growth & Strategic Advisory*)
 
-### Section 14 — The Fuel: Funding Ask & 5-Year Roadmap (`SECTION 14 — THE FUEL`)
+### Section 14 — The Fuel: Funding Ask & 9-Year Roadmap (`SECTION 14 — THE FUEL`)
 
 * **Heading:** `BACK THE NEW CLASS.`
 * **The Ask Callout:** `Raising ₹7 Cr Pre-Seed · Valuation: TBD (Open to Priced Round or iSAFE)`
-* **Pre-Seed Use of Funds (₹7 Cr — Year 1 Execution):**
+* **Pre-Seed Use of Funds (₹7 Cr — Years 1–2 Execution):**
   * **40% (₹2.80 Cr):** Production-intent MVP (DVT) completion + initial pilot & hard tooling kickoff
   * **30% (₹2.10 Cr):** Core engineering, autonomy stack & pilot team
   * **15% (₹1.05 Cr):** ARAI/GARC L2 + Amendment testing (₹50L), IP & compliance
   * **15% (₹1.05 Cr):** Phase 1 campus pilot operations & working capital buffer
-* **5-Year Funding & Execution Roadmap (Year 1 to Year 5):**
-  * **YEAR 1 — PRE-SEED (NOW):** Ask: **₹7 Cr** | Valuation: **TBD** | Goals: Production-intent MVP (DVT), initial tooling kickoff, ARAI L2 + Amendment testing (₹50L), paid Phase 1 closed-campus pilots (25 km/hr, ₹4.0L).
-  * **YEAR 2 — SEED:** Ask: **₹25 Cr** | Goals: Continued hard tooling & body/canopy moulds, **Assembly-Only Dark Factory** (1,000+ units/yr, 100% contract-manufactured parts), Phase 2 modular B2B fleet launch (60 km/hr) + shadow-mode autonomy.
-  * **YEAR 3 — SERIES A:** Goals: 3× assembly capacity, multi-city Phase 3 B2C launch (`₹3.0L + BaaS`, 120 km/hr), OTA & progressive ADAS rollout, pre-launch 3P service expansion.
-  * **YEAR 4 — SERIES A2:** Goals: 8-city expansion, localized powertrain & battery sourcing optimization, expanded urban autonomy stack.
-  * **YEAR 5 — SERIES B:** Goals: 16-city hub (25,000 units/yr SOM), long-range variant, global GCC/SEA/EU high-speed road-legal homologation.
+* **9-Year Funding & Execution Roadmap (Years 1–2 to Years 7–9):**
+  * **YEARS 1–2 — PRE-SEED (NOW):** Ask: **₹7 Cr** | Valuation: **TBD** | Goals: Production-intent MVP (DVT), initial tooling kickoff, ARAI L2 + Amendment testing (₹50L), paid Phase 1 closed-campus pilots (25 km/hr, ₹4.0L). **1 city (Chennai) + Keeta Qatar pilot.**
+  * **YEARS 3–4 — SEED:** Ask: **₹25 Cr** | Goals: Continued hard tooling & body/canopy moulds, **Assembly-Only Dark Factory** (1,000+ units/yr, 100% contract-manufactured parts), Phase 2 modular B2B fleet launch (60 km/hr) + shadow-mode autonomy. **2 cities + 1 pilot (Keeta).**
+  * **YEARS 5–6 — SERIES A:** Goals: 3× assembly capacity, multi-city Phase 3 B2C launch (`₹3.0L + BaaS`, 120 km/hr), OTA & progressive ADAS rollout, pre-launch 3P service expansion. **4 cities.** Localized powertrain/battery.
+  * **YEARS 7–9 — SERIES B:** Goals: 10-city hub (25,000 units/yr SOM), long-range variant, expanded urban autonomy stack, global GCC/SEA/EU high-speed road-legal homologation.
 * **Keep Interactive Verdict & Footer:** `DID THIS LAND FOR YOU?` (`YES, I'M INTERESTED` / `NOT FOR ME` / `KNOW MORE →` linking to `/detail`), contact info, Supported By logos, and forward-looking disclaimer.
 
 ---
@@ -227,16 +226,16 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
  2. **02 — Prototypes:** Keep **01 Alpha** (frame/geometry/suspension precursor) and **02 Beta** (full working road-tested prototype with automatic landing gear, steer-by-wire, and <25 km/hr campus autonomy stack).
  3. **03 — Technical Specifications (Phased):**
     * **Platform Core:** 800 mm width · 200 kg pod weight · 10 kWh battery · 200 km range · 1.5 hr DC fast charge · Automatic deployable landing gear (zero rider input) · Dual-wheel steer-by-wire (granted patent, redundant dual motor) · Cabin A/C.
-    * **Software-Governed Speed Tiers:** `25 km/hr` (Year 1 Campus) · `60 km/hr` (Year 2 B2B Fleet) · `120 km/hr` (Year 3+ B2C aerodynamic cruise).
+    * **Software-Governed Speed Tiers:** `25 km/hr` (Years 1–2 Campus) · `60 km/hr` (Years 3–4 B2B Fleet) · `120 km/hr` (Years 5+ B2C aerodynamic cruise).
     * **Autonomy:** `<25 km/hr` closed-campus autonomy working today → `60 km/hr` shadow-mode data collection → progressive public-road ADAS/autonomy.
  4. **04 — Business Model Canvas (9 Blocks — Cleaned & Aligned):**
     * **Key Partners:** Tier-1 contract manufacturers, battery cell/pack suppliers, hub motor & electronics suppliers, certified 3P city service partners, BaaS/NBFC financing partners, delivery & campus fleet partners, ARAI, GARC, IIT Madras mentors.
     * **Key Activities:** Vehicle & autonomy R&D, contract-manufacturing QA, final assembly (Assembly Dark Factory), ARAI L2 + Amendment homologation, modular B2B & B2C commercialization.
     * **Key Resources:** Automotive OEM founding team (TVS/Daimler/ZF/EV retail), granted steer-by-wire & docking IP, IIT-M lab access via mentors, proprietary narrow-corridor autonomy dataset.
-    * **Value Proposition:** Car-grade climate protection and safety in an 800 mm two-wheeler footprint; working campus autonomy; 3 bolt-on B2B rear modules; ₹4.0L campus CapEx (Year 1) and ₹3.0L + BaaS B2C (Year 3+).
-    * **Customer Relationships:** Direct institutional & fleet onboarding (Years 1–2), 20-minute LRU swap service SLA via certified 3P partners, organic digital community & pre-trial program (Year 3+).
-    * **Channels:** Direct institutional sales (campuses, IT parks, airports), B2B fleet & delivery partnerships, organic social & earned media (₹0 CAC), digital direct-to-consumer booking (Year 3+).
-    * **Customer Segments:** Closed campuses & resorts (Year 1), high-heat B2B delivery & utility fleets (Year 2), weather-exposed commuters, urban households & tech aspirants (Year 3+).
+    * **Value Proposition:** Car-grade climate protection and safety in an 800 mm two-wheeler footprint; working campus autonomy; 3 bolt-on B2B rear modules; ₹4.0L campus CapEx (Years 1–2) and ₹3.0L + BaaS B2C (Years 5+).
+    * **Customer Relationships:** Direct institutional & fleet onboarding (Years 1–4), 20-minute LRU swap service SLA via certified 3P partners, organic digital community & pre-trial program (Years 5+).
+    * **Channels:** Direct institutional sales (campuses, IT parks, airports), B2B fleet & delivery partnerships, organic social & earned media (₹0 CAC), digital direct-to-consumer booking (Years 5+).
+    * **Customer Segments:** Closed campuses & resorts (Years 1–2), high-heat B2B delivery & utility fleets (Years 3–4), weather-exposed commuters, urban households & tech aspirants (Years 5+).
     * **Cost Structure:** R&D & autonomy engineering, contract-manufactured BOM (`₹2.46L`), ARAI/GARC testing (`₹50L`), tooling & moulds (Seed), assembly-only dark factory CapEx (Seed), 3P service & LRU inventory.
     * **Revenue Sources:** Outright campus & B2B fleet sales, B2C vehicle sales (`₹3.0L + BaaS`), BaaS/energy partnerships, delivery-fleet partnerships, service & LRU maintenance subscriptions, autonomy/ADAS software subscriptions, modular rear units & accessories.
  5. **05 — Revenue Mix (Cleaned — 100%):**
@@ -247,16 +246,16 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
     * Modular Rear Units & Accessories: **6%**
  6. **06 — Unit Economics & Pricing Summary:**
     * **BOM (including 10 kWh battery):** `₹2.46L`
-    * **Phase 1 (Year 1 — Closed Campus):** `₹4.0L` outright CapEx sale (\~38.5% gross margin)
-    * **Phase 2 (Year 2 — Modular B2B Fleet):** Client-configured modular pricing (35–45% target gross margin)
-    * **Phase 3 (Year 3+ — B2C):** `₹3.0L + BaaS` (ex-battery vehicle)
+    * **Phase 1 (Years 1–2 — Closed Campus):** `₹4.0L` outright CapEx sale (\~38.5% gross margin)
+    * **Phase 2 (Years 3–4 — Modular B2B Fleet):** Client-configured modular pricing (35–45% target gross margin)
+    * **Phase 3 (Years 5+ — B2C):** `₹3.0L + BaaS` (ex-battery vehicle)
  7. **07 — Manufacturing & Service Strategy:**
     * **Parts:** 100% contract-manufactured via Tier-1 suppliers.
-    * **Assembly Dark Factory (Funded in Year 2 ₹25 Cr Seed):** Assembly-only facility (1,000+ units/yr capacity) built alongside continued hard tooling and moulds.
+    * **Assembly Dark Factory (Funded in Years 3–4 ₹25 Cr Seed):** Assembly-only facility (1,000+ units/yr capacity) built alongside continued hard tooling and moulds.
     * **Service:** Pre-launch partnerships with certified third-party service providers in every target city (80% standard repairs) + 20-minute swap-out Line-Replaceable Units (LRUs) for proprietary steering, landing-gear, and ECU modules.
  8. **08 — Regulatory & Homologation:**
     * **Category:** `ARAI L2 + Amendment` (active engagement with ARAI/GARC; **₹50L** testing budget).
-    * **Non-Road-Legal Revenue:** Immediate Year 1 closed-campus deployments generate revenue prior to public-road ARAI certification.
+    * **Non-Road-Legal Revenue:** Immediate Years 1–2 closed-campus deployments generate revenue prior to public-road ARAI certification.
  9. **09 — Intellectual Property:**
     * **Granted Patent (9 Claims):** Centre-hub steer-by-wire / crab-walk steering for an enclosed two-wheeler electric pod.
     * **Published Patent (Under Examination):** Modular electro-mechanical docking state machine with fused distance-sensor and camera stack.
@@ -264,13 +263,13 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 
 | Key Risk | Concrete Mitigation |
 | :--- | :--- |
-| **ARAI L2 Amendment Timeline** | Non-road-legal closed-campus deployments generate Year 1 revenue before road certification; ₹50L ARAI/GARC testing budgeted in Pre-Seed. |
+| **ARAI L2 Amendment Timeline** | Non-road-legal closed-campus deployments generate Years 1–2 revenue before road certification; ₹50L ARAI/GARC testing budgeted in Pre-Seed. |
 | **Steer-by-Wire & Stability Safety** | Automatic deployable landing gear (zero rider input), dual-motor steering redundancy, isolated 12V backup power rail, and mechanical fail-safe drop on power loss. |
-| **Hardware CapEx & Tooling Burn** | 100% contract-manufactured parts; Year 1 Pre-Seed funds MVP + initial tooling only; full hard moulds and assembly-only Dark Factory deferred to Year 2 ₹25 Cr Seed. |
+| **Hardware CapEx & Tooling Burn** | 100% contract-manufactured parts; the Years 1–2 Pre-Seed funds MVP + initial tooling only; full hard moulds and assembly-only Dark Factory deferred to Years 3–4 ₹25 Cr Seed. |
 | **City-Level Service Readiness** | Certified third-party service partners onboarded per city prior to launch for 80% standard wear-and-tear + 20-minute LRU swap modules for proprietary tech. |
 
 11. **11 — Use of Funds & Cap Table:**
-    * **Use of Funds (`₹7 Cr` Pre-Seed — Year 1 · Valuation TBD):** 40% MVP (DVT) & initial tooling (`₹2.80 Cr`) · 30% Core engineering & autonomy team (`₹2.10 Cr`) · 15% ARAI/GARC testing (₹50L) & IP (`₹1.05 Cr`) · 15% Campus pilot ops & buffer (`₹1.05 Cr`).
+    * **Use of Funds (`₹7 Cr` Pre-Seed — Years 1–2 · Valuation TBD):** 40% MVP (DVT) & initial tooling (`₹2.80 Cr`) · 30% Core engineering & autonomy team (`₹2.10 Cr`) · 15% ARAI/GARC testing (₹50L) & IP (`₹1.05 Cr`) · 15% Campus pilot ops & buffer (`₹1.05 Cr`).
     * **Cap Table:** Keep existing cap table breakdown (`Founders 87%`: Raguram SK 39%, Muthuram B 24%, Nishanthraj GV 24%; `Incubator & Angels 13%`: Arihant 6%, AIC Anna Incubator 3%, Poornima 3%, Ambili Arun Kumar 1%).
 
 ---
@@ -278,11 +277,11 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 ## Verification Checklist for Claude Code Before Finishing
 
 * \[ \] Hero video / existing visual assets preserved intact.
-* \[ \] All roadmap/phase timelines use **Year 1–Year 5** (no `FY2026–FY2030` or `2027/2028` phase dates).
+* \[ \] All roadmap/phase timelines use the round year ranges **Years 1–2 / 3–4 / 5–6 / 7–9** (no `FY2026–FY2030` or `2027/2028` phase dates).
 * \[ \] Section 02 Problem Statement ("The 800 mm Paradox") added right after Hero.
-* \[ \] Section 11 restores Market Size (TAM/SAM/SOM + global expansion) and Target Customers (3 donut charts + Years 1–2 B2B callout).
+* \[ \] Section 11 restores Market Size (TAM/SAM/SOM + global expansion) and Target Customers (3 donut charts + Years 1–4 B2B callout).
 * \[ \] Existing online comment screenshots (Block 09B) and all 10 clickable media article links (Block 09C) preserved intact and reframed as Zero-CAC Organic Pull & Earned Media.
-* \[ \] Section 14 ("The Fuel") includes the ₹7 Cr Pre-Seed Ask (Valuation TBD) and full Year 1–Year 5 funding roadmap.
+* \[ \] Section 14 ("The Fuel") includes the ₹7 Cr Pre-Seed Ask (Valuation TBD) and full Years 1–2 to Years 7–9 funding roadmap.
 * \[ \] `/detail` restores cleaned 9-block Business Model Canvas + Revenue Mix (without toys/apparel, TV placements, or flash sales), with no itemized BOM table, no 36-month cash-burn table, and no `$10,000M` log-scale valuation chart.
 * \[ \] Zero stale references to `₹1.2L`, `52%`, `₹75 Cr`, `Toys & apparel`, `Headcount & Salaries Only`, `PO RECEIVED`, or `120,000 units` anywhere in the repo.
 * \[ \] Desktop and mobile layouts verified with zero overflow or broken links between `/` and `/detail`.

@@ -7,12 +7,12 @@ import { fundingAsk, roadmap, sectionCopy } from "@/data/jedlikData";
  * Section 14: The Fuel.
  *
  * Two screens. The first is the ask and exactly what it buys; the second
- * is the five-year funding and execution roadmap.
+ * is the nine-year funding and execution roadmap.
  *
- * The roadmap is a staircase, not a list. Each year's step sits a little
+ * The roadmap is a staircase, not a list. Each round's step sits a little
  * higher than the one before it, so the shape of the plan is visible
- * before a word of it is read. Under the year and the round, three tags
- * carry what that step actually is.
+ * before a word of it is read. Under the year range and the round, the
+ * tags carry what that step actually is.
  */
 export default function RoadmapScrolly() {
 
@@ -44,7 +44,7 @@ export default function RoadmapScrolly() {
 
           {/* Pre-Seed use of funds */}
           <h3 className="mt-4 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-            Pre-Seed use of funds · ₹7 Cr, Year 1 execution
+            Pre-Seed use of funds · ₹7 Cr, Years 1–2 execution
           </h3>
 
           <ul className="mt-2 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2">
@@ -80,7 +80,7 @@ export default function RoadmapScrolly() {
         </div>
       </section>
 
-      {/* ---------------- The five-year roadmap ---------------- */}
+      {/* ---------------- The nine-year roadmap ---------------- */}
       <section className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
         <div className="mx-auto max-w-deck">
           <p className="eyebrow">
@@ -92,13 +92,13 @@ export default function RoadmapScrolly() {
           </h2>
 
           {/* The staircase itself. It sits in a row of its own, above the
-              cards, so the five steps can rise without pushing the five
+              cards, so the four rounds can rise without pushing the four
               sets of copy out of line with each other. The steps are
               filled from a common baseline, so the profile of the plan
               reads as one shape. */}
           <div
             aria-hidden="true"
-            className="mt-4 hidden grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-5 lg:grid"
+            className="mt-4 hidden grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4 lg:grid"
           >
             {roadmap.map((m, i) => (
               <span key={`${m.year}-riser`} className="deck-step flex items-end">
@@ -112,8 +112,8 @@ export default function RoadmapScrolly() {
             ))}
           </div>
 
-          {/* The five steps, side by side. */}
-          <ol className="mt-px grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
+          {/* The four rounds, side by side. */}
+          <ol className="mt-px grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {roadmap.map((m, i) => (
               <motion.li
                 key={`${m.year}-${m.label}`}

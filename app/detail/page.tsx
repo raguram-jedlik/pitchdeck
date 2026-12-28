@@ -639,7 +639,7 @@ export default function DetailPage() {
                     </span>{" "}
                     The split covers the production-intent MVP and initial tooling,
                     the engineering and autonomy team, the ARAI/GARC testing and IP
-                    budget, and the Year 1 campus pilot operations and buffer.
+                    budget, and the Years 1–2 campus pilot operations and buffer.
                   </p>
                 </div>
 

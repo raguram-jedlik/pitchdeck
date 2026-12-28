@@ -79,7 +79,7 @@ export default function Personas() {
           {sectionCopy.customers.headline}
         </h2>
 
-        {/* The Years 1–2 wedge: the buyers who come first. */}
+        {/* The Years 1–4 wedge: the buyers who come first. */}
         <div className="mt-3 border-l-2 border-red bg-paper-2/70 px-4 py-2">
           <h3 className="font-display text-[14px] font-semibold uppercase tracking-[0.16em] text-ink md:text-[15px]">
             {institutionalWedge.title}
@@ -101,7 +101,7 @@ export default function Personas() {
         </div>
 
         <h3 className="mt-3 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-          Year 3+ · B2C Segments
+          Years 5+ · B2C Segments
         </h3>
 
         {/* Three segments, each a donut and three chips. */}

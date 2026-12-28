@@ -9,10 +9,10 @@
 // Two rules the KB enforces, carried into this file:
 //   1. Currency: every figure here is ₹, stated with its unit.
 //   2. Scope: figures carry their scope so they are never read as the
-//      same number (BOM vs. sale price, Year 1 vs. Year 2 capex).
+//      same number (BOM vs. sale price, Years 1–2 vs. Years 3–4 capex).
 //
 // The timeline is counted in years from the start of the plan: Year 1 to
-// Year 5: never as calendar or fiscal years.
+// Year 9: never as calendar or fiscal years.
 // ---------------------------------------------------------------------------
 
 // ---------- Section 01: Snapshot ----------
@@ -66,17 +66,17 @@ export const platformCore = [
 export const speedTiers = [
   {
     tier: "25 km/hr",
-    label: "Year 1, Campus",
+    label: "Years 1–2, Campus",
     body: "Closed campuses, universities, IT parks, airports and resorts. Non-road-legal premises.",
   },
   {
     tier: "60 km/hr",
-    label: "Year 2, B2B Fleet",
+    label: "Years 3–4, B2B Fleet",
     body: "Modular delivery, patrol and utility fleets, with the autonomy stack in shadow mode.",
   },
   {
     tier: "120 km/hr",
-    label: "Year 3+, B2C",
+    label: "Years 5+, B2C",
     body: "Aerodynamic highway cruise for urban B2C commuters, ₹3.0L + BaaS.",
   },
 ];
@@ -88,7 +88,7 @@ export const autonomyLadder = [
   {
     stage: "Today",
     title: "<25 km/hr closed-campus autonomy",
-    body: "Working on the Beta prototype and on paid Year 1 campus pods.",
+    body: "Working on the Beta prototype and on paid Years 1–2 campus pods.",
   },
   {
     stage: "Next",
@@ -143,15 +143,15 @@ export const canvasBlocks = [
       "Car-grade climate protection and safety in an 800 mm two-wheeler footprint",
       "Working campus autonomy",
       "3 bolt-on B2B rear modules",
-      "₹4.0L campus CapEx (Year 1) and ₹3.0L + BaaS B2C (Year 3+)",
+      "₹4.0L campus CapEx (Years 1–2) and ₹3.0L + BaaS B2C (Years 5+)",
     ],
   },
   {
     title: "Customer relationships",
     items: [
-      "Direct institutional and fleet onboarding (Years 1–2)",
+      "Direct institutional and fleet onboarding (Years 1–4)",
       "20-minute LRU swap service SLA via certified 3P partners",
-      "Organic digital community and pre-trial programme (Year 3+)",
+      "Organic digital community and pre-trial programme (Years 5+)",
     ],
   },
   {
@@ -160,15 +160,15 @@ export const canvasBlocks = [
       "Direct institutional sales: campuses, IT parks, airports",
       "B2B fleet and delivery partnerships",
       "Organic social and earned media, ₹0 CAC",
-      "Digital direct-to-consumer booking (Year 3+)",
+      "Digital direct-to-consumer booking (Years 5+)",
     ],
   },
   {
     title: "Customer segments",
     items: [
-      "Closed campuses and resorts (Year 1)",
-      "High-heat B2B delivery and utility fleets (Year 2)",
-      "Weather-exposed commuters, urban households and tech aspirants (Year 3+)",
+      "Closed campuses and resorts (Years 1–2)",
+      "High-heat B2B delivery and utility fleets (Years 3–4)",
+      "Weather-exposed commuters, urban households and tech aspirants (Years 5+)",
     ],
   },
   {
@@ -218,25 +218,25 @@ export const unitEconomics = {
   bomNote: "The number every price in this deck is built on.",
   phases: [
     {
-      phase: "Phase 1, Year 1: Closed Campus",
+      phase: "Phase 1, Years 1–2: Closed Campus",
       price: "₹4.0L",
       model: "Outright CapEx sale, battery included",
       margin: "38.5% gross margin",
     },
     {
-      phase: "Phase 2, Year 2: Modular B2B Fleet",
+      phase: "Phase 2, Years 3–4: Modular B2B Fleet",
       price: "Client-configured modular pricing",
       model: "Rear module priced to the deployment",
       margin: "35–45% target gross margin",
     },
     {
-      phase: "Phase 3, Year 3+: B2C",
+      phase: "Phase 3, Years 5+: B2C",
       price: "₹3.0L + BaaS",
       model: "Ex-battery vehicle, battery sold as a service",
       margin: "43–46% hardware gross margin, plus recurring BaaS revenue",
     },
   ],
-  note: "The Year 1 sale is a CapEx sale to institutions on closed premises: a ₹2.46L battery-included BOM sold at ₹4.0L leaves ₹1.54L of gross profit per unit. The Year 3 B2C vehicle is quoted ex-battery, because the battery is the recurring line, it is sold as a service and it is what keeps the customer in the fleet.",
+  note: "The Years 1–2 sale is a CapEx sale to institutions on closed premises: a ₹2.46L battery-included BOM sold at ₹4.0L leaves ₹1.54L of gross profit per unit. The Years 5+ B2C vehicle is quoted ex-battery, because the battery is the recurring line, it is sold as a service and it is what keeps the customer in the fleet.",
 };
 
 // ---------- Section 07: Manufacturing & service ----------
@@ -247,7 +247,7 @@ export const manufacturing = {
     body: "100% contract-manufactured via Tier-1 suppliers in Chennai, Hosur and Pune. Every component is bought, not made in house.",
   },
   factory: {
-    title: "Assembly Dark Factory (funded in the Year 2 ₹25 Cr Seed)",
+    title: "Assembly Dark Factory (funded in the Years 3–4 ₹25 Cr Seed)",
     body: "An assembly-only facility with 1,000+ units/yr capacity, built alongside continued hard tooling and moulds. No stamping, no paint shop, no fixed plant on our balance sheet before the Seed.",
   },
   service: {
@@ -271,12 +271,12 @@ export const regulatory = {
   body: "Active engagement with ARAI and GARC, with a ₹50L testing budget allocated in the Pre-Seed round.",
   items: [
     {
-      title: "Non-road-legal revenue, Year 1",
+      title: "Non-road-legal revenue, Years 1–2",
       body: "Immediate closed-campus deployments generate revenue prior to public-road ARAI certification.",
     },
     {
       title: "Road-legal track",
-      body: "Initial technical submission in 30–60 days; the full L2 amendment targeted over 9–15 months, ahead of the Year 2/3 public-road rollout.",
+      body: "Initial technical submission in 30–60 days; the full L2 amendment targeted over 9–15 months, ahead of the Years 3–4 public-road rollout.",
     },
     {
       title: "Subsidies",
@@ -313,7 +313,7 @@ export const riskRegister: RiskRow[] = [
   {
     risk: "ARAI L2 Amendment timeline",
     mitigation:
-      "Non-road-legal closed-campus deployments generate Year 1 revenue before road certification; ₹50L of ARAI/GARC testing is budgeted in the Pre-Seed round.",
+      "Non-road-legal closed-campus deployments generate Years 1–2 revenue before road certification; ₹50L of ARAI/GARC testing is budgeted in the Pre-Seed round.",
   },
   {
     risk: "Steer-by-wire & stability safety",
@@ -323,7 +323,7 @@ export const riskRegister: RiskRow[] = [
   {
     risk: "Hardware CapEx & tooling burn",
     mitigation:
-      "100% contract-manufactured parts; Year 1 Pre-Seed funds the MVP and initial tooling only, and full hard moulds and the assembly-only Dark Factory are deferred to the Year 2 ₹25 Cr Seed.",
+      "100% contract-manufactured parts; the Years 1–2 Pre-Seed funds the MVP and initial tooling only, and full hard moulds and the assembly-only Dark Factory are deferred to the Years 3–4 ₹25 Cr Seed.",
   },
   {
     risk: "City-level service readiness",
@@ -366,7 +366,7 @@ export const fundUse: FundUse[] = [
 export const roundSummary = {
   ask: "₹7 Cr",
   valuation: "Valuation: TBD, open to a priced round or iSAFE",
-  window: "Pre-Seed, Year 1 execution",
+  window: "Pre-Seed, Years 1–2 execution",
 };
 
 export interface Holder {

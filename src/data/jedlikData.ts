@@ -99,12 +99,12 @@ export const tractionSignals: TractionSignal[] = [
   {
     party: "Anna University",
     status: "Commercial pilot intent",
-    unlocks: "Year 1 closed-campus shuttle",
+    unlocks: "Years 1–2 closed-campus shuttle",
   },
   {
     party: "Keeta Qatar (Meituan)",
     status: "Commercial pilot intent",
-    unlocks: "High-heat last-mile delivery",
+    unlocks: "Pre-Seed pilot · high-heat last-mile delivery",
   },
 ];
 
@@ -306,43 +306,60 @@ export const mentors: TeamMember[] = [
 
 // ---------- Section 5: Roadmap ----------
 // Years are counted from the start of the plan, never as calendar or fiscal
-// years: Year 1 is now, Year 5 is the 25,000-unit / 16-city horizon.
+// years: Years 1–2 are now, Years 7–9 are the 25,000-unit / 10-city horizon.
+//
+// The rounds are not one year each. Each round spans the years it needs:
+// Pre-Seed carries the campus business, Seed carries the fleet business,
+// Series A carries mass B2C, and Series B carries the geographic expansion.
 export interface Milestone {
   year: string;
   label: string;
-  /** Three crisp tags per step. */
+  /** Three to five crisp tags per step. */
   tags: string[];
   isNow?: boolean;
 }
 
 export const roadmap: Milestone[] = [
   {
-    year: "Year 1",
+    year: "Years 1–2",
     label: "Pre-Seed",
-    tags: ["₹7 Cr", "DVT + ARAI (₹50L)", "Paid ₹4.0L campus pilots"],
+    tags: [
+      "₹7 Cr",
+      "DVT + ARAI (₹50L)",
+      "Paid ₹4.0L campus pilots",
+      "1 city · Chennai",
+      "Keeta Qatar pilot",
+    ],
     isNow: true,
   },
   {
-    year: "Year 2",
+    year: "Years 3–4",
     label: "Seed",
-    tags: ["₹25 Cr", "1,000+/yr Dark Factory", "Ph 2 B2B (60 km/hr) + shadow mode"],
+    tags: [
+      "₹25 Cr",
+      "1,000+/yr Dark Factory",
+      "Ph 2 B2B (60 km/hr) + shadow mode",
+      "2 cities + 1 pilot (Keeta)",
+    ],
   },
   {
-    year: "Year 3",
+    year: "Years 5–6",
     label: "Series A",
-    tags: ["3× capacity", "Multi-city B2C (₹3.0L + BaaS)", "OTA ADAS + 3P service"],
+    tags: [
+      "3× capacity",
+      "Multi-city B2C (₹3.0L + BaaS)",
+      "OTA ADAS + 3P service",
+      "4 cities",
+      "Localized powertrain/battery",
+    ],
   },
   {
-    year: "Year 4",
-    label: "Series A2",
-    tags: ["8 cities", "Localized powertrain/battery", "Expanded urban autonomy"],
-  },
-  {
-    year: "Year 5",
+    year: "Years 7–9",
     label: "Series B",
     tags: [
-      "16 cities · 25K units/yr",
+      "10 cities · 25K units/yr",
       "Long-range variant",
+      "Expanded urban autonomy",
       "GCC / SEA / EU homologation",
     ],
   },
@@ -568,7 +585,7 @@ export interface WedgePhase {
 
 export const wedgePhases: WedgePhase[] = [
   {
-    phase: "Phase 1 · Year 1",
+    phase: "Phase 1 · Years 1–2",
     title: "Closed Campuses",
     detail: "Universities, IT Parks, Airports, Resorts",
     image: pitchVisuals.phase1Campus,
@@ -581,7 +598,7 @@ export const wedgePhases: WedgePhase[] = [
     ],
   },
   {
-    phase: "Phase 2 · Year 2",
+    phase: "Phase 2 · Years 3–4",
     title: "Modular B2B Fleets",
     detail: "High-Heat Delivery, Patrol, Utility",
     image: pitchVisuals.phase2B2B,
@@ -594,7 +611,7 @@ export const wedgePhases: WedgePhase[] = [
     ],
   },
   {
-    phase: "Phase 3 · Year 3+",
+    phase: "Phase 3 · Years 5–6",
     title: "Urban B2C Commuters",
     detail: "Mass two-wheeler commuters",
     image: pitchVisuals.phase3B2C,
@@ -716,7 +733,7 @@ export const economicsColumns: OpsColumn[] = [
   {
     title: "Dual-Track Homologation",
     items: [
-      { stat: "Year 1", text: "Zero CMVR on closed campuses" },
+      { stat: "Years 1–2", text: "Zero CMVR on closed campuses" },
       { stat: "₹50L", text: "ARAI / GARC L2 + Amendment budget" },
       { stat: "30–60d", text: "Filing, then 9–15 mo approval" },
     ],
@@ -733,7 +750,7 @@ export const economicsColumns: OpsColumn[] = [
     title: "Asset-Light Ops",
     items: [
       { stat: "100%", text: "Contract-mfg parts (Chennai / Hosur / Pune)" },
-      { stat: "1,000+/yr", text: "Assembly-Only Dark Factory (Yr 2 Seed)" },
+      { stat: "1,000+/yr", text: "Assembly-Only Dark Factory (Yr 3–4 Seed)" },
       { stat: "20-min", text: "LRU swaps + pre-launch 3P service" },
     ],
   },
@@ -776,7 +793,7 @@ export const marketMetrics: MarketMetric[] = [
     numericValue: 75,
     prefix: "$",
     suffix: "M/yr",
-    description: "25,000 units/yr by Yr 5 · 3 cities (1.7% EV 2W)",
+    description: "25,000 units/yr by Yr 9 · 10 cities (1.7% EV 2W)",
   },
 ];
 
@@ -872,10 +889,10 @@ export const personas: Persona[] = [
 ];
 
 /**
- * The Years 1–2 wedge, who buys first, before the mass B2C market opens.
+ * The Years 1–4 wedge, who buys first, before the mass B2C market opens.
  */
 export const institutionalWedge = {
-  title: "Years 1–2 · Institutional Wedge",
+  title: "Years 1–4 · Institutional Wedge",
   body:
     "First revenue comes from closed campuses and high-heat delivery fleets, at zero consumer CAC.",
   segments: [
@@ -1197,7 +1214,7 @@ export const sectionCopy = {
   },
   customers: {
     eyebrow: "Section 12 · The Market · target customers",
-    headline: "YEARS 1–2: INSTITUTIONAL WEDGE. YEAR 3+: MASS B2C.",
+    headline: "YEARS 1–4: INSTITUTIONAL WEDGE. YEARS 5+: MASS B2C.",
   },
   economics: {
     eyebrow: "Section 13 · Economics & Ops",
@@ -1213,6 +1230,6 @@ export const sectionCopy = {
     eyebrow: "Section 15 · The Fuel",
     headline: "BACK THE NEW CLASS.",
     sub: "Raising ₹7 Cr Pre-Seed to take the production-intent MVP through testing and approval.",
-    roadmap: "Five-year funding & execution roadmap",
+    roadmap: "Nine-year funding & execution roadmap",
   },
 } as const;

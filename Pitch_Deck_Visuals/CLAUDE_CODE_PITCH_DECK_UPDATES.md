@@ -71,17 +71,17 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 - **Headline:** `ONE 800 MM CHASSIS. THREE REVENUE ENGINES.`
 - **Subtitle (optional 1-liner):** `Same rolling chassis & steer-by-wire platform — software-governed across three speed tiers.`
 - **Layout:** Replace the 5-column text table with a **3-column visual strip** (`grid-cols-3`):
-  1. **Phase 1 · Year 1** — Image: `slide-04-phase1-campus-pod.png`
+  1. **Phase 1 · Years 1–2** — Image: `slide-04-phase1-campus-pod.png`
      - `Closed Campuses` (Universities, IT Parks, Airports, Resorts)
      - `25 km/hr governed`
      - `₹4.0L outright CapEx (battery incl.)`
      - `Zero CMVR wait`
-  2. **Phase 2 · Year 2** — Image: `slide-04-phase2-b2b-fleet.png`
+  2. **Phase 2 · Years 3–4** — Image: `slide-04-phase2-b2b-fleet.png`
      - `Modular B2B Fleets` (High-Heat Delivery, Patrol, Utility)
      - `60 km/hr governed`
      - `Modular client pricing (35–45% target GM)`
      - `ARAI L2 + Amendment`
-  3. **Phase 3 · Year 3+** — Image: `slide-04-phase3-b2c-highway.png`
+  3. **Phase 3 · Years 5–6** — Image: `slide-04-phase3-b2c-highway.png`
      - `Urban B2C Commuters`
      - `120 km/hr governed`
      - `₹3.0L + BaaS (ex-battery vehicle)`
@@ -113,9 +113,9 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 - **Layout:**
   - **Top Hero Visual (50% height):** `slide-07-campus-autonomy-hud.png` (wide rounded banner with subtle dark edge).
   - **Bottom 3-Step Horizontal Flow (`01 → 02 → 03`):**
-    1. **`01 · Year 1` Live Campus (`<25 km/hr`)** — `Paid ₹4.0L pods log Indian pedestrians, rain, glare & speed breakers.`
-    2. **`02 · Year 2` Fleet Shadow Mode (`60 km/hr`)** — `Human B2B riders log city km silently at zero fleet cost.`
-    3. **`03 · Year 3+` Urban Autonomy (B2C)** — `Graduated ADAS trained on narrow 2W-corridor data.`
+    1. **`01 · Years 1–2` Live Campus (`<25 km/hr`)** — `Paid ₹4.0L pods log Indian pedestrians, rain, glare & speed breakers.`
+    2. **`02 · Years 3–4` Fleet Shadow Mode (`60 km/hr`)** — `Human B2B riders log city km silently at zero fleet cost.`
+    3. **`03 · Years 5+` Urban Autonomy (B2C)** — `Graduated ADAS trained on narrow 2W-corridor data.`
 
 ### Slide 8 — The Map (Competitive Post-Mortem)
 - **Headline:** `WHY SEVEN ATTEMPTS STALLED — AND WHAT WE CHANGED.`
@@ -135,7 +135,7 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 - **Headline:** `INSTITUTIONAL PULL — BEFORE LAUNCH.`
 - **Copy Tighten:**
   - Top banner: **`60+`** — `Organic pre-trial & pre-booking registrations`
-  - Left card: **`Anna University`** — `Commercial Pilot Intent · Year 1 Closed-Campus Shuttle`
+  - Left card: **`Anna University`** — `Commercial Pilot Intent · Years 1–2 Closed-Campus Shuttle`
   - Right card: **`Keeta Qatar (Meituan)`** — `Commercial Pilot Intent · High-Heat Last-Mile Delivery`
 
 ### Slides 11 & 12 — Organic Demand & Press *(KEEP REAL SCREENSHOTS)*
@@ -160,11 +160,11 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 - **Market Sizing (Old Slide 15):** Keep animated counters, shorten descriptions to 1 line:
   - `TAM $21B/yr` — `21.7M 2Ws/yr @ ~$965 ASP (Kearney FY25)`
   - `SAM $1.8B/yr` — `1.47M EV 2Ws/yr @ 6.6% share (Vahan FY25-26)`
-  - `SOM $75M/yr` — `25,000 units/yr by Yr 5 · 3 cities (1.7% EV 2W)`
+  - `SOM $75M/yr` — `25,000 units/yr by Yr 9 · 10 cities (1.7% EV 2W)`
 - **Where We Go Next (Old Slide 16):** Keep the 6 markets (`Vietnam 740K/yr`, `Indonesia 87K/yr`, `EU-5 65K/yr`, `Thailand 24K/yr`, `Brazil 8.9K/yr`, `USA 8.3K/yr`), GCC high-heat callout, and IEA 2025 source; optionally render over a minimalist inline SVG world map with crimson pins.
 
 ### Slide 16 (Old 17) — Target Customers
-- **Headline:** `YEARS 1–2: INSTITUTIONAL WEDGE. YEAR 3+: MASS B2C.`
+- **Headline:** `YEARS 1–4: INSTITUTIONAL WEDGE. YEARS 5+: MASS B2C.`
 - **Top Wedge Bar:** `First revenue comes from closed campuses and high-heat delivery fleets — zero consumer CAC.`
 - **3 Compact B2C Cards (keep donut rings, trim demographic walls to 3 chips each):**
   1. `60% · WEATHER-EXPOSED COMMUTER` — Chips: `45°C Heat & Monsoon` · `Tier-1 Metros` · `LTV $3.5K–$4.5K`
@@ -175,7 +175,7 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 - **Headline:** `DE-RISKED HOMOLOGATION. ASSET-LIGHT SCALE.`
 - **Replace 12 bullet paragraphs with 3 Scannable KPI Pillars:**
   1. **DUAL-TRACK HOMOLOGATION:**
-     - `Year 1: Zero CMVR` (closed campuses)
+     - `Years 1–2: Zero CMVR` (closed campuses)
      - `₹50L` ARAI / GARC L2 + Amendment budget
      - `30–60d` filing → `9–15 mo` approval
   2. **UNIT ECONOMICS (`₹2.46L` FULL BOM):**
@@ -205,13 +205,12 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
   - `15% · ₹1.05 Cr` — `ARAI / GARC L2 testing (₹50L) & IP`
   - `15% · ₹1.05 Cr` — `Phase 1 campus pilots & buffer`
 
-### Slide 20 (Old 21) — Five-Year Roadmap
-- **Layout:** Convert two-column text list into a **horizontal 5-step milestone staircase** (`Year 1` → `Year 5`) with 3 crisp tags per step:
-  - **Yr 1 · PRE-SEED (NOW):** `₹7 Cr` · `DVT + ARAI (₹50L)` · `Paid ₹4.0L campus pilots`
-  - **Yr 2 · SEED:** `₹25 Cr` · `1,000+/yr Dark Factory` · `Ph 2 B2B (60 km/hr) + shadow mode`
-  - **Yr 3 · SERIES A:** `3× capacity` · `Multi-city B2C (₹3.0L + BaaS)` · `OTA ADAS + 3P service`
-  - **Yr 4 · SERIES A2:** `8 cities` · `Localized powertrain/battery` · `Expanded urban autonomy`
-  - **Yr 5 · SERIES B:** `16 cities · 25K units/yr` · `Long-range variant` · `GCC / SEA / EU homologation`
+### Slide 20 (Old 21) — Nine-Year Roadmap
+- **Layout:** Convert two-column text list into a **horizontal 4-step milestone staircase** (one step per funding round) with 3–5 crisp tags per step:
+  - **Yrs 1–2 · PRE-SEED (NOW):** `₹7 Cr` · `DVT + ARAI (₹50L)` · `Paid ₹4.0L campus pilots` · `1 city · Chennai` · `Keeta Qatar pilot`
+  - **Yrs 3–4 · SEED:** `₹25 Cr` · `1,000+/yr Dark Factory` · `Ph 2 B2B (60 km/hr) + shadow mode` · `2 cities + 1 pilot (Keeta)`
+  - **Yrs 5–6 · SERIES A:** `3× capacity` · `Multi-city B2C (₹3.0L + BaaS)` · `OTA ADAS + 3P service` · `4 cities` · `Localized powertrain/battery`
+  - **Yrs 7–9 · SERIES B:** `10 cities · 25K units/yr` · `Long-range variant` · `Expanded urban autonomy` · `GCC / SEA / EU homologation`
 
 ### Slides 21 & 22 (Old 22 & 23) — Verdict CTA & Footer *(KEEP AS-IS)*
 - Leave interactive feedback buttons (`YES, I'M INTERESTED`, `NOT FOR ME`, `KNOW MORE →`) and black footer (`www.jedlik.in`, contact table, 5 incubator logos) untouched.
