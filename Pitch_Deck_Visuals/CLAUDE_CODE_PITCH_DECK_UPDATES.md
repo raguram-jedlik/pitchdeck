@@ -129,7 +129,7 @@ Refactor the interactive web pitch deck at `pitch.jedlik.in` to be **visual-firs
 
 ### Slide 9 — Building the e-POD *(KEEP REAL PHOTOS)*
 - **Headline:** `NOT A RENDER. ALREADY IN STEEL.`
-- **Change:** Remove the 25-word subtitle. Keep the 3 badge pills (`TRL 5 PROTOTYPE` · `2 PROTOTYPES BUILT (ALPHA & BETA)` · `1 PATENT GRANTED, 1 PUBLISHED`) and increase the height of the real workshop photo marquee to ~65–70% of the viewport.
+- **Change:** Remove the 25-word subtitle. Keep the 3 badge pills (`TRL 7 PROTOTYPE` · `2 PROTOTYPES BUILT (ALPHA & BETA)` · `1 PATENT GRANTED, 1 PUBLISHED`) and increase the height of the real workshop photo marquee to ~65–70% of the viewport.
 
 ### Slide 10 — Traction & Validation
 - **Headline:** `INSTITUTIONAL PULL — BEFORE LAUNCH.`

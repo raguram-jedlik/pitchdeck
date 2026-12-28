@@ -18,7 +18,7 @@
 // ---------- Section 01: Snapshot ----------
 
 export const snapshot = [
-  { label: "Stage", value: "TRL 5, Alpha & Beta prototypes built and tested" },
+  { label: "Stage", value: "TRL 7, Alpha & Beta prototypes built and tested" },
   { label: "Prototypes built", value: "Two, Alpha and Beta" },
   { label: "Granted IP", value: "1 patent granted (9 claims), 1 published" },
   { label: "Runway", value: "6 months current runway" },

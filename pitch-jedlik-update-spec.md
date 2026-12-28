@@ -104,7 +104,7 @@ You are updating the live interactive web pitch deck for **Jedlik Motors Private
 * **Heading:** `NOT A RENDER. ALREADY IN STEEL.`
 * **Subheading:** `Two physical prototypes (Alpha and Beta) built and tested in our own workshop — from 3D-printed scale models to welded tubular steel chassis and body fabrication.`
 * **Visual:** Keep existing workshop build photo strip.
-* **Proof Chips:** `TRL 5 PROTOTYPE` · `2 PROTOTYPES BUILT (ALPHA & BETA)` · `1 PATENT GRANTED, 1 PUBLISHED`
+* **Proof Chips:** `TRL 7 PROTOTYPE` · `2 PROTOTYPES BUILT (ALPHA & BETA)` · `1 PATENT GRANTED, 1 PUBLISHED`
 
 ### Section 09 — Institutional Pull, Zero-CAC Validation & Earned Media (`SECTION 09 — TRACTION & VALIDATION`)
 
@@ -223,7 +223,7 @@ Structure this section into **three clean sub-blocks** (keeping all existing com
 
 ### Keep & Update in `/detail`
 
- 1. **01 — Snapshot:** Stage: **TRL 5** (Alpha & Beta prototypes built and tested); **1 patent granted (9 claims), 1 published**; **6 months current runway**; Dual-track commercial & regulatory roadmap.
+ 1. **01 — Snapshot:** Stage: **TRL 7** (Alpha & Beta prototypes built and tested); **1 patent granted (9 claims), 1 published**; **6 months current runway**; Dual-track commercial & regulatory roadmap.
  2. **02 — Prototypes:** Keep **01 Alpha** (frame/geometry/suspension precursor) and **02 Beta** (full working road-tested prototype with automatic landing gear, steer-by-wire, and <25 km/hr campus autonomy stack).
  3. **03 — Technical Specifications (Phased):**
     * **Platform Core:** 800 mm width · 200 kg pod weight · 10 kWh battery · 200 km range · 1.5 hr DC fast charge · Automatic deployable landing gear (zero rider input) · Dual-wheel steer-by-wire (granted patent, redundant dual motor) · Cabin A/C.

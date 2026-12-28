@@ -918,7 +918,7 @@ export const supporters: { name: string; src: string; alt: string }[] = [
  * actually produced, stated once.
  */
 export const buildProofChips = [
-  "TRL 5 Prototype",
+  "TRL 7 Prototype",
   "2 Prototypes built (Alpha & Beta)",
   "Patented: Crab-Walk (granted) · Dual-Unit Docking (published)",
 ];
