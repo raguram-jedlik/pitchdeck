@@ -394,6 +394,95 @@ export const fundingAsk = {
   ],
 };
 
+// ---------- The Bridge Round ----------
+//
+// The standalone bridge deck (/bridge) raises a ₹1 Cr, six-month bridge at a
+// ₹25 Cr valuation. It sits ahead of the Pre-Seed on the nine-year roadmap:
+// the bridge buys the runway that expands the team and keeps R&D moving
+// toward the MVP, and the Pre-Seed then carries the campus business.
+export const bridgeFundingAsk = {
+  callout:
+    "Raising ₹1 Cr Bridge · 6-Month Runway · Valuation: ₹25 Cr (Open to iSAFE / Convertible Note)",
+  useOfFundsHeading: "Bridge use of funds · ₹1 Cr, 6-month execution",
+  buckets: [
+    {
+      percent: 80,
+      amount: "₹80L",
+      label: "HR — Core team & engineering expansion",
+    },
+    {
+      percent: 10,
+      amount: "₹10L",
+      label: "Admin — Operations, legal & workspace",
+    },
+    {
+      percent: 10,
+      amount: "₹10L",
+      label: "R&D — Ongoing prototyping, electronics & autonomy",
+    },
+  ],
+};
+
+/**
+ * The nine-year roadmap as the bridge deck tells it: the bridge is the
+ * current step, ahead of the Pre-Seed, and everything after it is unchanged.
+ */
+export const bridgeRoadmap: Milestone[] = [
+  {
+    year: "Months 0–6",
+    label: "Bridge",
+    tags: [
+      "₹1 Cr · ₹25 Cr valuation",
+      "Team expansion (80%)",
+      "R&D for MVP",
+      "6-month runway",
+    ],
+    isNow: true,
+  },
+  {
+    year: "Years 1–2",
+    label: "Pre-Seed",
+    tags: [
+      "₹7 Cr",
+      "DVT + ARAI (₹50L)",
+      "Paid ₹4.0L campus pilots",
+      "1 city · Chennai",
+      "Keeta Qatar pilot",
+    ],
+  },
+  {
+    year: "Years 3–4",
+    label: "Seed",
+    tags: [
+      "₹25 Cr",
+      "1,000+/yr Dark Factory",
+      "Ph 2 B2B (60 km/hr) + shadow mode",
+      "2 cities + 1 pilot (Keeta)",
+    ],
+  },
+  {
+    year: "Years 5–6",
+    label: "Series A",
+    tags: [
+      "3× capacity",
+      "Multi-city B2C (₹3.0L + BaaS)",
+      "OTA ADAS + 3P service",
+      "4 cities",
+      "Localized powertrain/battery",
+    ],
+  },
+  {
+    year: "Years 7–9",
+    label: "Series B",
+    tags: [
+      "10 cities · 25K units/yr",
+      "Long-range variant",
+      "Expanded urban autonomy",
+      "GCC / SEA / EU homologation",
+    ],
+  },
+];
+
 // ---------- Section 6: Product Reveal ----------
 export const productSpecs = {
   // The opening film: the e-POD on the bridge at sunset, then the
@@ -1230,6 +1319,8 @@ export const sectionCopy = {
     eyebrow: "Section 15 · The Fuel",
     headline: "BACK THE NEW CLASS.",
     sub: "Raising ₹7 Cr Pre-Seed to take the production-intent MVP through testing and approval.",
+    bridgeSub:
+      "Raising a ₹1 Cr, 6-month Bridge at a ₹25 Cr valuation to expand the team and keep R&D moving toward the MVP.",
     roadmap: "Nine-year funding & execution roadmap",
   },
 } as const;

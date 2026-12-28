@@ -1,7 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fundingAsk, roadmap, sectionCopy } from "@/data/jedlikData";
+import {
+  bridgeFundingAsk,
+  bridgeRoadmap,
+  fundingAsk,
+  roadmap,
+  sectionCopy,
+} from "@/data/jedlikData";
 
 /**
  * Section 14: The Fuel.
@@ -13,8 +19,26 @@ import { fundingAsk, roadmap, sectionCopy } from "@/data/jedlikData";
  * higher than the one before it, so the shape of the plan is visible
  * before a word of it is read. Under the year range and the round, the
  * tags carry what that step actually is.
+ *
+ * Two variants of the same section:
+ *
+ *  - "brief" (default) — the Pre-Seed ask of ₹7 Cr over four buckets, and
+ *    the four-round roadmap, with the Pre-Seed marked as the current step.
+ *
+ *  - "bridge" — the standalone bridge deck at /bridge: a ₹1 Cr, six-month
+ *    bridge at a ₹25 Cr valuation split three ways (HR 80%, Admin 10%,
+ *    R&D 10%), and the same nine-year roadmap with the bridge added ahead
+ *    of the Pre-Seed as the current step.
  */
-export default function RoadmapScrolly() {
+export default function RoadmapScrolly({
+  variant = "brief",
+}: {
+  variant?: "brief" | "bridge";
+}) {
+  const isBridge = variant === "bridge";
+  const ask = isBridge ? bridgeFundingAsk : fundingAsk;
+  const steps = isBridge ? bridgeRoadmap : roadmap;
+  const sub = isBridge ? sectionCopy.fuel.bridgeSub : sectionCopy.fuel.sub;
 
   return (
     <>
@@ -26,7 +50,7 @@ export default function RoadmapScrolly() {
             {sectionCopy.fuel.headline}
           </h2>
           <p className="mt-3 max-w-[58ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
-            {sectionCopy.fuel.sub}
+            {sub}
           </p>
 
           {/* The ask, stated once, in the deck's own red. */}
@@ -38,17 +62,23 @@ export default function RoadmapScrolly() {
             className="mt-4 border-y-2 border-ink bg-paper-2 px-4 py-3"
           >
             <p className="font-display text-[15px] font-bold uppercase leading-snug tracking-[0.06em] text-red md:text-[17px]">
-              {fundingAsk.callout}
+              {ask.callout}
             </p>
           </motion.div>
 
-          {/* Pre-Seed use of funds */}
+          {/* Use of funds */}
           <h3 className="mt-4 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:text-base">
-            Pre-Seed use of funds · ₹7 Cr, Years 1–2 execution
+            {isBridge
+              ? bridgeFundingAsk.useOfFundsHeading
+              : "Pre-Seed use of funds · ₹7 Cr, Years 1–2 execution"}
           </h3>
 
-          <ul className="mt-2 grid grid-cols-1 gap-px bg-rule sm:grid-cols-2">
-            {fundingAsk.buckets.map((b, i) => (
+          <ul
+            className={`mt-2 grid grid-cols-1 gap-px bg-rule ${
+              isBridge ? "sm:grid-cols-3" : "sm:grid-cols-2"
+            }`}
+          >
+            {ask.buckets.map((b, i) => (
               <motion.li
                 key={b.label}
                 initial={{ opacity: 0, y: 12 }}
@@ -81,7 +111,7 @@ export default function RoadmapScrolly() {
       </section>
 
       {/* ---------------- The nine-year roadmap ---------------- */}
-      <section className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
+      <section id="the-roadmap" className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
         <div className="mx-auto max-w-deck">
           <p className="eyebrow">
             {sectionCopy.fuel.eyebrow}
@@ -92,15 +122,17 @@ export default function RoadmapScrolly() {
           </h2>
 
           {/* The staircase itself. It sits in a row of its own, above the
-              cards, so the four rounds can rise without pushing the four
-              sets of copy out of line with each other. The steps are
-              filled from a common baseline, so the profile of the plan
-              reads as one shape. */}
+              cards, so the rounds can rise without pushing the sets of
+              copy out of line with each other. The steps are filled from
+              a common baseline, so the profile of the plan reads as one
+              shape. */}
           <div
             aria-hidden="true"
-            className="mt-4 hidden grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4 lg:grid"
+            className={`mt-4 hidden grid-cols-1 gap-px sm:grid-cols-2 lg:grid ${
+              isBridge ? "lg:grid-cols-5" : "lg:grid-cols-4"
+            }`}
           >
-            {roadmap.map((m, i) => (
+            {steps.map((m, i) => (
               <span key={`${m.year}-riser`} className="deck-step flex items-end">
                 <span
                   className={`deck-step-block w-full ${
@@ -112,9 +144,13 @@ export default function RoadmapScrolly() {
             ))}
           </div>
 
-          {/* The four rounds, side by side. */}
-          <ol className="mt-px grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {roadmap.map((m, i) => (
+          {/* The rounds, side by side. */}
+          <ol
+            className={`mt-px grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:grid ${
+              isBridge ? "lg:grid-cols-5" : "lg:grid-cols-4"
+            }`}
+          >
+            {steps.map((m, i) => (
               <motion.li
                 key={`${m.year}-${m.label}`}
                 initial={{ opacity: 0, y: 12 }}

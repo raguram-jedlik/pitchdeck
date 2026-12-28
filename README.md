@@ -5,12 +5,25 @@ Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
 Live: **https://pitch.jedlik.in**
 
-Two routes:
+Three routes:
 
 | Route | What it is |
 |---|---|
 | `/` | The deck — 20 full-screen sections plus the footer, one screen per scroll stop. |
+| `/bridge` | The same deck, read as a **Bridge Round**: ₹1 Cr at a ₹25 Cr valuation, and the nine-year roadmap with the Bridge as the current step. Nothing on the site links here — it is a standalone document. |
 | `/detail` | The long-form data room — specs, BOM, unit economics, cap table, milestones, patents. |
+
+`/bridge` differs from `/` in exactly two places, both inside Section 15
+(The Fuel), which is rendered by `src/components/RoadmapScrolly.tsx` with a
+`variant` prop:
+
+| | `/` | `/bridge` |
+|---|---|---|
+| The ask | ₹7 Cr Pre-Seed, 4 buckets | ₹1 Cr Bridge at ₹25 Cr, 3 buckets (HR 80% / Admin 10% / R&D 10%) |
+| The roadmap | 4 rounds, Pre-Seed is "Now" | 5 rounds, the Bridge is "Now" and the Pre-Seed follows it |
+
+The closing "Know more" link to `/detail` is also dropped on `/bridge`, so the
+deck ends on its own verdict instead of pointing at another document.
 
 The deck's eyebrow numbers (Section 02 – Section 15) are the *story*, not the
 scroll count: several of them continue across two screens ("Section 05 — The

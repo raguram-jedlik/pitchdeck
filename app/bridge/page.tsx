@@ -36,7 +36,10 @@ import Footer from "@/components/Footer";
  *     read on its own, and a button on the last screen would send the
  *     reader off to another document instead of letting the deck end.
  *
- *  2. Section 15 (The Fuel) is the one section that differs in content.
+ *  2. Section 15 (The Fuel) is the one section that differs in content: it
+ *     asks for the ₹1 Cr, six-month Bridge at a ₹25 Cr valuation, split
+ *     three ways (HR 80%, Admin 10%, R&D 10%), and the nine-year roadmap
+ *     gains the Bridge as its current step, ahead of the Pre-Seed.
  */
 export default function Bridge() {
   return (
@@ -95,7 +98,7 @@ export default function Bridge() {
         <Personas />
         <EconomicsOps />
         <TeamForces />
-        <RoadmapScrolly />
+        <RoadmapScrolly variant="bridge" />
         {/* No "Know more" link on this deck: it closes on the verdict. */}
         <Feedback showKnowMore={false} />
       </DeckShell>
