@@ -25,7 +25,15 @@ import KnowMoreCta from "@/components/KnowMoreCta";
 type Step = "vote" | "email" | "done";
 type Vote = "up" | "down";
 
-export default function Feedback() {
+/**
+ * Props.
+ *
+ * `showKnowMore` controls the closing "Know more" link to the detailed
+ * deck. The brief deck keeps it; the standalone bridge deck (/bridge)
+ * drops it, because that deck is read on its own and must not send the
+ * reader off to /detail at the last screen.
+ */
+export default function Feedback({ showKnowMore = true }: { showKnowMore?: boolean }) {
   const [step, setStep] = useState<Step>("vote");
   const [vote, setVote] = useState<Vote | null>(null);
   const [email, setEmail] = useState("");
@@ -237,7 +245,7 @@ export default function Feedback() {
         {/* The "Know more" link closes the deck from inside this
             section, so the reader votes and then follows the link
             onward without an empty screen in between. */}
-        <KnowMoreCta />
+        {showKnowMore && <KnowMoreCta />}
       </div>
     </section>
   );
