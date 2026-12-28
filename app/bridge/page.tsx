@@ -12,7 +12,6 @@ import PhysicalAI from "@/components/PhysicalAI";
 import PostMortem from "@/components/PostMortem";
 import BuildingEPod from "@/components/BuildingEPod";
 import Traction from "@/components/Traction";
-import Validation from "@/components/Validation";
 import MediaCoverage from "@/components/MediaCoverage";
 import B2BFleet from "@/components/B2BFleet";
 import MarketSize from "@/components/MarketSize";
@@ -64,7 +63,7 @@ export default function Bridge() {
             07 Physical AI                 PhysicalAI
             08 The Map                     PostMortem
             09 Building the E-POD          BuildingEPod
-            10 Traction & Validation       Traction, Validation, MediaCoverage
+            10 Traction                    Traction, MediaCoverage
             11 Modular Platform            B2BFleet
             12 The Market                  MarketSize, Personas
             13 Economics & Ops             EconomicsOps
@@ -91,7 +90,6 @@ export default function Bridge() {
         <PostMortem />
         <BuildingEPod />
         <Traction />
-        <Validation />
         <MediaCoverage />
         <B2BFleet />
         <MarketSize />
