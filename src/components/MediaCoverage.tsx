@@ -85,11 +85,30 @@ function Tile({
   );
 }
 
-export default function MediaCoverage() {
+/**
+ * Section 10: the press wall: every article, podcast and community feature
+ * the e-POD has earned so far, carried over from the jedlik-tron-drive
+ * website's Media Coverage page. Sits just before the closing verdict
+ * section so the deck ends on proof, then the ask.
+ *
+ * The eyebrow names the section this screen belongs to. On the brief deck
+ * that section also carries the comment wall; on the bridge deck it does
+ * not, so the eyebrow there drops the "& Validation".
+ */
+export default function MediaCoverage({
+  variant = "brief",
+}: {
+  variant?: "brief" | "bridge";
+}) {
+  const eyebrow =
+    variant === "bridge"
+      ? sectionCopy.bridge.press.eyebrow
+      : sectionCopy.press.eyebrow;
+
   return (
     <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">{sectionCopy.press.eyebrow}</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[20ch] text-ink">
           {sectionCopy.press.headline}
         </h2>

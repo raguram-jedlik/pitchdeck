@@ -16,21 +16,35 @@ import { tractionSignals, sectionCopy } from "@/data/jedlikData";
  * customer order or a revenue commitment: both counterparties are at the
  * commercial-pilot intent and evaluation stage.
  *
- * The market is India. The deck does not claim another one yet, so the
- * copy names campuses and delivery fleets and stops there.
+ * Two variants of the same screen:
+ *
+ *  - "brief" (default) — the deck at "/". It opens Section 10, which
+ *    also carries the comment wall, so it is named "Traction &
+ *    Validation" and its line still says the operators are global.
+ *
+ *  - "bridge" — the standalone deck at "/bridge". There the comment wall
+ *    is gone, so the section is Traction on its own, and the line names
+ *    the market we are building for: India, and only India.
  */
-export default function Traction() {
+export default function Traction({
+  variant = "brief",
+}: {
+  variant?: "brief" | "bridge";
+}) {
   const copy = sectionCopy.traction;
+  const isBridge = variant === "bridge";
+  const eyebrow = isBridge ? sectionCopy.bridge.traction.eyebrow : copy.eyebrow;
+  const sub = isBridge ? sectionCopy.bridge.traction.sub : copy.sub;
 
   return (
     <section id="traction" className="snap-fit-center relative px-6 py-5 md:px-10 md:py-7">
       <div className="mx-auto max-w-deck">
-        <p className="eyebrow">{copy.eyebrow}</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h2 className="display-lg mt-3 max-w-[18ch] text-ink">
           {copy.headline}
         </h2>
         <p className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted md:text-[19px]">
-          {copy.sub}
+          {sub}
         </p>
 
         {/* The registrations: the one traction number, stated once. */}

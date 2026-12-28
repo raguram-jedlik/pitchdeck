@@ -29,16 +29,26 @@ import Footer from "@/components/Footer";
  * reached by its own link only: no button anywhere on the site points
  * here, so the two decks never compete for the reader.
  *
- * Two deliberate differences from "/":
+ * Four deliberate differences from "/":
  *
  *  1. The closing "Know more" link to /detail is gone. This deck is
  *     read on its own, and a button on the last screen would send the
  *     reader off to another document instead of letting the deck end.
  *
- *  2. Section 15 (The Fuel) is the one section that differs in content: it
- *     asks for the ₹1 Cr, six-month Bridge at a ₹25 Cr valuation, split
- *     three ways (HR 80%, Admin 10%, R&D 10%), and the nine-year roadmap
- *     gains the Bridge as its current step, ahead of the Pre-Seed.
+ *  2. Section 15 (The Fuel) differs in content: it asks for the ₹1 Cr,
+ *     six-month Bridge at a ₹25 Cr valuation, split three ways (HR 80%,
+ *     Admin 10%, R&D 10%), and the nine-year roadmap gains the Bridge as
+ *     its current step, ahead of the Pre-Seed.
+ *
+ *  3. Section 10 drops the comment wall — the two screens of captured
+ *     public reactions — so the section is one traction screen and the
+ *     press wall. The traction screen also names the market we are
+ *     building for, which on this deck is India and only India.
+ *
+ *  4. Section 12 drops the global-expansion screen — "Where we go
+ *     next", the six markets the product follows India into — so the
+ *     section is the market we are building for, sized at the market's
+ *     own prices.
  */
 export default function Bridge() {
   return (
@@ -66,6 +76,7 @@ export default function Bridge() {
             10 Traction                    Traction, MediaCoverage
             11 Modular Platform            B2BFleet
             12 The Market                  MarketSize, Personas
+                                          (no global-expansion screen)
             13 Economics & Ops             EconomicsOps
             14 The Forces                  TeamForces
             15 The Fuel + Your Verdict    RoadmapScrolly, Feedback
@@ -89,10 +100,10 @@ export default function Bridge() {
         <PhysicalAI />
         <PostMortem />
         <BuildingEPod />
-        <Traction />
-        <MediaCoverage />
+        <Traction variant="bridge" />
+        <MediaCoverage variant="bridge" />
         <B2BFleet />
-        <MarketSize />
+        <MarketSize variant="bridge" />
         <Personas />
         <EconomicsOps />
         <TeamForces />

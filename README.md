@@ -9,18 +9,19 @@ Three routes:
 
 | Route | What it is |
 |---|---|
-| `/` | The deck — 21 full-screen sections plus the footer, one screen per scroll stop. |
-| `/bridge` | The same deck, read as a **Bridge Round**: ₹1 Cr at a ₹25 Cr valuation, and the nine-year roadmap with the Bridge as the current step. Nothing on the site links here — it is a standalone document. |
+| `/` | The deck — 23 full-screen sections plus the footer, one screen per scroll stop. |
+| `/bridge` | The same deck, read as a **Bridge Round**: ₹1 Cr at a ₹25 Cr valuation, the nine-year roadmap with the Bridge as the current step, and the deck trimmed to the Indian market. 20 screens. Nothing on the site links here — it is a standalone document. |
 | `/detail` | The long-form data room — specs, BOM, unit economics, cap table, milestones, patents. |
 
-`/bridge` differs from `/` in exactly two places, both inside Section 15
-(The Fuel), which is rendered by `src/components/RoadmapScrolly.tsx` with a
-`variant` prop:
+`/bridge` is the shorter, sharper reading of `/`. It differs in three places,
+each one behind a `variant` prop:
 
 | | `/` | `/bridge` |
 |---|---|---|
-| The ask | ₹7 Cr Pre-Seed, 4 buckets | ₹1 Cr Bridge at ₹25 Cr, 3 buckets (HR 80% / Admin 10% / R&D 10%) |
-| The roadmap | 4 rounds, Pre-Seed is "Now" | 5 rounds, the Bridge is "Now" and the Pre-Seed follows it |
+| The ask (Section 15) | ₹7 Cr Pre-Seed, 4 buckets | ₹1 Cr Bridge at ₹25 Cr, 3 buckets (HR 80% / Admin 10% / R&D 10%) |
+| The roadmap (Section 15) | 4 rounds, Pre-Seed is "Now" | 5 rounds, the Bridge is "Now" and the Pre-Seed follows it |
+| The market (Section 12) | The funnel, then "Where we go next" | The funnel only — no other market is named |
+| The proof (Section 10) | Traction, the comment wall, the press wall | Traction and the press wall — the comment images are gone, and the traction line says India is the market we are building for |
 
 The closing "Know more" link to `/detail` is also dropped on `/bridge`, so the
 deck ends on its own verdict instead of pointing at another document.
@@ -125,7 +126,7 @@ src/
                         (CanvasWheel, CanvasBlockGrid, StageTimeline,
                         CompareBars), IconStats.tsx (IconStat, PrototypeCard,
                         ValuePropStrip), SpecVisuals.tsx (SpecTile,
-                        SpecGauge)
+                        SpecGauge), ValidationCollage.tsx
   hooks/useFitScale.ts  scales a section's content to fit one screen
   lib/visitor.ts        the visitor's session id, shared by every capture point
   lib/feedbackStore.ts  Neon-backed storage for investor feedback
@@ -169,18 +170,23 @@ section:
 | 8 | `PhysicalAI` | Section 07 — Physical AI |
 | 9 | `PostMortem` | Section 08 — The Map |
 | 10 | `BuildingEPod` | Section 09 — Building the E-POD |
-| 11 | `Traction` | Section 10 — Traction |
-| 12 | `MediaCoverage` | Section 10 — Traction · press coverage |
-| 13 | `B2BFleet` | Section 11 — Modular Platform |
-| 14 | `MarketSize` | Section 12 — The Market |
-| 15 | `Personas` | Section 12 — The Market · target customers |
-| 16 | `EconomicsOps` | Section 13 — Economics & Ops |
-| 17 | `TeamForces` | Section 14 — The Forces |
-| 18 | `RoadmapScrolly` | Section 15 — The Fuel |
-| 19 | `Feedback` | Section 15 — Your Verdict · continued |
+| 11 | `Traction` | Section 10 — Traction & Validation |
+| 12 | `Validation` | Section 10 — Traction & Validation · organic demand |
+| 13 | `MediaCoverage` | Section 10 — Traction & Validation · press coverage |
+| 14 | `B2BFleet` | Section 11 — Modular Platform |
+| 15 | `MarketSize` | Section 12 — The Market |
+| 16 | `Personas` | Section 12 — The Market · target customers |
+| 17 | `EconomicsOps` | Section 13 — Economics & Ops |
+| 18 | `TeamForces` | Section 14 — The Forces |
+| 19 | `RoadmapScrolly` | Section 15 — The Fuel |
+| 20 | `Feedback` | Section 15 — Your Verdict · continued |
 
 `Footer` sits outside `DeckShell` and is fitted separately, so it gets its own
 scroll stop.
+
+This is the list for the deck at `/`. The bridge deck at `/bridge` drops
+`Validation`, drops the global-expansion screen inside `MarketSize`, and
+passes `variant="bridge"` to `Traction`, `MediaCoverage` and `RoadmapScrolly`.
 
 ## Motion
 

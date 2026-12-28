@@ -127,7 +127,27 @@ function MetricCard({
   );
 }
 
-export default function MarketSize() {
+/**
+ * Section 12: The Market.
+ *
+ * Two variants of the same screen:
+ *
+ *  - "brief" (default) — the deck at "/". It runs on two screens: the
+ *    TAM/SAM/SOM funnel for our first market, and then "Where we go
+ *    next" — the six global markets the same product follows India into.
+ *
+ *  - "bridge" — the standalone deck at "/bridge". It runs on one screen.
+ *    This deck asks for a bridge to get the MVP to the road in India,
+ *    so the global-expansion screen comes off: what is left is the
+ *    market we are building for, sized at the market's own prices.
+ */
+export default function MarketSize({
+  variant = "brief",
+}: {
+  variant?: "brief" | "bridge";
+}) {
+  const showExpansion = variant === "brief";
+
   return (
     <>
     <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
@@ -171,6 +191,7 @@ export default function MarketSize() {
         </div>
       </div>
     </section>
+    {showExpansion && (
     <section className="snap-fit-center relative px-6 py-8 md:px-10 md:py-12">
       <div className="mx-auto max-w-deck">
         <p className="eyebrow">{sectionCopy.expansion.eyebrow}</p>
@@ -222,6 +243,7 @@ export default function MarketSize() {
         </div>
       </div>
     </section>
+    )}
     </>
   );
 }
