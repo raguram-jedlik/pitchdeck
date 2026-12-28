@@ -336,7 +336,6 @@ export const roadmap: Milestone[] = [
     year: "Years 3–4",
     label: "Seed",
     tags: [
-      "₹25 Cr",
       "1,000+/yr Dark Factory",
       "Ph 2 B2B (60 km/hr) + shadow mode",
       "2 cities + 1 pilot (Keeta)",
@@ -454,7 +453,6 @@ export const bridgeRoadmap: Milestone[] = [
     year: "Years 3–4",
     label: "Seed",
     tags: [
-      "₹25 Cr",
       "1,000+/yr Dark Factory",
       "Ph 2 B2B (60 km/hr) + shadow mode",
       "2 cities + 1 pilot (Keeta)",
