@@ -186,7 +186,13 @@ scroll stop.
 
 This is the list for the deck at `/`. The bridge deck at `/bridge` drops
 `Validation`, drops the global-expansion screen inside `MarketSize`, and
-passes `variant="bridge"` to `Traction`, `MediaCoverage` and `RoadmapScrolly`.
+passes `variant="bridge"` to `Traction`, `MediaCoverage`, `MarketSize` and
+`RoadmapScrolly`.
+
+Three of these components run on two screens each — `Validation` (the comment
+wall and the long-form replies), `MarketSize` (the funnel, then the
+global-expansion screen) and `RoadmapScrolly` — so the deck at `/` is 23
+full-screen sections, and the bridge deck is 20.
 
 ## Motion
 
