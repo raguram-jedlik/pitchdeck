@@ -9,7 +9,7 @@ Three routes:
 
 | Route | What it is |
 |---|---|
-| `/` | The deck — 20 full-screen sections plus the footer, one screen per scroll stop. |
+| `/` | The deck — 21 full-screen sections plus the footer, one screen per scroll stop. |
 | `/bridge` | The same deck, read as a **Bridge Round**: ₹1 Cr at a ₹25 Cr valuation, and the nine-year roadmap with the Bridge as the current step. Nothing on the site links here — it is a standalone document. |
 | `/detail` | The long-form data room — specs, BOM, unit economics, cap table, milestones, patents. |
 
@@ -125,7 +125,7 @@ src/
                         (CanvasWheel, CanvasBlockGrid, StageTimeline,
                         CompareBars), IconStats.tsx (IconStat, PrototypeCard,
                         ValuePropStrip), SpecVisuals.tsx (SpecTile,
-                        SpecGauge), ValidationCollage.tsx
+                        SpecGauge), CoverageCircle.tsx
   hooks/useFitScale.ts  scales a section's content to fit one screen
   lib/visitor.ts        the visitor's session id, shared by every capture point
   lib/feedbackStore.ts  Neon-backed storage for investor feedback
@@ -169,16 +169,15 @@ section:
 | 8 | `PhysicalAI` | Section 07 — Physical AI |
 | 9 | `PostMortem` | Section 08 — The Map |
 | 10 | `BuildingEPod` | Section 09 — Building the E-POD |
-| 11 | `Traction` | Section 10 — Traction & Validation |
-| 12 | `Validation` | Section 10 — Traction & Validation · organic demand |
-| 13 | `MediaCoverage` | Section 10 — Traction & Validation · press coverage |
-| 14 | `B2BFleet` | Section 11 — Modular Platform |
-| 15 | `MarketSize` | Section 12 — The Market |
-| 16 | `Personas` | Section 12 — The Market · target customers |
-| 17 | `EconomicsOps` | Section 13 — Economics & Ops |
-| 18 | `TeamForces` | Section 14 — The Forces |
-| 19 | `RoadmapScrolly` | Section 15 — The Fuel |
-| 20 | `Feedback` | Section 15 — Your Verdict · continued |
+| 11 | `Traction` | Section 10 — Traction |
+| 12 | `MediaCoverage` | Section 10 — Traction · press coverage |
+| 13 | `B2BFleet` | Section 11 — Modular Platform |
+| 14 | `MarketSize` | Section 12 — The Market |
+| 15 | `Personas` | Section 12 — The Market · target customers |
+| 16 | `EconomicsOps` | Section 13 — Economics & Ops |
+| 17 | `TeamForces` | Section 14 — The Forces |
+| 18 | `RoadmapScrolly` | Section 15 — The Fuel |
+| 19 | `Feedback` | Section 15 — Your Verdict · continued |
 
 `Footer` sits outside `DeckShell` and is fitted separately, so it gets its own
 scroll stop.
